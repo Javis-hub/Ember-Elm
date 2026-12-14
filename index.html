@@ -52,9 +52,30 @@
 .slide-in.in { opacity: 1; transform: none; }
   @media (max-width: 420px) { .grid { gap:8px; } .unit { padding:16px 4px; } }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ===== Moving brand background: black base with gold and plum blobs ===== */
+  body { background:#000; }
+  .swim { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .blob { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.8; }
+  .b1 { background:#d4a52a; top:-15vmax; left:-10vmax; animation: drift1 22s ease-in-out infinite alternate; }
+  .b2 { background:#8E4585; top:20vh; right:-20vmax; animation: drift2 26s ease-in-out infinite alternate; }
+  .b3 { background:#000000; bottom:-25vmax; left:10vw; opacity:.9; animation: drift3 30s ease-in-out infinite alternate; }
+  .b4 { background:#ffc30b; width:40vmax; height:40vmax; top:40vh; left:30vw; opacity:.5; animation: drift4 18s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(55vw, 35vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-60vw, 30vh) scale(.9); } }
+  @keyframes drift3 { to { transform: translate(40vw, -55vh) scale(1.2); } }
+  @keyframes drift4 { to { transform: translate(-45vw, -25vh) scale(1.3); } }
+  main { position:relative; z-index:1; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+  @media (prefers-reduced-motion: reduce) { .blob { animation:none !important; } }
 </style>
 </head>
 <body>
+<div class="swim" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
 <main>
   <section class="countdown" id="countdown" aria-live="off">
     <h1>Something special is coming</h1>
@@ -78,7 +99,7 @@
 </main>
 
 <script>
-  const TARGET = new Date("2020-01-01T00:00:00+01:00");
+  const TARGET = new Date("2027-01-01T00:00:00+01:00");
   const SITE_URL = "shoe.html";
 
   const $ = id => document.getElementById(id);
