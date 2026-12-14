@@ -16,7 +16,7 @@
     font-family: Poppins, system-ui, sans-serif;
     display:flex; align-items:center; justify-content:center;
     padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
-    text-align:center;
+    text-align: center;
   }
   main { width:100%; max-width:640px; }
   h1 { font-size: clamp(1.5rem, 6vw, 2.8rem); margin-bottom: 8px; color: var(--muted); }
@@ -60,10 +60,10 @@
   body { background:#000; }
   .swim { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
   .blob { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.8; }
-  .b1 { background:#d4a52a; top:-15vmax; left:-10vmax; animation: drift1 22s ease-in-out infinite alternate; }
-  .b2 { background:#8E4585; top:40vh; right:-20vmax; animation: drift2 26s ease-in-out infinite alternate; }
-  .b3 { background:#000000; bottom:-25vmax; left:10vw; opacity:.9; animation: drift3 30s ease-in-out infinite alternate; }
-  .b4 { background:#ffc30b; width:40vmax; height:40vmax; top:40vh; left:30vw; opacity:.5; animation: drift4 18s ease-in-out infinite alternate; }
+  .b1 { background:#d4a52a; width:45vmax; height:45vmax; top:-15vmax; left:-10vmax; opacity:.9; animation: drift1 22s ease-in-out infinite alternate; }
+  .b2 { background:#8E4585; width:70vmax; height:70vmax; top:20vh; right:-25vmax; opacity:1; animation: drift2 26s ease-in-out infinite alternate; }
+  .b3 { background:#000000; width:45vmax; height:45vmax; bottom:-15vmax; left:10vw; opacity:.9; animation: drift3 30s ease-in-out infinite alternate; }
+  .b4 { background:#ffc30b; width:30vmax; height:30vmax; top:40vh; left:30vw; opacity:.7; animation: drift4 18s ease-in-out infinite alternate; } 
   @keyframes drift1 { to { transform: translate(55vw, 35vh) scale(1.15); } }
   @keyframes drift2 { to { transform: translate(-60vw, 30vh) scale(.9); } }
   @keyframes drift3 { to { transform: translate(40vw, -55vh) scale(1.2); } }
