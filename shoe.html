@@ -23,6 +23,17 @@
 </script>
 
 <style>
+     :root { --bg: #000000; --card:#f8d097; --text:#f8d097; --muted:#ece3d9; --accent:#000000; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
+  ::selection {
+    background: #000000;
+    color: #f8d097;
+  }
+  ::-moz-selection {
+    background: #000000;
+    color: #f8d097;
+  }
+  
   body { background: #f8d097 ; color:#000000; -webkit-font-smoothing:antialiased; }
   .gold-text {
     background: linear-gradient(120deg,#020100a9 0%,#f8d097 40%,#d3760b 55%,#000000 75%,#020201 100%);
@@ -50,14 +61,14 @@
   .card-actions .card-add { transition: flex .5s cubic-bezier(.22,1,.36,1), width .5s, padding .5s; }
   .card-actions .wa-btn { width:3rem; height:3rem; flex:0 0 3rem; border-radius:9999px; background:#22c55e; color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; white-space:nowrap; overflow:hidden; transition: flex .5s cubic-bezier(.22,1,.36,1), width .5s, padding .5s; }
   .card-actions .wa-label { display:none; }
-  @media (min-width: 1024px) {
+  @media (min-width: 412px) {
     .card.wa-open .card-actions .add-label { display:none; }
     .card.wa-open .card-actions .add-icon { display:inline-flex; }
     .card.wa-open .card-actions .card-add { flex:0 0 3rem; width:3rem; padding:0; }
     .card.wa-open .card-actions .wa-btn { flex:1 1 auto; width:auto; padding:0 1rem; }
     .card.wa-open .card-actions .wa-label { display:inline; color:#000; }
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 411px) {
     .card-actions { min-width:0; }
     .card-actions .card-add { font-size:.6rem; letter-spacing:.06em; padding-left:.4rem; padding-right:.4rem; min-width:0; overflow:hidden; }
     .card-actions .add-label { white-space:nowrap; overflow:hidden; text-overflow:clip; }
@@ -66,12 +77,16 @@
   #modalBox { background:#f8d097; color:#000; }
   #modalBox * { color:#000; border-color:#000; }
   #modalPrev, #modalNext { background:rgba(248,208,151,.9); }
-  #modalBox .modal-size.bg-black { background:#000; color:#fff; }
-  @media (max-width: 1023px) {
+  #modalBox .modal-size.bg-black, #modalBox .modal-color.bg-black { background:#000; color:#fff; }
+  @media (max-width: 411px) {
     .card .card-meta, .card .card-sizes { display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:flex-start !important; text-align:left !important; }
     .card .card-sizes { gap:.5rem !important; }
     .card h3, .card .card-meta, .card .card-sizes { text-align:left !important; }
   }
+  .announce-item { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 1rem; text-align:center;
+    transform: translateY(100%); opacity:0; transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .6s; }
+  .announce-item.on { transform:none; opacity:1; }
+  .announce-item.out { transform: translateY(-100%); opacity:0; }
   .nav-blur { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
   .no-scrollbar { scrollbar-width:none; -ms-overflow-style:none; }
   .no-scrollbar::-webkit-scrollbar { display:none; }
@@ -91,6 +106,7 @@
 
 <!-- Header -->
 <header class="fixed inset-x-0 top-0 z-50 nav-blur border-b border-black transition-colors duration-500" id="header">
+  <div id="announce" class="relative h-9 overflow-hidden bg-black text-white text-xs uppercase tracking-widest"></div>
   <div class="mx-auto max-w-7xl px-5 h-16 flex items-center justify-between">
     <a href="shoe.html" class="font-display text-md tracking-[.3em] gold-text font-bold capitalize" id="logo">ellaheart empire</a>
     <div class="ml-auto flex items-center gap-8">
@@ -118,7 +134,7 @@
       </div>
     </div>
   </div>
-  <div id="mobileNav" class="md:hidden hidden border-t border-gold-500/10 bg-white/90">
+  <div id="mobileNav" class="md:hidden hidden border-t border-black bg-[#f8d097] text-black">
     <div class="flex flex-col px-5 py-4 gap-4 text-sm capitalize tracking-widest">
       <a href="shoe.html" class="mobile-link">Shoes</a>
       <a href="decor.html" class="mobile-link">Home Decor</a>
@@ -131,7 +147,7 @@
 
 <main id="top">
   <!-- Hero -->
-  <section class="relative mx-auto max-w-7xl lg:min-h-screen flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-10 text-start px-6 pt-20 pb-16 overflow-hidden">
+  <section class="relative mx-auto max-w-7xl lg:min-h-screen flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-10 text-start px-6 pt-28 pb-16 overflow-hidden">
     <!-- <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,165,42,.18),transparent_60%)]"></div> -->
     <div class="relative max-w-3xl lg:shrink-0 reveal">
       <h1 class="gold-text font-display text-5xl sm:text-7xl font-extrabold leading-tight" id="heroWord1">ELLAHEART</h1>
@@ -260,7 +276,7 @@
 </button>
 
 <!-- Toast: confirms each add to cart -->
-<div id="toast" class="fixed left-1/2 bottom-24 z-[75] -translate-x-1/2 max-w-[90vw] rounded-full border border-gold-500/40 bg-panel px-5 py-3 text-xs tracking-wider text-gold-300 opacity-0 translate-y-3 pointer-events-none transition-all duration-500"></div>
+<div id="toast" class="fixed left-1/2 bottom-24 z-[95] -translate-x-1/2 max-w-[90vw] rounded-full border border-gold-500/40 bg-panel px-5 py-3 text-xs tracking-wider text-gold-300 opacity-0 translate-y-3 pointer-events-none transition-all duration-500"></div>
 
 <!-- Shoe popup: photos, zoom, details, size, number of items and add to cart -->
 <div id="productModal" class="fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 opacity-0 pointer-events-none transition-opacity duration-500" role="dialog" aria-modal="true" aria-label="Shoe details">
@@ -282,6 +298,10 @@
         <p id="modalBrand" class="text-[10px] tracking-[.3em] uppercase"></p>
         <h3 id="modalName" class="font-display text-3xl text-gold-300 mt-1"></h3>
         <p id="modalPrice" class="text-gold-400 font-semibold mt-2"></p>
+        <div id="modalColorWrap" class="mt-4 hidden">
+          <p class="text-xs uppercase tracking-widest mb-3">Colour</p>
+          <div id="modalColors" class="flex flex-wrap gap-2"></div>
+        </div>
         <p id="modalInfo" class="mt-4 text-sm text-gold-300/75 leading-relaxed"></p>
         <div class="mt-6">
           <p class="text-xs uppercase tracking-widest text-gold-300 mb-3">Size</p>
@@ -349,24 +369,40 @@
     { name: "nike airforce 1-white", category: "Nike",   brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-airforce1/1.jpg", "products/nike-airforce1/2.jpg", "products/nike-airforce1/3.jpg"] },
     { name: "nike air jordan 1", category: "nike", brand: "nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/airjordan-1/1.jpg", "products/airjordan-1/2.jpg", "products/airjordan-1/3.jpg", "products/airjordan-1/4.jpg"] },
     //new balance shoes
-    { name: "new balance 9060-grey", category: "New Balance",  brand: "New Balance", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/new-balance/1.jpg", "products/new-balance/2.jpg", "products/new-balance/3.jpg"] },
+    { name: "new balance 9060", category: "New Balance", brand: "new balance", price: "₦32,000", sizes: ["42","43","44","45", "46"], colors: [
+      { name: "grey", photos: ["products/new-balance/1.jpg", "products/new-balance/2.jpg", "products/new-balance/3.jpg"] },
+      { name: "black", photos: ["products/new-balance-black/1.jpg", "products/new-balance-black/2.jpg", ] },
+      { name: "red", photos: ["products/new-balance-red/1.jpg", "products/new-balance-red/2.jpg",] }
+    ] },
     //puma shoes
-    { name: "puma Speedcat-Black", category: "Puma",   brand: "Puma", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/puma-speedcat-black/1.jpg", "products/puma-speedcat-black/2.jpg"]},
-    { name: "puma Speedcat-red", category: "Puma",   brand: "Puma", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/puma-speedcat-red/1.jpg", "products/puma-speedcat-red/2.jpg", "products/puma-speedcat-red/3.jpg", "products/puma-speedcat-red/4.jpg", "products/puma-speedcat-red/5.jpg"]},
+    { name: "puma Speedcat", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["38","39","40","41","42","43","44","45"], colors: [
+      { name: "Black", photos: ["products/puma-speedcat-black/1.jpg", "products/puma-speedcat-black/2.jpg"] },
+      { name: "Red", photos: ["products/puma-speedcat-red/1.jpg", "products/puma-speedcat-red/2.jpg", "products/puma-speedcat-red/3.jpg",] },
+      { name: "Pink", photos: ["products/puma-speedcat-pink/1.jpg", "products/puma-speedcat-pink/2.jpg", "products/puma-speedcat-pink/3.jpg",] }
+    ] },
+    { name: "puma suade xl", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["41","42","43","44","45","46"], colors: [
+      { name: "Black", photos: ["products/puma-suade-xl/1.jpg", "products/puma-suade-xl/2.jpg", "products/puma-suade-xl/3.jpg"] },
+    ] },
     //adidas shoes
-    { name: "Adidas Campus", category: "Adidas", brand: "Adidas", price: "₦45,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-campus-white/1.jpg", "products/adidas-campus-white/2.jpg"] },
-    { name: "Adidas Campus-purple", category: "Adidas", brand: "Adidas", price: "₦45,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-campus-purple/1.jpg", "products/adidas-campus-purple/2.jpg", "products/adidas-campus-purple/3.jpg", "products/adidas-campus-purple/4.jpg"] },
-    { name: "Adidas Samba-white", category: "Adidas", brand: "Adidas", price: "₦50,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"] },
-    { name: "Adidas Samba-valentine edition", category: "Adidas", brand: "Adidas", price: "₦50,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-samba-pink/1.jpg", "products/adidas-samba-pink/2.jpg", "products/adidas-samba-pink/3.jpg", "products/adidas-samba-pink/4.jpg", "products/adidas-samba-pink/5.jpg"] },
+    { name: "Adidas Campus", category: "Adidas", brand: "Adidas", price: "₦45,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], colors: [
+      { name: "White", photos: ["products/adidas-campus-white/1.jpg", "products/adidas-campus-white/2.jpg"] },
+      { name: "Purple", photos: ["products/adidas-campus-purple/1.jpg", "products/adidas-campus-purple/2.jpg", "products/adidas-campus-purple/3.jpg", "products/adidas-campus-purple/4.jpg"] }
+    ] },
+
+    { name: "Adidas Samba", category: "Adidas", brand: "Adidas", price: "₦27,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"], colors: [{ name: "White", photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"] }, { name: "Pink", photos: ["products/adidas-samba-pink/1.jpg", "products/adidas-samba-pink/2.jpg", "products/adidas-samba-pink/3.jpg", "products/adidas-samba-pink/4.jpg", ] }] },
     //corporate shoes & loafers
-    { name: "Dr. Martens 1461 Double Stitch", category: "Corporate shoes & loafers", brand: "Dr. Martens", price: "₦50,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/doc-martens/1.jpg", "products/doc-martens/2.jpg", "products/doc-martens/3.jpg"]},
-    { name: "penny loafers-black & white", category: "Corporate shoes & loafers", brand: "penny loafers", price: "₦50,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/penny-loafers/1.jpg", "products/penny-loafers/2.jpg", "products/penny-loafers/3.jpg", "products/penny-loafers/4.jpg"]},
-    // { name: "penny loafers-brown", category: "Corporate shoes & loafers", brand: "penny loafers", price: "₦50,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/penny-loafers-brown/1.jpg", "products/penny-loafers-brown/2.jpg", "products/penny-loafers-brown/3.jpg", "products/penny-loafers-brown/4.jpg"]},
+    { name: "Dr. Martens 1461 Double Stitch", category: "Corporate shoes & loafers", brand: "Dr. Martens", price: "₦40,000", sizes: ["40","41","42","43","44","45","46"], photos: ["products/doc-martens/1.jpg", "products/doc-martens/2.jpg", "products/doc-martens/3.jpg"]},
+    { name: "penny loafers", category: "penny loafers", brand: "penny loafers", price: "₦45,000", sizes: ["40","41","42","43","44","45","46"], colors: [
+      { name: "White", photos: ["products/penny-loafers/1.jpg", "products/penny-loafers/2.jpg", "products/penny-loafers/3.jpg"] },
+      { name: "black", photos: ["products/penny-loafers-black/1.jpg", "products/penny-loafers-black/2.jpg", "products/penny-loafers-black/3.jpg"] }
+    ] },
   ];
 
   // Shoe sizes: change this list to update every shoe
-  const SIZES = ["37","38","39","40","41","42","43","44","45","46"];
-  PRODUCTS.forEach(p => p.sizes = SIZES);
+  const SIZES = ["38","39","40","41","42","43","44","45","46"];
+  // Every shoe uses the sizes written on its own line above.
+  // To force one size list on every shoe again, uncomment the next line:
+  // PRODUCTS.forEach(p => p.sizes = SIZES);
 
   // ============ HELPERS ============
   const $  = (s, r = document) => r.querySelector(s);
@@ -374,9 +410,35 @@
   const pad = n => String(n).padStart(2, "0");
   const waLink = text => `https://wa.me/${CONFIG.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
   const priceValue = p => Number(p.price.replace(/\D/g, "")) || 0;
+  const colorOf = (p, name) => (p.colors || []).find(c => c.name === name);
+  // Every photo with its colour (colour is null for shoes without colours)
+  const allPhotos = p => p.colors
+    ? p.colors.flatMap(c => c.photos.map(src => ({ src, color: c.name })))
+    : p.photos.map(src => ({ src, color: null }));
+  const photosOf = p => allPhotos(p).map(o => o.src);
   const money = n => "₦" + n.toLocaleString("en-US");
   const ACTIVE = "font-bold underline";
   const IDLE = "opacity-70";
+
+  // ============ DELIVERY ANNOUNCEMENTS ============
+  // Edit these three messages. Each one slides up from the bottom in turn.
+  const ANNOUNCEMENTS = ["[Announcement 1]", "[Announcement 2]", "[Announcement 3]"];
+  const annEl = $("#announce");
+  annEl.innerHTML = ANNOUNCEMENTS.map((t, i) => `<p class="announce-item ${i === 0 ? "on" : ""}">${t}</p>`).join("");
+  let annIdx = 0;
+  setInterval(() => {
+    const items = $$(".announce-item", annEl);
+    items[annIdx].classList.remove("on");
+    items[annIdx].classList.add("out");
+    annIdx = (annIdx + 1) % items.length;
+    const next = items[annIdx];
+    // Put the next message at the bottom without animating, then slide it up
+    next.style.transition = "none";
+    next.classList.remove("out");
+    next.offsetHeight;
+    next.style.transition = "";
+    next.classList.add("on");
+  }, 3000);
 
   // ============ TYPE-IN FOR THE HERO WORD ============
   // Types the word out once. Shows the full word straight away for reduced-motion users.
@@ -403,7 +465,7 @@
   ["#waHeader", "#waHero", "#waContact"].forEach(id => $(id).href = waLink("Hi, I'd like to know more about your shoes."));
 
   // Each card remembers its own chosen size and number of items
-  const cardState = PRODUCTS.map(p => ({ size: p.sizes[0], qty: 0 }));
+  const cardState = PRODUCTS.map(p => ({ size: p.sizes[0], qty: 0, color: allPhotos(p)[0].color, photo: 0 }));
 
   // ============ PRODUCT GRID ============
   const grid = $("#grid");
@@ -411,17 +473,18 @@
     <article data-i="${i}" class="card reveal rounded-3xl overflow-hidden border border-black">
       <div class="relative group">
         <div class="track flex aspect-[4/5] bg-black" data-track>
-          ${p.photos.map((src, j) => `<div class="relative w-full h-full overflow-hidden bg-black"><img src="${src}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none" loading="lazy"><img src="${src}" alt="${p.name} photo ${j + 1}" class="relative w-full h-full object-contain cursor-zoom-in" loading="lazy"></div>`).join("")}
+          ${photosOf(p).map((src, j) => `<div class="relative w-full h-full overflow-hidden bg-black"><img src="${src}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none" loading="lazy"><img src="${src}" alt="${p.name} photo ${j + 1}" class="relative w-full h-full object-contain cursor-zoom-in" loading="lazy"></div>`).join("")}
         </div>
-        ${p.photos.length > 1 ? `
+        ${photosOf(p).length > 1 ? `
         <button class="prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-500" aria-label="Previous photo">&lsaquo;</button>
         <button class="next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-500" aria-label="Next photo">&rsaquo;</button>
         ` : ""}
-        <span class="photo-count absolute top-3 right-3 rounded-full bg-black/70 text-[#f8d097] px-2.5 py-1 text-xs font-semibold">1/${p.photos.length}</span>
+        <span class="photo-count absolute top-3 right-3 rounded-full bg-black/70 text-[#f8d097] px-2.5 py-1 text-xs font-semibold">1/${photosOf(p).length}</span>
       </div>
       <div class="p-3 sm:p-6">
         <p class="text-[10px] tracking-[.3em] uppercase">${p.brand}</p>
         <h3 class="font-display text-sm sm:text-base mt-1 whitespace-nowrap overflow-x-auto no-scrollbar">${p.name}</h3>
+        ${p.colors ? `<p class="text-xs mt-1">Available in ${p.colors.map(c => `<button type="button" class="card-color font-semibold underline underline-offset-2" data-color="${c.name}">${c.name}</button>`).join(", ")}</p>` : ""}
         <div class="card-meta flex flex-wrap items-center justify-between gap-2 mt-2 text-sm">
           <span class="font-semibold text-black">${p.price}</span>
           <button type="button" class="view-btn text-[11px] uppercase tracking-widest underline underline-offset-4">View details</button>
@@ -463,7 +526,7 @@
     document.body.style.overflow = "";
   }
 
-  $$("#grid article").forEach(card => {
+  $$("#grid article").forEach((card, i) => {
     const track = $("[data-track]", card);
     const counter = $(".photo-count", card);
     const imgs = $$("img", track);
@@ -479,6 +542,8 @@
     track.addEventListener("scroll", () => {
       const active = Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth));
       counter.textContent = `${active + 1}/${total}`;
+      cardState[i].photo = active;
+      cardState[i].color = allPhotos(PRODUCTS[i])[active].color;
     }, { passive: true });
   });
 
@@ -506,7 +571,7 @@
     $$("#grid > article").forEach((card, i) => {
       const p = PRODUCTS[i];
       const catOk = activeCategory === "All Shoes" || p.category === activeCategory;
-      const match = catOk && [p.name, p.category, p.brand, ...(p.colors || [])].some(t => t.toLowerCase().includes(q));
+      const match = catOk && [p.name, p.category, p.brand, ...(p.colors || []).map(c => c.name)].some(t => t.toLowerCase().includes(q));
       card.classList.toggle("hidden", !match);
       if (match) shown++;
     });
@@ -576,10 +641,10 @@
   let cart = [];   // each item: { i: product index, size, qty }
   try { cart = JSON.parse(localStorage.getItem("cart") || "[]"); } catch (e) { cart = []; }
 
-  function addToCart(i, size, qty) {
-    const found = cart.find(c => c.i === i && c.size === size);
+  function addToCart(i, size, qty, color) {
+    const found = cart.find(c => c.i === i && c.size === size && (c.color || null) === (color || null));
     if (found) found.qty += qty;
-    else cart.push({ i, size, qty });
+    else cart.push({ i, size, qty, color: color || null });
     renderCart();
     showToast(found
       ? `+${qty} ${PRODUCTS[i].name}, size ${size} added to cart`
@@ -590,7 +655,8 @@
     return cart.map(c => {
       const p = PRODUCTS[c.i];
       const unit = priceValue(p);
-      return { ...c, name: p.name, photo: p.photos[0], unit, line: unit * c.qty };
+      const photo = (c.color && colorOf(p, c.color)?.photos[0]) || p.photos[0];
+      return { ...c, name: p.name + (c.color ? ` (${c.color})` : ""), photo, unit, line: unit * c.qty };
     });
   }
 
@@ -677,7 +743,7 @@
 
   // ============ POPUP (DETAILS PAGE) ============
   const modal = $("#productModal"), modalBox = $("#modalBox");
-  let modalIdx = 0, modalProduct = null, modalSize = null, modalQty = 1, modalPhoto = 0;
+  let modalIdx = 0, modalProduct = null, modalSize = null, modalQty = 1, modalPhoto = 0, modalColor = null;
 
   function renderModalSizes() {
     $("#modalSizes").innerHTML = modalProduct.sizes.map(s =>
@@ -685,20 +751,36 @@
     ).join("");
   }
 
+  function updateModalWa() {
+    const colour = modalColor ? ` in ${modalColor}` : "";
+    $("#modalWa").href = waLink(`Hi, I'd like to order the ${modalProduct.name}${colour} (${modalProduct.price}).`);
+  }
+  function renderModalColor() {
+    $("#modalColorWrap").classList.toggle("hidden", !modalProduct.colors);
+    $("#modalColors").textContent = modalColor || "";
+    updateModalWa();
+  }
+
+  // Showing a photo also sets the colour to the colour of that photo
   function showModalPhoto(n) {
-    const photos = modalProduct.photos;
-    modalPhoto = (n + photos.length) % photos.length;
-    $("#modalImg").src = photos[modalPhoto];
-    $("#modalBg").src = photos[modalPhoto];
+    const list = allPhotos(modalProduct);
+    modalPhoto = (n + list.length) % list.length;
+    const photo = list[modalPhoto];
+    modalColor = photo.color;
+    cardState[modalIdx].color = modalColor;
+    cardState[modalIdx].photo = modalPhoto;
+    $("#modalImg").src = photo.src;
+    $("#modalBg").src = photo.src;
     $("#modalImg").alt = `${modalProduct.name} photo ${modalPhoto + 1}`;
-    $("#modalCount").textContent = `${modalPhoto + 1} / ${photos.length}`;
-    $("#modalThumbs").innerHTML = photos.map((src, j) =>
-      `<button type="button" data-thumb="${j}" class="shrink-0 w-16 h-16 border-2 overflow-hidden ${j === modalPhoto ? "" : "opacity-60"}"><img src="${src}" alt="" class="w-full h-full object-cover"></button>`
+    $("#modalCount").textContent = `${modalPhoto + 1} / ${list.length}`;
+    $("#modalThumbs").innerHTML = list.map((o, j) =>
+      `<button type="button" data-thumb="${j}" class="shrink-0 w-16 h-16 border-2 overflow-hidden ${j === modalPhoto ? "" : "opacity-60"}"><img src="${o.src}" alt="" class="w-full h-full object-cover"></button>`
     ).join("");
-    const many = photos.length > 1;
+    const many = list.length > 1;
     $("#modalPrev").classList.toggle("hidden", !many);
     $("#modalNext").classList.toggle("hidden", !many);
     $("#modalThumbs").classList.toggle("hidden", !many);
+    renderModalColor();
   }
 
   function openModal(i) {
@@ -713,7 +795,7 @@
     $("#modalWa").href = waLink(`Hi, I'd like to order the ${modalProduct.name} (${modalProduct.price}).`);
     $("#modalInfo").textContent = modalProduct.info || "Quality pieces, made to fit well. Message us to check stock in your size.";
     $("#modalQty").textContent = modalQty;
-    showModalPhoto(0);
+    showModalPhoto(cardState[i].photo || 0);
     renderModalSizes();
     modal.classList.remove("opacity-0", "pointer-events-none");
     modal.classList.add("opacity-100");
@@ -740,6 +822,7 @@
     const chip = e.target.closest(".modal-size");
     if (!chip) return;
     modalSize = chip.dataset.size;
+    cardState[modalIdx].size = modalSize;
     renderModalSizes();
   });
   $("#modalMinus").addEventListener("click", () => { modalQty = Math.max(0, modalQty - 1); $("#modalQty").textContent = modalQty; });
@@ -748,8 +831,8 @@
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
   $("#modalAdd").addEventListener("click", () => {
     if (!modalQty) { showToast("Choose how many to add first"); return; }
-    closeModal();
-    addToCart(modalIdx, modalSize, modalQty);
+    if (modalProduct.colors && !modalColor) { showToast("Choose a colour first"); return; }
+    addToCart(modalIdx, modalSize, modalQty, modalColor);
   });
 
   // ============ ONE LISTENER FOR EVERYTHING ON THE CARDS ============
@@ -758,8 +841,8 @@
     $$(".card.wa-open").forEach(c => { if (!(link && c === link.closest("article"))) c.classList.remove("wa-open"); });
     if (link) {
       const article = link.closest("article");
-      const twoTap = window.matchMedia("(min-width: 1024px)").matches;
-      // From lg (1024px) up: first tap shows "Order on WhatsApp", second tap opens WhatsApp and resets the card
+      const twoTap = window.matchMedia("(min-width: 412px)").matches;
+      // From 412px up: first tap shows "Order on WhatsApp", second tap opens WhatsApp and resets the card
       if (twoTap && !article.classList.contains("wa-open")) {
         e.preventDefault();
         article.classList.add("wa-open");
@@ -767,6 +850,16 @@
       }
       showMiniLoader(article);
       if (twoTap) setTimeout(() => article.classList.remove("wa-open"), 400);
+    }
+
+    const colorBtn = e.target.closest(".card-color");
+    if (colorBtn) {
+      const card = colorBtn.closest("article");
+      const i = cardIndex(card);
+      const track = $("[data-track]", card);
+      const idx = allPhotos(PRODUCTS[i]).findIndex(o => o.color === colorBtn.dataset.color);
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      return;
     }
 
     const sizeBtn = e.target.closest(".card-size");
@@ -791,7 +884,8 @@
     if (addBtn) {
       const i = cardIndex(addBtn);
       if (!cardState[i].qty) { showToast("Choose how many to add first"); return; }
-      addToCart(i, cardState[i].size, cardState[i].qty);
+      if (PRODUCTS[i].colors && !cardState[i].color) { showToast("Choose a colour in the details first"); return; }
+      addToCart(i, cardState[i].size, cardState[i].qty, cardState[i].color);
       cardState[i].qty = 0;
       $(".card-qty", addBtn.closest("article")).textContent = 0;
       return;
