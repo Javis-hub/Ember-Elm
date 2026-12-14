@@ -9,7 +9,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root { --bg: #8E4585; --card:#000000; --text:#180e11; --muted:#ece3d9; --accent:#ffc30b; }
-  * { box-sizing:border-box; margin:0; padding:0; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
+  ::selection {
+    background: #8E4585;
+    color: #ffffff;
+  }
+  ::-moz-selection {
+    background: #8E4585;
+    color: #ffffff;
+  }
+
   body {
     min-height:100vh; background:var(--bg); 
     color:var(--text);
