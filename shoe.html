@@ -23,17 +23,6 @@
 </script>
 
 <style>
-     :root { --bg: #000000; --card:#f8d097; --text:#f8d097; --muted:#ece3d9; --accent:#000000; }
-  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
-  ::selection {
-    background: #000000;
-    color: #f8d097;
-  }
-  ::-moz-selection {
-    background: #000000;
-    color: #f8d097;
-  }
-  
   body { background: #f8d097 ; color:#000000; -webkit-font-smoothing:antialiased; }
   .gold-text {
     background: linear-gradient(120deg,#020100a9 0%,#f8d097 40%,#d3760b 55%,#000000 75%,#020201 100%);
@@ -61,14 +50,14 @@
   .card-actions .card-add { transition: flex .5s cubic-bezier(.22,1,.36,1), width .5s, padding .5s; }
   .card-actions .wa-btn { width:3rem; height:3rem; flex:0 0 3rem; border-radius:9999px; background:#22c55e; color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; white-space:nowrap; overflow:hidden; transition: flex .5s cubic-bezier(.22,1,.36,1), width .5s, padding .5s; }
   .card-actions .wa-label { display:none; }
-  @media (min-width: 412px) {
+  @media (min-width: 1024px) {
     .card.wa-open .card-actions .add-label { display:none; }
     .card.wa-open .card-actions .add-icon { display:inline-flex; }
     .card.wa-open .card-actions .card-add { flex:0 0 3rem; width:3rem; padding:0; }
     .card.wa-open .card-actions .wa-btn { flex:1 1 auto; width:auto; padding:0 1rem; }
     .card.wa-open .card-actions .wa-label { display:inline; color:#000; }
   }
-  @media (max-width: 411px) {
+  @media (max-width: 1023px) {
     .card-actions { min-width:0; }
     .card-actions .card-add { font-size:.6rem; letter-spacing:.06em; padding-left:.4rem; padding-right:.4rem; min-width:0; overflow:hidden; }
     .card-actions .add-label { white-space:nowrap; overflow:hidden; text-overflow:clip; }
@@ -78,7 +67,7 @@
   #modalBox * { color:#000; border-color:#000; }
   #modalPrev, #modalNext { background:rgba(248,208,151,.9); }
   #modalBox .modal-size.bg-black { background:#000; color:#fff; }
-  @media (max-width: 411px) {
+  @media (max-width: 1023px) {
     .card .card-meta, .card .card-sizes { display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:flex-start !important; text-align:left !important; }
     .card .card-sizes { gap:.5rem !important; }
     .card h3, .card .card-meta, .card .card-sizes { text-align:left !important; }
@@ -769,8 +758,8 @@
     $$(".card.wa-open").forEach(c => { if (!(link && c === link.closest("article"))) c.classList.remove("wa-open"); });
     if (link) {
       const article = link.closest("article");
-      const twoTap = window.matchMedia("(min-width: 412px)").matches;
-      // From 412px up: first tap shows "Order on WhatsApp", second tap opens WhatsApp and resets the card
+      const twoTap = window.matchMedia("(min-width: 1024px)").matches;
+      // From lg (1024px) up: first tap shows "Order on WhatsApp", second tap opens WhatsApp and resets the card
       if (twoTap && !article.classList.contains("wa-open")) {
         e.preventDefault();
         article.classList.add("wa-open");
