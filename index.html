@@ -4,19 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Birthday countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root { --bg: #8E4585; --card:#000000; --text:#180e11; --muted:#ece3d9; --accent:#ffc30b; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body {
     min-height:100vh; background:var(--bg); 
     color:var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: Poppins, system-ui, sans-serif;
     display:flex; align-items:center; justify-content:center;
     padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
-    text-align: center;
+    text-align:center;
   }
   main { width:100%; max-width:640px; }
-  h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); margin-bottom: 8px; color: var(--muted); }
+  h1 { font-size: clamp(1.5rem, 6vw, 2.8rem); margin-bottom: 8px; color: var(--muted); }
   .brand-titles { display:flex; align-items:center; justify-content:center; gap: 8px; margin-bottom: 8px; text-transform:lowercase; font-weight:700; }
   .brand-titles h2 { font-size: clamp(1.6rem, 5vw, 1.8rem); color: var(--muted) }
   .brand-titles span { font-size: 1.6rem; color: #ffc30b; }
@@ -53,12 +56,12 @@
   @media (max-width: 420px) { .grid { gap:8px; } .unit { padding:16px 4px; } }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-  
+  /* ===== Moving brand background: black base with gold and plum blobs ===== */
   body { background:#000; }
   .swim { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
   .blob { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.8; }
   .b1 { background:#d4a52a; top:-15vmax; left:-10vmax; animation: drift1 22s ease-in-out infinite alternate; }
-  .b2 { background:#8E4585; top:20vh; right:-20vmax; animation: drift2 26s ease-in-out infinite alternate; }
+  .b2 { background:#8E4585; top:40vh; right:-20vmax; animation: drift2 26s ease-in-out infinite alternate; }
   .b3 { background:#000000; bottom:-25vmax; left:10vw; opacity:.9; animation: drift3 30s ease-in-out infinite alternate; }
   .b4 { background:#ffc30b; width:40vmax; height:40vmax; top:40vh; left:30vw; opacity:.5; animation: drift4 18s ease-in-out infinite alternate; }
   @keyframes drift1 { to { transform: translate(55vw, 35vh) scale(1.15); } }
@@ -80,7 +83,7 @@
   <section class="countdown" id="countdown" aria-live="off">
     <h1>Something special is coming</h1>
     <div class="brand-titles"><h2>Ember & Elm </h2> <span>x</span> <h2>Ellaheart</h2></div> 
-    <p class="sub">Unlocks on her birthday</p>
+    <p class="sub">anticipating something wonderful</p>
     <div class="grid">
       <div class="unit"><div class="num" id="d">--</div><div class="label">Days</div></div>
       <div class="unit"><div class="num" id="h">--</div><div class="label">Hours</div></div>
