@@ -23,6 +23,17 @@
 </script>
 
 <style>
+     :root { --bg: #000000; --card:#f8d097; --text:#f8d097; --muted:#ece3d9; --accent:#000000; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
+  ::selection {
+    background: #000000;
+    color: #f8d097;
+  }
+  ::-moz-selection {
+    background: #000000;
+    color: #f8d097;
+  }
+  
   body { background: #f8d097 ; color:#000000; -webkit-font-smoothing:antialiased; }
   .gold-text {
     background: linear-gradient(120deg,#020100a9 0%,#f8d097 40%,#d3760b 55%,#000000 75%,#020201 100%);
@@ -50,14 +61,14 @@
   .card-actions .card-add { transition: flex .5s cubic-bezier(.22,1,.36,1), width .5s, padding .5s; }
   .card-actions .wa-btn { width:3rem; height:3rem; flex:0 0 3rem; border-radius:9999px; background:#22c55e; color:#fff; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; white-space:nowrap; overflow:hidden; transition: flex .5s cubic-bezier(.22,1,.36,1), width .5s, padding .5s; }
   .card-actions .wa-label { display:none; }
-  @media (min-width: 491px) {
+  @media (min-width: 412px) {
     .card.wa-open .card-actions .add-label { display:none; }
     .card.wa-open .card-actions .add-icon { display:inline-flex; }
     .card.wa-open .card-actions .card-add { flex:0 0 3rem; width:3rem; padding:0; }
     .card.wa-open .card-actions .wa-btn { flex:1 1 auto; width:auto; padding:0 1rem; }
     .card.wa-open .card-actions .wa-label { display:inline; color:#000; }
   }
-  @media (max-width: 490px) {
+  @media (max-width: 411px) {
     .card-actions { min-width:0; }
     .card-actions .card-add { font-size:.6rem; letter-spacing:.06em; padding-left:.4rem; padding-right:.4rem; min-width:0; overflow:hidden; }
     .card-actions .add-label { white-space:nowrap; overflow:hidden; text-overflow:clip; }
@@ -67,7 +78,7 @@
   #modalBox * { color:#000; border-color:#000; }
   #modalPrev, #modalNext { background:rgba(248,208,151,.9); }
   #modalBox .modal-size.bg-black { background:#000; color:#fff; }
-  @media (max-width: 490px) {
+  @media (max-width: 411px) {
     .card .card-meta, .card .card-sizes { display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:flex-start !important; text-align:left !important; }
     .card .card-sizes { gap:.5rem !important; }
     .card h3, .card .card-meta, .card .card-sizes { text-align:left !important; }
@@ -254,7 +265,7 @@
 </div>
 
 <!-- Floating cart button -->
-<button id="floatCart" type="button" aria-label="Open your cart" class="fixed bottom-5 right-5 z-[70] flex items-center gap-2 rounded-full bg-gold-500 text-black px-5 py-3 font-semibold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(212,165,42,.7)] hover:bg-gold-400 transition-all duration-500">
+<button id="floatCart" type="button" aria-label="Open your cart" class="fixed bottom-24 right-5 z-[70] flex items-center gap-2 rounded-full bg-gold-500 text-black px-5 py-3 font-semibold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(212,165,42,.7)] hover:bg-gold-400 transition-all duration-500">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
   Cart <span id="cartBadge" class="rounded-full bg-black text-gold-300 px-2 py-0.5 text-[10px]">0</span>
 </button>
@@ -755,10 +766,11 @@
   // ============ ONE LISTENER FOR EVERYTHING ON THE CARDS ============
   grid.addEventListener("click", e => {
     const link = e.target.closest('a[href^="https://wa.me"]');
+    $$(".card.wa-open").forEach(c => { if (!(link && c === link.closest("article"))) c.classList.remove("wa-open"); });
     if (link) {
       const article = link.closest("article");
-      const twoTap = window.matchMedia("(min-width: 491px)").matches;
-      // From 491px up: first tap shows "Order on WhatsApp", second tap opens WhatsApp and resets the card
+      const twoTap = window.matchMedia("(min-width: 412px)").matches;
+      // From 412px up: first tap shows "Order on WhatsApp", second tap opens WhatsApp and resets the card
       if (twoTap && !article.classList.contains("wa-open")) {
         e.preventDefault();
         article.classList.add("wa-open");
@@ -800,6 +812,9 @@
     if (viewBtn) openModal(cardIndex(viewBtn));
   });
 
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#grid")) $$(".card.wa-open").forEach(c => c.classList.remove("wa-open"));
+  });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { closeModal(); closeCartView(); }
   });
