@@ -480,11 +480,11 @@
         <button class="next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-500" aria-label="Next photo">&rsaquo;</button>
         ` : ""}
         <span class="photo-count absolute top-3 right-3 rounded-full bg-black/70 text-[#f8d097] px-2.5 py-1 text-xs font-semibold">1/${photosOf(p).length}</span>
+        ${p.colors ? `<div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">${p.colors.map(c => `<button type="button" class="card-color rounded-full bg-black/70 text-[#f8d097] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider" data-color="${c.name}">${c.name}</button>`).join("")}</div>` : ""}
       </div>
       <div class="p-3 sm:p-6">
         <p class="text-[10px] tracking-[.3em] uppercase">${p.brand}</p>
         <h3 class="font-display text-sm sm:text-base mt-1 whitespace-nowrap overflow-x-auto no-scrollbar">${p.name}</h3>
-        ${p.colors ? `<p class="text-xs mt-1">Available in ${p.colors.map(c => `<button type="button" class="card-color font-semibold underline underline-offset-2" data-color="${c.name}">${c.name}</button>`).join(", ")}</p>` : ""}
         <div class="card-meta flex flex-wrap items-center justify-between gap-2 mt-2 text-sm">
           <span class="font-semibold text-black">${p.price}</span>
           <button type="button" class="view-btn text-[11px] uppercase tracking-widest underline underline-offset-4">View details</button>
