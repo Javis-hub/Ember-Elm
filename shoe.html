@@ -566,14 +566,22 @@
   }
 
   function applyFilters() {
-    const q = $("#search").value.trim().toLowerCase();
+    // Each word must match the shoe name, brand, category or a colour, so "pink samba" finds the Samba
+    const words = $("#search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const q = words.join(" ");
     let shown = 0;
     $$("#grid > article").forEach((card, i) => {
       const p = PRODUCTS[i];
       const catOk = activeCategory === "All Shoes" || p.category === activeCategory;
-      const match = catOk && [p.name, p.category, p.brand, ...(p.colors || []).map(c => c.name)].some(t => t.toLowerCase().includes(q));
+      const fields = [p.name, p.category, p.brand, ...(p.colors || []).map(c => c.name)].map(t => t.toLowerCase());
+      const match = catOk && words.every(w => fields.some(t => t.includes(w)));
       card.classList.toggle("hidden", !match);
       if (match) shown++;
+      // Only a searched colour moves the photos to that colour; otherwise they show the default first photo
+      const colour = (p.colors || []).find(c => words.some(w => c.name.toLowerCase().includes(w)));
+      const track = $("[data-track]", card);
+      const idx = colour ? allPhotos(p).findIndex(o => o.color === colour.name) : 0;
+      track.scrollLeft = idx * track.clientWidth;
     });
     $("#noResults").classList.toggle("hidden", shown > 0);
 
