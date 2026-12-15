@@ -93,13 +93,25 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .bar { animation: loadbar 1.2s ease-in-out infinite; }
   @keyframes loadbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+
+    /* Moving background for the page loader */
+  #pageLoader > *:not(.loader-blob) { position:relative; z-index:1; }
+  .loader-blob { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.8; z-index:0; pointer-events:none; }
+  .lb1 { background:#d4a52a; width:45vmax; height:45vmax; top:-15vmax; left:-10vmax; opacity:.9; animation: lDrift1 22s ease-in-out infinite alternate; }
+  .lb2 { background:#cc73c1; width:70vmax; height:70vmax; top:20vh; right:-25vmax; animation: lDrift2 26s ease-in-out infinite alternate; }
+  .lb3 { background:#000000; width:45vmax; height:45vmax; bottom:-15vmax; left:10vw; opacity:.9; animation: lDrift3 30s ease-in-out infinite alternate; }
+  .lb4 { background:#ffc30b; width:30vmax; height:30vmax; top:40vh; left:30vw; opacity:.7; animation: lDrift4 18s ease-in-out infinite alternate; }
+  @keyframes lDrift1 { to { transform: translate(55vw, 35vh) scale(1.15); } }
+  @keyframes lDrift2 { to { transform: translate(-60vw, 30vh) scale(.9); } }
+  @keyframes lDrift3 { to { transform: translate(40vw, -55vh) scale(1.2); } }
+  @keyframes lDrift4 { to { transform: translate(-45vw, -25vh) scale(1.3); } }
 </style>
 </head>
 <body class="antialiased">
 
 <!-- Header -->
 <header class="fixed inset-x-0 top-0 z-50 nav-blur border-b border-black transition-colors duration-500" id="header">
-  <div id="announce" class="relative h-9 overflow-hidden bg-black text-white text-xs uppercase tracking-widest"></div>
+  <div id="announce" class="relative h-9 overflow-hidden bg-black text-amber-200 text-xs uppercase tracking-widest"></div>
   <div class="mx-auto max-w-7xl px-5 h-16 flex items-center justify-between">
     <a href="shoe.html" class="font-display text-md tracking-[.3em] gold-text font-bold capitalize" id="logo">ellaheart empire</a>
     <div class="ml-auto flex items-center gap-8">
@@ -197,8 +209,7 @@
   <!-- faq -->
   <section id="faq" class="text-left">
     <div class="reveal mb-10">
-      <p class="text-xs tracking-[.4em] uppercase text-black mb-3">Help</p>
-      <h2 class="font-display text-4xl text-black">FAQs</h2>
+      <h2 class="font-semibold text-4xl text-black">FAQs</h2>
     </div>
     <div class="reveal divide-y divide-black border-y border-black">
       <details class="group py-5">
@@ -241,9 +252,9 @@
   <section id="contact" class="mx-auto max-w-7xl px-5 py-20 text-left text-black">
     <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
       <div>
-        <p class="text-xs tracking-[.4em] uppercase mb-3">Contact</p>
-        <h2 class="font-display text-3xl mb-4">Order or ask a question</h2>
-        <p class="mb-2">Send a message and it opens in WhatsApp, or call:</p>
+        <p class="text-xs font-semibold tracking-[.4em] uppercase mb-3">Contact</p>
+        <h2 class="font-semibold text-4xl mb-4">Order or ask a question</h2>
+        <p class="mb-2">Please leave us a message, or call:</p>
         <p class="font-bold tracking-wider mb-8" id="phoneText">+234 000 000 0000</p>
         <form id="contactForm" class="space-y-4">
           <div>
@@ -262,7 +273,7 @@
         </form>
       </div>
       <div class="flex flex-col">
-        <p class="text-xs tracking-[.4em] uppercase mb-3">Follow us on TikTok</p>
+        <p class="text-sm font-semibold tracking-[.4em] uppercase mb-3">Follow us on TikTok</p>
         <div class="relative flex-1 min-h-[480px] lg:min-h-0">
           <div class="absolute inset-0 overflow-hidden">
             <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ellahearts_empire" data-unique-id="ellahearts_empire" data-embed-type="creator" style="max-width: 100%; min-width: 0; width: 100%;">
@@ -280,13 +291,17 @@
 
 <footer class="border-t border-black py-10 text-xs tracking-widest">
   <div class="max-w-7xl mx-auto px-5">
-    <p class="text-sm">&copy; 2026 <span id="footerName">ELLAHEART EMPIRE</span></p>
+    <p class="text-lg font-bold">&copy; 2026 <span id="footerName">ELLAHEART EMPIRE</span></p>
   <a href="#top" class="inline-block mt-3 hover:text-black/70 transition-colors duration-300 p-2 border rounded border-black hover:bg-black/60 hover:text-white">Back to top</a>
   </div>
 </footer>
 
 <!-- Page loader: shows when moving between the shoes and decor pages -->
-<div id="pageLoader" class="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center transition-opacity duration-500 opacity-100 pointer-events-none">
+<div id="pageLoader" class="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center transition-opacity duration-500 opacity-100 pointer-events-none overflow-hidden">
+  <span class="loader-blob lb1"></span>
+  <span class="loader-blob lb2"></span>
+  <span class="loader-blob lb3"></span>
+  <span class="loader-blob lb4"></span>
   <p class="gold-text font-display text-2xl sm:text-3xl tracking-[.25em] font-bold">EMBER &amp; ELM x ELLAHEART EMPIRE</p>
   <div class="w-40 h-px bg-gold-500/20 overflow-hidden"><div class="bar h-full w-1/2 bg-gold-400"></div></div>
 </div>
@@ -391,21 +406,23 @@
 
   const PRODUCTS = [
     //nike shoes
-    { name: "nike airforce 1-white", category: "Nike",   brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-airforce1/1.jpg", "products/nike-airforce1/2.jpg", "products/nike-airforce1/3.jpg"] },
-    { name: "nike air jordan 1", category: "nike", brand: "nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/airjordan-1/1.jpg", "products/airjordan-1/2.jpg", "products/airjordan-1/3.jpg", "products/airjordan-1/4.jpg"] },
+    { name: "Nike Panda", category: "Nike",   brand: "Nike", price: "₦20,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-panda/1.jpg", "products/nike-panda/2.jpg", "products/nike-panda/3.jpg"] },
+    { name: "Nike Airforce 1-white", category: "Nike",   brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-airforce1/1.jpg", "products/nike-airforce1/2.jpg", "products/nike-airforce1/3.jpg"] },
+    { name: "Nike Air Jordan 1", category: "Nike", brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/airjordan-1/1.jpg", "products/airjordan-1/2.jpg", "products/airjordan-1/3.jpg", "products/airjordan-1/4.jpg"] },
+    { name: "Nike Dunk SB-Rayssa Leal", category: "Nike", brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-sb/1.jpg", "products/nike-sb/2.jpg", "products/nike-sb/3.jpg"] },
     //new balance shoes
-    { name: "new balance 9060", category: "New Balance", brand: "new balance", price: "₦32,000", sizes: ["42","43","44","45", "46"], colors: [
+    { name: "New Balance 9060", category: "New Balance", brand: "new balance", price: "₦32,000", sizes: ["42","43","44","45", "46"], colors: [
       { name: "grey", photos: ["products/new-balance/1.jpg", "products/new-balance/2.jpg", "products/new-balance/3.jpg"] },
       { name: "black", photos: ["products/new-balance-black/1.jpg", "products/new-balance-black/2.jpg", ] },
       { name: "red", photos: ["products/new-balance-red/1.jpg", "products/new-balance-red/2.jpg",] }
     ] },
     //puma shoes
-    { name: "puma Speedcat", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["38","39","40","41","42","43","44","45"], colors: [
+    { name: "Puma Speedcat", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["38","39","40","41","42","43","44","45"], colors: [
       { name: "Black", photos: ["products/puma-speedcat-black/1.jpg", "products/puma-speedcat-black/2.jpg"] },
       { name: "Red", photos: ["products/puma-speedcat-red/1.jpg", "products/puma-speedcat-red/2.jpg", "products/puma-speedcat-red/3.jpg",] },
       { name: "Pink", photos: ["products/puma-speedcat-pink/1.jpg", "products/puma-speedcat-pink/2.jpg", "products/puma-speedcat-pink/3.jpg",] }
     ] },
-    { name: "puma suade xl", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["41","42","43","44","45","46"], colors: [
+    { name: "Puma Suade xl", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["41","42","43","44","45","46"], colors: [
       { name: "Black", photos: ["products/puma-suade-xl/1.jpg", "products/puma-suade-xl/2.jpg", "products/puma-suade-xl/3.jpg"] },
     ] },
     //adidas shoes
@@ -417,7 +434,7 @@
     { name: "Adidas Samba", category: "Adidas", brand: "Adidas", price: "₦27,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"], colors: [{ name: "White", photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"] }, { name: "Pink", photos: ["products/adidas-samba-pink/1.jpg", "products/adidas-samba-pink/2.jpg", "products/adidas-samba-pink/3.jpg", "products/adidas-samba-pink/4.jpg", ] }] },
     //corporate shoes & loafers
     { name: "Dr. Martens 1461 Double Stitch", category: "Corporate shoes & loafers", brand: "Dr. Martens", price: "₦40,000", sizes: ["40","41","42","43","44","45","46"], photos: ["products/doc-martens/1.jpg", "products/doc-martens/2.jpg", "products/doc-martens/3.jpg"]},
-    { name: "penny loafers", category: "penny loafers", brand: "penny loafers", price: "₦45,000", sizes: ["40","41","42","43","44","45","46"], colors: [
+    { name: "Penny Loafers For Men", category: "penny loafers", brand: "penny loafers", price: "₦45,000", sizes: ["40","41","42","43","44","45","46"], colors: [
       { name: "White", photos: ["products/penny-loafers/1.jpg", "products/penny-loafers/2.jpg", "products/penny-loafers/3.jpg"] },
       { name: "black", photos: ["products/penny-loafers-black/1.jpg", "products/penny-loafers-black/2.jpg", "products/penny-loafers-black/3.jpg"] }
     ] },
@@ -446,8 +463,7 @@
   const IDLE = "opacity-70";
 
   // ============ DELIVERY ANNOUNCEMENTS ============
-  // Edit these three messages. Each one slides up from the bottom in turn.
-  const ANNOUNCEMENTS = ["[Announcement 1]", "[Announcement 2]", "[Announcement 3]"];
+  const ANNOUNCEMENTS = ["DELIVERY WITHIN LAGOS TAKES UP TO 3 DAYS", "DELIVERY OUTSIDE LAGOS TAKES UP TO 5 DAYS", "WELCOME TO ELLAHEART EMPIRE - SHOP OUR SHOES AND ORDER ON WHATSAPP"];
   const annEl = $("#announce");
   annEl.innerHTML = ANNOUNCEMENTS.map((t, i) => `<p class="announce-item ${i === 0 ? "on" : ""}">${t}</p>`).join("");
   let annIdx = 0;
@@ -508,8 +524,8 @@
         ${p.colors ? `<div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">${p.colors.map(c => `<button type="button" class="card-color rounded-full bg-black/70 text-[#ffffff] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" data-color="${c.name}">${c.name}</button>`).join("")}</div>` : ""}
       </div>
       <div class="p-3 sm:p-6">
-        <p class="text-[10px] tracking-[.3em] uppercase">${p.brand}</p>
-        <h3 class="font-display text-sm sm:text-base mt-1 whitespace-nowrap overflow-x-auto no-scrollbar">${p.name}</h3>
+        <p class="text-[12px] tracking-[.3em] font-bold border-b-2 uppercase">Brand: ${p.brand}</p>
+        <h3 class="font-extrabold uppercase text-sm sm:text-base mt-1 whitespace-nowrap overflow-x-auto no-scrollbar">${p.name}</h3>
         <div class="mt-2 pb-3 border-b border-dashed border-black/30 flex items-center justify-between gap-2">
           <p class="font-bold text-lg text-black">${p.price}</p>
           <p class="text-sm whitespace-nowrap"><span class="text-xs opacity-70">Sizes</span> <span class="font-bold">${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}</span></p>
@@ -676,7 +692,7 @@
     return cart.map(c => {
       const p = PRODUCTS[c.i];
       const unit = priceValue(p);
-      const photo = (c.color && colorOf(p, c.color)?.photos[0]) || p.photos[0];
+      const photo = (c.color && colorOf(p, c.color)?.photos?.[0]) || p.photos?.[0] || p.colors?.[0]?.photos?.[0];
       return { ...c, name: p.name + (c.color ? ` (${c.color})` : ""), photo, unit, line: unit * c.qty };
     });
   }
