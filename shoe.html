@@ -190,7 +190,7 @@
       </div>
       <div id="tabs" class="flex gap-3 w-full overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-1 lg:flex-nowrap"></div>
     </div>
-    <div id="grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 [&>*]:min-w-0"></div>
+    <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 [&>*]:min-w-0"></div>
     <p id="noResults" class="hidden text-center mt-12">No shoes match that brand or name.</p>
   </section>
 
@@ -248,16 +248,41 @@
   </div>
 
   <!-- Contact -->
-  <section id="contact" class="mx-auto max-w-7xl px-5 py-20 text-left">
-    <div class="reveal max-w-3xl rounded-3xl border border-gold-500/20 bg-panel p-10">
-      <p class="text-xs tracking-[.4em] uppercase text-gold-500 mb-3">Contact</p>
-      <h2 class="font-display text-3xl text-gold-300 mb-4">Order or ask a question</h2>
-      <p class="text-gold-300/70 mb-2">Message on WhatsApp or call:</p>
-      <p class="text-gold-300 font-semibold tracking-wider mb-8" id="phoneText">+234 000 000 0000</p>
-      <a id="waContact" href="#" target="_blank" rel="noopener" class="btn inline-block rounded-full bg-gold-500 text-black px-8 py-4 font-semibold uppercase tracking-widest text-sm hover:bg-gold-400">Chat on WhatsApp</a>
-      <div class="mt-6 flex items-center gap-3">
-        <a id="igLink" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 rounded-full border border-gold-500/50 text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-black transition-colors duration-300"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-        <a id="ttLink" href="#" target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 rounded-full border border-gold-500/50 text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-black transition-colors duration-300"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12a3 3 0 1 1-3-3"/><path d="M9 3c.4 2.6 2.2 4.4 5 4.8"/></svg></a>
+  <section id="contact" class="mx-auto max-w-7xl px-5 py-20 text-left text-black">
+    <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+      <div>
+        <p class="text-xs tracking-[.4em] uppercase mb-3">Contact</p>
+        <h2 class="font-display text-3xl mb-4">Order or ask a question</h2>
+        <p class="mb-2">Send a message and it opens in WhatsApp, or call:</p>
+        <p class="font-bold tracking-wider mb-8" id="phoneText">+234 000 000 0000</p>
+        <form id="contactForm" class="space-y-4">
+          <div>
+            <label for="cName" class="block text-sm font-bold mb-1">Name</label>
+            <input id="cName" type="text" required class="w-full rounded-xl border border-black bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-black">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-sm font-bold mb-1">Phone (optional)</label>
+            <input id="cPhone" type="tel" class="w-full rounded-xl border border-black bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-black">
+          </div>
+          <div>
+            <label for="cMsg" class="block text-sm font-bold mb-1">Message</label>
+            <textarea id="cMsg" rows="4" required class="w-full rounded-xl border border-black bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-black"></textarea>
+          </div>
+          <button type="submit" class="w-full rounded-full bg-green-500 text-black py-3 font-semibold uppercase tracking-widest text-xs hover:bg-green-400 transition-colors duration-300">Send on WhatsApp</button>
+        </form>
+      </div>
+      <div class="flex flex-col">
+        <p class="text-xs tracking-[.4em] uppercase mb-3">Follow us on TikTok</p>
+        <div class="relative flex-1 min-h-[480px] lg:min-h-0">
+          <div class="absolute inset-0 overflow-hidden">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ellahearts_empire" data-unique-id="ellahearts_empire" data-embed-type="creator" style="max-width: 100%; min-width: 0; width: 100%;">
+              <section>
+                <a target="_blank" href="https://www.tiktok.com/@ellahearts_empire?refer=creator_embed">@ellahearts_empire</a>
+              </section>
+            </blockquote>
+          </div>
+        </div>
+        <script async src="https://www.tiktok.com/embed.js"></script>
       </div>
     </div>
   </section>
@@ -360,8 +385,6 @@
     heroText: "Browse the pieces, check the price and size, then order on WhatsApp in one tap.",
     whatsapp: "2347056696231",          
     phone: "+234 705 669 6231", 
-    instagram: "https://instagram.com/your_handle",
-    tiktok: "https://tiktok.com/@your_handle",
     about: "This is placeholder text. Replace it with her story, what she makes and why."
   };
 
@@ -472,9 +495,7 @@
   $("#footerName").textContent = FULL_NAME;
   $("#aboutText").textContent = CONFIG.about;
   $("#phoneText").textContent = CONFIG.phone;
-  $("#igLink").href = CONFIG.instagram;
-  $("#ttLink").href = CONFIG.tiktok;
-  ["#waHeader", "#waHero", "#waContact"].forEach(id => $(id).href = waLink("Hi, I'd like to know more about your shoes."));
+  ["#waHeader", "#waHero"].forEach(id => $(id).href = waLink("Hi, I'd like to know more about your shoes."));
 
   // Each card remembers its own chosen size and number of items
   const cardState = PRODUCTS.map(p => ({ size: p.sizes[0], qty: 0, color: allPhotos(p)[0].color, photo: 0 }));
@@ -924,13 +945,26 @@
     else if (view && typeof view.modal === "number" && PRODUCTS[view.modal]) openModal(view.modal);
   } catch (e) {}
 
+  // ============ CONTACT FORM: SENDS TO WHATSAPP ============
+  $("#contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#cName").value.trim();
+    const phone = $("#cPhone").value.trim();
+    const msg = $("#cMsg").value.trim();
+    const text = `Hi, my name is ${name}.${phone ? "\nPhone: " + phone : ""}\n${msg}`;
+    window.open(waLink(text), "_blank", "noopener");
+  });
+
   // ============ LOADING SCREENS ============
   const pageLoader = $("#pageLoader");
   const LOADER_TEXT = "Ember & Elm x Ellaheart Empire";
 
   function showPageLoader() { pageLoader.classList.remove("opacity-0"); pageLoader.classList.add("opacity-100"); }
   function hidePageLoader() { pageLoader.classList.remove("opacity-100"); pageLoader.classList.add("opacity-0"); }
-  window.addEventListener("load", () => setTimeout(hidePageLoader, 1800));
+  // Hide once the page structure is ready, without waiting for the TikTok script or photos
+  document.addEventListener("DOMContentLoaded", () => setTimeout(hidePageLoader, 1200));
+  // Safety net: hide the loader even if something never finishes loading
+  setTimeout(hidePageLoader, 2500);
   window.addEventListener("pageshow", hidePageLoader);
 
   // Moving between pages: show the full loader, then go to the page
