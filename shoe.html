@@ -6,7 +6,7 @@
 <title>Ellaheart Empire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -16,7 +16,7 @@
           gold: { 300: '#f5e6a8', 400: '#e8c75a', 500: '#d4a52a', 600: '#b08520' },
           panel: '#141414'
         },
-        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Inter', 'system-ui', 'sans-serif'] }
+        fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'], display: ['Poppins', 'system-ui', 'sans-serif'] }
       }
     }
   };
@@ -34,7 +34,7 @@
     color: #ffffff;
   }
   
-  body { background: #ffffff ; color:#000000; -webkit-font-smoothing:antialiased; font-family: Inter, system-ui, sans-serif; }
+  body { background: #ffffff ; color:#000000; -webkit-font-smoothing:antialiased; font-family: Poppins, system-ui, sans-serif; }
   button, input, select, textarea { font-family: inherit; }
   .gold-text {
     background: linear-gradient(120deg,#020100a9 0%,#ffffff 40%,#d3760b 55%,#000000 75%,#020201 100%);
@@ -70,7 +70,8 @@
   #modalBox { background:#ffffff; color:#000; }
   #modalBox * { color:#000; border-color:#000; }
   #modalBox, #modalBox * { font-weight:700 !important; }
-  #modalPrev, #modalNext { background:rgba(248,208,151,.9); }
+  #modalPrev, #modalNext { background:rgba(0,0,0,.6) !important; color:#ffffff !important; border:0 !important; }
+  #modalClose { background:rgba(0,0,0,.6) !important; color:#ffffff !important; border:0 !important; }
   #modalBox .modal-size.bg-black, #modalBox .modal-color.bg-black { background:#000; color:#fff; }
   @media (max-width: 767px) {
     .card .card-meta, .card .card-sizes { display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:flex-start !important; text-align:left !important; }
@@ -186,13 +187,14 @@
       <p class="text-md tracking-[.4em] font-bold uppercase mb-6">Shoes Collection</p>
       <p class="mt-6 text-sm sm:text-base md:text-lg max-w-xl leading-relaxed" id="heroText">Browse the pieces, check the price and size, then order on WhatsApp in one tap.</p>
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-start">
-        <a href="#collection" class="btn rounded-full bg-gold-500 text-black px-8 py-4 font-bold uppercase tracking-widest text-sm hover:bg-gold-400">Explore Collection</a>
-        <a id="waHero" href="#" target="_blank" rel="noopener" class="btn rounded-full flex items-center justify-center gap-0.5 border-black bg-green-500 px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-green-400 hover:text-black">
+        <a href="#collection" class="btn w-full sm:w-auto text-center rounded-full bg-gold-500 text-black px-8 py-4 font-bold uppercase tracking-widest text-sm hover:bg-gold-400">Explore Collection</a>
+        <a id="waHero" href="#" target="_blank" rel="noopener" class="btn w-full sm:w-auto rounded-full flex items-center justify-center gap-2 border-black bg-green-500 px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-green-400 hover:text-black">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
           <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/>
         </svg>
           Chat on WhatsApp</a>
       </div>
+      <p id="heroStats" class="mt-8 text-sm sm:text-base leading-relaxed max-w-xl"></p>
     </div>
     <div class="grid grid-cols-2 gap-4 w-full lg:w-auto lg:flex-1 lg:min-w-0 lg:max-w-[480px]">
       <img src="images/hero1.jpg" alt="Ellaheart Empire hero 1" class="w-full aspect-[4/5] object-cover rounded-3xl">
@@ -340,22 +342,21 @@
 <div id="productModal" class="fixed inset-0 z-[80] bg-black/80 flex items-end sm:items-center justify-center sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Shoe details">
   <div id="modalBox" class="relative w-full sm:max-w-5xl max-h-[92vh] overflow-y-auto border border-gold-500/30 bg-panel translate-y-full sm:translate-y-6 sm:opacity-0 transition-[transform,opacity] duration-200 ease-out will-change-transform">
     <div class="sticky top-0 z-10 h-0">
-      <button id="modalClose" type="button" aria-label="Close" class="absolute top-8 right-4 z-10 rounded-full border border-black bg-white w-10 h-10 text-black text-xl hover:bg-gold-500 hover:text-black transition-colors duration-200">&times;</button>
+      <button id="modalClose" type="button" aria-label="Close" class="absolute top-8 right-4 z-10 rounded-full w-11 h-11 text-xl transition-colors duration-200">&times;</button>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 [&>*]:min-w-0">
       <div>
         <div class="relative aspect-[4/5] overflow-hidden bg-black">
           <img id="modalBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none">
           <img id="modalImg" src="" alt="" class="relative w-full h-full object-contain cursor-zoom-in">
-          <button id="modalPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-black transition-colors duration-200">&lsaquo;</button>
-          <button id="modalNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-black transition-colors duration-200">&rsaquo;</button>
+          <button id="modalPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 text-white text-2xl transition-colors duration-200">&lsaquo;</button>
+          <button id="modalNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 text-white text-2xl transition-colors duration-200">&rsaquo;</button>
           <span id="modalCount" class="absolute bottom-3 left-3 rounded-full bg-black/70 text-[#ffffff] px-2.5 py-1 text-xs font-bold">1 / 1</span>
         </div>
         <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar mt-2"></div>
-        <p class="mt-2 text-center text-[11px] text-gold-500/60">Tap the photo to zoom</p>
       </div>
       <div class="p-6 sm:p-8">
-        <p id="modalBrand" class="text-[10px] tracking-[.3em] uppercase"></p>
+        <div id="modalBrand" class="flex justify-between gap-4 text-sm py-2"></div>
         <h3 id="modalName" class="font-display text-4xl font-bold text-gold-300 mt-1"></h3>
         <p id="modalPrice" class="text-2xl text-gold-400 font-bold mt-2 pb-4 border-b border-dashed border-black/30"></p>
         <div id="modalColorWrap" class="mt-4 pb-4 border-b border-dashed border-black/30 hidden">
@@ -493,6 +494,46 @@
   const ACTIVE = "font-bold underline";
   const IDLE = "opacity-70";
 
+  // ============ DRAGGABLE DAY / DARK TOGGLE ============
+  // Drag the button anywhere on screen so it never covers the popup's +/- buttons.
+  (() => {
+    const btn = $("#themeToggle");
+    let drag = null, moved = false;
+    btn.style.touchAction = "none";
+    btn.style.position = "fixed";
+    btn.style.zIndex = "85";
+    btn.style.userSelect = "none";
+    btn.addEventListener("pointerdown", e => {
+      const r = btn.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY };
+      moved = false;
+      btn.setPointerCapture(e.pointerId);
+    });
+    btn.addEventListener("pointermove", e => {
+      if (!drag) return;
+      if (!moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+      if (!moved) btn.style.transition = "none";
+      moved = true;
+      const left = Math.min(Math.max(0, e.clientX - drag.dx), innerWidth - btn.offsetWidth);
+      const top = Math.min(Math.max(0, e.clientY - drag.dy), innerHeight - btn.offsetHeight);
+      Object.assign(btn.style, { left: left + "px", top: top + "px", right: "auto", bottom: "auto" });
+    });
+    const endDrag = () => { drag = null; btn.style.transition = ""; };
+    btn.addEventListener("pointerup", endDrag);
+    btn.addEventListener("pointercancel", endDrag);
+    // A drag should not also count as a click that switches the theme
+    window.addEventListener("click", e => {
+      if (moved && e.target.closest("#themeToggle")) { e.stopPropagation(); e.preventDefault(); moved = false; }
+    }, true);
+    // Keep it on screen when the window or phone rotates
+    window.addEventListener("resize", () => {
+      if (!btn.style.left) return;
+      const r = btn.getBoundingClientRect();
+      btn.style.left = Math.min(r.left, innerWidth - r.width) + "px";
+      btn.style.top = Math.min(r.top, innerHeight - r.height) + "px";
+    });
+  })();
+
   // ============ DAY / DARK MODE ============
   const themeBtn = $("#themeToggle");
   function applyTheme(dark) {
@@ -548,6 +589,11 @@
   $("#logo").textContent = FULL_NAME;
   typeOnce($("#heroWord1"), CONFIG.brandName, () => typeOnce($("#heroWord2"), CONFIG.brandName2));
   $("#heroText").textContent = CONFIG.heroText;
+  {
+    const prices = PRODUCTS.map(priceValue).filter(n => n > 0);
+    const sizeNums = PRODUCTS.flatMap(p => p.sizes.map(Number)).filter(n => !isNaN(n));
+    $("#heroStats").textContent = `${PRODUCTS.length} styles in sizes ${Math.min(...sizeNums)}–${Math.max(...sizeNums)}, priced from ${money(Math.min(...prices))} to ${money(Math.max(...prices))}.`;
+  }
   $("#collectionTitle").textContent = CONFIG.collectionTitle;
   $("#footerName").textContent = FULL_NAME;
   $("#aboutText").textContent = CONFIG.about;
@@ -562,7 +608,7 @@
   grid.innerHTML = PRODUCTS.map((p, i) => `
     <article data-i="${i}" class="card reveal rounded-3xl overflow-hidden border border-black">
       <div class="relative group">
-        <div class="track flex aspect-[4/5] bg-black" data-track>
+        <div class="track flex aspect-square bg-black" data-track>
           ${photosOf(p).map((src, j) => `<div class="relative w-full h-full overflow-hidden bg-black"><img src="${src}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none" loading="lazy"><img src="${src}" alt="${p.name} photo ${j + 1}" class="relative w-full h-full object-contain cursor-zoom-in" loading="lazy"></div>`).join("")}
         </div>
         ${photosOf(p).length > 1 ? `
@@ -575,11 +621,14 @@
       <div class="p-3 sm:p-6">
         <p class="text-[12px] tracking-[.3em] font-bold border-b-2 uppercase">Brand: ${p.brand}</p>
         <h3 class="font-bold sm:font-extrabold ca text-sm sm:text-lg mt-1 whitespace-nowrap overflow-x-auto no-scrollbar">${p.name}</h3>
-        <div class="mt-2 pb-3 border-b border-dashed border-black/30 flex items-center justify-between gap-2">
-          <p class="font-bold text-lg text-black">${p.price}</p>
-          <p class="text-sm whitespace-nowrap"><span class="text-xs opacity-70">Sizes</span> <span class="font-bold">${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}</span></p>
+        <div class="mt-2 pb-3 border-b border-dashed border-black/30">
+          <p class="font-bold text-xl text-gold-500">${p.price}</p>
         </div>
-        <button type="button" class="view-btn mt-4 w-full rounded-full bg-gold-500 text-black py-3 font-semibold text-sm hover:bg-gold-400">View Details</button>
+        <div class="mt-3">
+          <p class="text-xs opacity-70">Sizes</p>
+          <p class="font-bold text-base whitespace-nowrap">${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}</p>
+        </div>
+        <button type="button" class="view-btn mt-4 w-full rounded-full border border-black bg-transparent text-black py-3 font-semibold text-sm hover:bg-gold-500 hover:text-black">View Details</button>
         <div class="mt-3 card-actions">
           <a href="${waLink(orderCardText(p))}" target="_blank" rel="noopener"
            class="wa-btn" aria-label="Order on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span class="wa-label">Order on WhatsApp</span></a>
@@ -862,7 +911,7 @@
     $("#modalImg").alt = `${modalProduct.name} photo ${modalPhoto + 1}`;
     $("#modalCount").textContent = `${modalPhoto + 1} / ${list.length}`;
     $("#modalThumbs").innerHTML = list.map((o, j) =>
-      `<button type="button" data-thumb="${j}" class="shrink-0 w-16 h-16 border-2 overflow-hidden ${j === modalPhoto ? "" : "opacity-60"}"><img src="${o.src}" alt="" class="w-full h-full object-cover"></button>`
+      `<button type="button" data-thumb="${j}" class="shrink-0 w-16 h-16 border-2 overflow-hidden ${j === modalPhoto ? "border-gold-500" : "border-transparent opacity-60"}"><img src="${o.src}" alt="" class="w-full h-full object-cover"></button>`
     ).join("");
     const many = list.length > 1;
     $("#modalPrev").classList.toggle("hidden", !many);
@@ -877,7 +926,8 @@
     modalProduct = PRODUCTS[i];
     modalSize = cardState[i].size;
     modalQty = cardState[i].qty;
-    $("#modalBrand").textContent = modalProduct.brand;
+    const brandRow = $("#modalBrand");
+    brandRow.innerHTML = `<span class="opacity-70">Brand</span><span class="font-bold">${modalProduct.brand}</span>`;
     $("#modalName").textContent = modalProduct.name;
     $("#modalPrice").textContent = modalProduct.price;
     $("#modalWa").href = waLink(`Hi, I'd like to order the ${modalProduct.name} (${modalProduct.price}).`);
