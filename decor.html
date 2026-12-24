@@ -32,25 +32,25 @@
 
   /* Apple-style motion: soft rise, blur clears as the item enters */
   .reveal { opacity:0; transform: translateY(44px); filter: blur(10px);
-    transition: opacity 1s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease); }
+    transition: opacity .2s var(--ease), transform .2s var(--ease), filter .2s var(--ease); }
   .reveal.in { opacity:1; transform:none; filter:none; }
-  .hero-in { animation: rise 1.2s var(--ease) both; animation-delay: var(--d, 0ms); }
+  .hero-in { animation: rise .5s var(--ease) both; animation-delay: var(--d, 0ms); }
   @keyframes rise { from { opacity:0; transform: translateY(28px); filter: blur(12px); } to { opacity:1; transform:none; filter:none; } }
 
   /* Buttons: gentle lift on hover, slight press on tap */
-  .btn { transition: transform .6s var(--ease), background-color .4s, color .4s, box-shadow .6s var(--ease); }
+  .btn { transition: transform .2s var(--ease), background-color .2s, color .2s, box-shadow .2s var(--ease); }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -16px rgba(0,0,0,.45); }
   .btn:active { transform: scale(.97); }
 
   /* Cards: lift on hover once they are on screen */
-  .card.in { transition: transform .8s var(--ease), box-shadow .8s var(--ease), opacity 1s var(--ease), filter 1s var(--ease); }
+  .card.in { transition: transform .2s var(--ease), box-shadow .2s var(--ease), opacity .2s var(--ease), filter .2s var(--ease); }
   .card.in:hover { transform: translateY(-8px); box-shadow: 0 40px 70px -35px rgba(40,0,40,.7); }
   .track { scroll-snap-type:x mandatory; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .track::-webkit-scrollbar { display:none; }
   .track > * { flex:0 0 100%; min-width:0; scroll-snap-align:start; }
-  .track img { transition: transform 1s var(--ease); }
+  .track img { transition: transform .2s var(--ease); }
   .card:hover .track img { transform: scale(1.04); }
-  .dot { transition: width .6s var(--ease), background-color .6s; }
+  .dot { transition: width .2s var(--ease), background-color .2s; }
 
   .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
   .no-scrollbar { scrollbar-width:none; -ms-overflow-style:none; }
@@ -79,14 +79,14 @@
 <body class="antialiased">
 
 <!-- Header -->
-<header class="fixed inset-x-0 top-0 z-50 nav-blur bg-plum/80 border-b border-white/15 transition-colors duration-500" id="header">
+<header class="fixed inset-x-0 top-0 z-50 nav-blur bg-plum/80 border-b border-white/15 transition-colors duration-200" id="header">
   <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
     <a href="decor.html" class="font-bold text-lg tracking-[.2em] uppercase" id="logo">Ember &amp; Elm</a>
     <nav class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest">
-      <a href="shoe.html" class="hover:opacity-70 transition-opacity duration-300">Shoes</a>
-      <a href="decor.html" class="hover:opacity-70 transition-opacity duration-300">Home Decor</a>
-      <a href="#about" class="hover:opacity-70 transition-opacity duration-300">About</a>
-      <a href="#contact" class="hover:opacity-70 transition-opacity duration-300">Contact</a>
+      <a href="shoe.html" class="hover:opacity-70 transition-opacity duration-200">Shoes</a>
+      <a href="decor.html" class="hover:opacity-70 transition-opacity duration-200">Home Decor</a>
+      <a href="#about" class="hover:opacity-70 transition-opacity duration-200">About</a>
+      <a href="#contact" class="hover:opacity-70 transition-opacity duration-200">Contact</a>
     </nav>
     <div class="flex items-center gap-3">
       <a id="waHeader" href="#" target="_blank" rel="noopener" class="btn hidden sm:inline-block rounded-full border border-white/70 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white hover:text-plum">WhatsApp</a>
@@ -109,9 +109,9 @@
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.14),transparent_60%)]"></div>
     <div class="relative max-w-3xl">
       <p class="hero-in text-xs tracking-[.4em] uppercase mb-6" style="--d:0ms">Home Decor</p>
-      <h1 class="hero-in font-bold text-5xl sm:text-7xl leading-tight" style="--d:150ms" id="heroTitle">Ember &amp; Elm</h1>
-      <p class="hero-in mt-6 text-white/90 text-base sm:text-lg max-w-xl mx-auto leading-relaxed" style="--d:300ms" id="heroText">Browse the pieces, check the price and size, then order on WhatsApp in one tap.</p>
-      <div class="hero-in mt-10 flex flex-col sm:flex-row gap-4 justify-center" style="--d:450ms">
+      <h1 class="hero-in font-bold text-5xl sm:text-7xl leading-tight" style="--d:60ms" id="heroTitle">Ember &amp; Elm</h1>
+      <p class="hero-in mt-6 text-white/90 text-base sm:text-lg max-w-xl mx-auto leading-relaxed" style="--d:120ms" id="heroText">Browse the pieces, check the price and size, then order on WhatsApp in one tap.</p>
+      <div class="hero-in mt-10 flex flex-col sm:flex-row gap-4 justify-center" style="--d:180ms">
         <a href="#collection" class="btn rounded-full bg-white text-plum px-8 py-4 font-semibold uppercase tracking-widest text-sm">Explore Collection</a>
         <a id="waHero" href="#" target="_blank" rel="noopener" class="btn rounded-full border border-white/70 px-8 py-4 font-semibold uppercase tracking-widest text-sm hover:bg-white hover:text-plum">Chat on WhatsApp</a>
       </div>
@@ -128,7 +128,7 @@
     <div class="reveal max-w-md mx-auto mb-6">
       <label for="search" class="sr-only">Search pieces by name, category or brand</label>
       <input id="search" type="search" placeholder="Search by name"
-        class="w-full rounded-full bg-transparent border border-white/70 px-6 py-3 text-white placeholder-white/70 outline-none focus:border-white focus:ring-2 focus:ring-white/40 transition-all duration-500">
+        class="w-full rounded-full bg-transparent border border-white/70 px-6 py-3 text-white placeholder-white/70 outline-none focus:border-white focus:ring-2 focus:ring-white/40 transition-all duration-200">
       <p id="resultCount" class="mt-3 text-center text-sm text-white/85"></p>
     </div>
     <div id="tabs" class="reveal flex justify-center gap-3 overflow-x-auto pb-2 mb-12 no-scrollbar"></div>
@@ -159,37 +159,37 @@
 
 <footer class="border-t border-white/15 py-10 text-center text-xs tracking-widest text-white/85">
   <p>&copy; 2026 <span id="footerName">Ember &amp; Elm</span></p>
-  <a href="#top" class="inline-block mt-3 hover:opacity-70 transition-opacity duration-300">Back to top</a>
+  <a href="#top" class="inline-block mt-3 hover:opacity-70 transition-opacity duration-200">Back to top</a>
 </footer>
 
 <!-- Page loader: shows when moving between the shoes and decor pages -->
-<div id="pageLoader" class="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center transition-opacity duration-500 opacity-100 pointer-events-none">
+<div id="pageLoader" class="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center transition-opacity duration-200 opacity-100 pointer-events-none">
   <p class="font-bold text-2xl sm:text-3xl tracking-[.25em] text-white">EMBER &amp; ELM x ELLAHEART EMPIRE</p>
   <div class="w-40 h-px bg-white/25 overflow-hidden"><div class="bar h-full w-1/2 bg-white"></div></div>
 </div>
 
 <!-- Floating cart button -->
-<button id="floatCart" type="button" aria-label="Open your cart" class="fixed bottom-24 right-5 z-[85] flex items-center gap-2 rounded-full bg-white text-plum px-5 py-3 font-bold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(0,0,0,.45)] hover:bg-pop hover:text-black transition-all duration-500">
+<button id="floatCart" type="button" aria-label="Open your cart" class="fixed bottom-24 right-5 z-[85] flex items-center gap-2 rounded-full bg-white text-plum px-5 py-3 font-bold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(0,0,0,.45)] hover:bg-pop hover:text-black transition-all duration-200">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
   Cart <span id="cartBadge" class="rounded-full bg-plum text-white px-2 py-0.5 text-[10px]">0</span>
 </button>
 
 <!-- Toast: confirms each add to cart -->
-<div id="toast" class="fixed left-1/2 bottom-24 z-[95] -translate-x-1/2 max-w-[90vw] rounded-full bg-white text-plum px-5 py-3 text-xs font-semibold tracking-wider opacity-0 translate-y-3 pointer-events-none transition-all duration-500"></div>
+<div id="toast" class="fixed left-1/2 bottom-24 z-[95] -translate-x-1/2 max-w-[90vw] rounded-full bg-white text-plum px-5 py-3 text-xs font-semibold tracking-wider opacity-0 translate-y-3 pointer-events-none transition-all duration-200"></div>
 
 <!-- Piece popup: photos, zoom, details, option, number of items and add to cart -->
-<div id="productModal" class="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 opacity-0 pointer-events-none transition-opacity duration-500" role="dialog" aria-modal="true" aria-label="Piece details">
-  <div id="modalBox" class="relative w-full sm:max-w-5xl max-h-[92vh] overflow-y-auto border border-black/30 translate-y-full sm:translate-y-6 sm:opacity-0 transition-all duration-700 ease-out" style="transition-timing-function: var(--ease)">
+<div id="productModal" class="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Piece details">
+  <div id="modalBox" class="relative w-full sm:max-w-5xl max-h-[92vh] overflow-y-auto border border-black/30 translate-y-full sm:translate-y-6 sm:opacity-0 transition-all duration-200 ease-out" style="transition-timing-function: var(--ease)">
     <div class="sticky top-0 z-10 h-0">
-      <button id="modalClose" type="button" aria-label="Close" class="absolute top-8 right-4 z-10 rounded-full border border-black bg-white w-10 h-10 text-black text-xl hover:bg-plum hover:text-white transition-colors duration-300">&times;</button>
+      <button id="modalClose" type="button" aria-label="Close" class="absolute top-8 right-4 z-10 rounded-full border border-black bg-white w-10 h-10 text-black text-xl hover:bg-plum hover:text-white transition-colors duration-200">&times;</button>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 [&>*]:min-w-0">
       <div>
         <div class="relative aspect-[4/5] overflow-hidden bg-black">
           <img id="modalBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none">
           <img id="modalImg" src="" alt="" class="relative w-full h-full object-contain cursor-zoom-in">
-          <button id="modalPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-white hover:text-plum transition-colors duration-300">&lsaquo;</button>
-          <button id="modalNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-white hover:text-plum transition-colors duration-300">&rsaquo;</button>
+          <button id="modalPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-white hover:text-plum transition-colors duration-200">&lsaquo;</button>
+          <button id="modalNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-white hover:text-plum transition-colors duration-200">&rsaquo;</button>
           <span id="modalCount" class="absolute bottom-3 left-3 rounded-full bg-black/70 text-white px-2.5 py-1 text-xs font-bold">1 / 1</span>
         </div>
         <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar mt-2"></div>
@@ -206,9 +206,9 @@
         <div class="mt-4 pb-4 border-b border-dashed border-black/30 flex items-center justify-between">
           <p class="text-xs uppercase tracking-widest">Number of items</p>
           <div class="flex items-center gap-3">
-            <button id="modalMinus" type="button" aria-label="Fewer" class="w-9 h-9 rounded-full border border-black text-lg hover:bg-black hover:text-pop transition-colors duration-300">&minus;</button>
+            <button id="modalMinus" type="button" aria-label="Fewer" class="w-9 h-9 rounded-full border border-black text-lg hover:bg-black hover:text-pop transition-colors duration-200">&minus;</button>
             <span id="modalQty" class="w-6 text-center font-bold">1</span>
-            <button id="modalPlus" type="button" aria-label="More" class="w-9 h-9 rounded-full border border-black text-lg hover:bg-black hover:text-pop transition-colors duration-300">+</button>
+            <button id="modalPlus" type="button" aria-label="More" class="w-9 h-9 rounded-full border border-black text-lg hover:bg-black hover:text-pop transition-colors duration-200">+</button>
           </div>
         </div>
         <div class="sticky bottom-0 sm:static bg-pop pt-3 pb-4 sm:pt-0 sm:pb-0 mt-4 sm:mt-6">
@@ -221,24 +221,24 @@
 </div>
 
 <!-- Cart page: opens from the floating cart button -->
-<section id="cartView" aria-label="Your cart" class="fixed inset-0 z-[88] bg-plum text-white flex flex-col translate-y-full transition-transform duration-500 ease-out">
+<section id="cartView" aria-label="Your cart" class="fixed inset-0 z-[88] bg-plum text-white flex flex-col translate-y-full transition-transform duration-200 ease-out">
   <div class="flex items-center justify-between px-5 h-16 border-b border-white/20">
     <h2 class="text-2xl font-bold">Your cart</h2>
-    <button id="cartClose" type="button" class="rounded-full border border-white/70 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white hover:text-plum transition-colors duration-300">Back to shop</button>
+    <button id="cartClose" type="button" class="rounded-full border border-white/70 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white hover:text-plum transition-colors duration-200">Back to shop</button>
   </div>
   <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3 w-full max-w-2xl mx-auto"></div>
   <div class="border-t border-white/20 p-5 w-full max-w-2xl mx-auto">
     <div class="flex justify-between text-sm"><span>Total items</span><span id="cartTotalItems">0</span></div>
     <div class="flex justify-between text-xl font-bold mt-2"><span>Total amount</span><span id="cartTotal">₦0</span></div>
-    <button id="cartClear" type="button" class="mt-3 w-full rounded-full border border-white/70 py-3 font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-plum transition-colors duration-300">Clear all</button>
+    <button id="cartClear" type="button" class="mt-3 w-full rounded-full border border-white/70 py-3 font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-plum transition-colors duration-200">Clear all</button>
     <button id="cartSend" type="button" class="btn mt-5 w-full rounded-full bg-green-500 text-black py-3 font-bold uppercase tracking-widest text-xs hover:bg-green-400 disabled:opacity-40">Send order on WhatsApp</button>
   </div>
 </section>
 
 <!-- Lightbox -->
-<div id="lightbox" class="fixed inset-0 z-[90] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <img id="lbImg" src="" alt="" class="max-h-[85vh] max-w-full object-contain scale-95 transition-transform duration-500 ease-out">
-  <button id="lbClose" aria-label="Close photo" class="absolute top-5 right-5 rounded-full border border-white/70 w-11 h-11 text-white text-xl hover:bg-white hover:text-plum transition-colors duration-300">&times;</button>
+<div id="lightbox" class="fixed inset-0 z-[90] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbImg" src="" alt="" class="max-h-[85vh] max-w-full object-contain scale-95 transition-transform duration-200 ease-out">
+  <button id="lbClose" aria-label="Close photo" class="absolute top-5 right-5 rounded-full border border-white/70 w-11 h-11 text-white text-xl hover:bg-white hover:text-plum transition-colors duration-200">&times;</button>
 </div>
 
 <script>
@@ -300,8 +300,8 @@
           ${p.photos.map((src, j) => `<img src="${src}" alt="${p.name} photo ${j + 1}" class="w-full h-full object-cover cursor-pointer" loading="lazy">`).join("")}
         </div>
         ${p.photos.length > 1 ? `
-        <button class="prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-500" aria-label="Previous photo">&lsaquo;</button>
-        <button class="next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-500" aria-label="Next photo">&rsaquo;</button>
+        <button class="prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200" aria-label="Previous photo">&lsaquo;</button>
+        <button class="next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200" aria-label="Next photo">&rsaquo;</button>
         <div class="absolute bottom-3 inset-x-0 flex justify-center gap-2">
           ${p.photos.map((_, j) => `<span class="dot h-2 rounded-full ${j === 0 ? "w-6 bg-white" : "w-2 bg-white/40"}"></span>`).join("")}
         </div>` : ""}
@@ -547,7 +547,7 @@
 
   function renderModalOpts() {
     $("#modalOpts").innerHTML = modalProduct.sizes.map(s =>
-      `<button type="button" data-opt="${s}" class="modal-size shrink-0 rounded-sm border px-3 py-2 text-xs font-bold transition-colors duration-300 ${s === modalOpt ? "is-on" : "opacity-70"}">${s}</button>`
+      `<button type="button" data-opt="${s}" class="modal-size shrink-0 rounded-sm border px-3 py-2 text-xs font-bold transition-colors duration-200 ${s === modalOpt ? "is-on" : "opacity-70"}">${s}</button>`
     ).join("");
   }
 
@@ -664,7 +664,7 @@
       e.preventDefault();
       const href = a.getAttribute("href");
       showPageLoader();
-      setTimeout(() => { location.href = href; }, 800);
+      setTimeout(() => { location.href = href; }, 300);
     });
   });
 
@@ -674,7 +674,7 @@
     let m = card.querySelector(".mini-loader");
     if (!m) {
       m = document.createElement("div");
-      m.className = "mini-loader absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/90 transition-opacity duration-500 opacity-0 pointer-events-none";
+      m.className = "mini-loader absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/90 transition-opacity duration-200 opacity-0 pointer-events-none";
       m.innerHTML = '<span class="spin"></span><p class="text-[10px] tracking-[.3em] uppercase px-4">' + LOADER_TEXT + '</p>';
       card.appendChild(m);
     }
