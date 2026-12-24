@@ -23,17 +23,11 @@
 </script>
 
 <style>
-     :root { --bg: #000000; --card:#ffffff; --text:#ffffff; --muted:#ece3d9; --accent:#000000; }
+  :root { --bg: #000000; --card:#ffffff; --text:#ffffff; --muted:#ece3d9; --accent:#000000; }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
-  ::selection {
-    background: #000000;
-    color: #ffffff;
-  }
-  ::-moz-selection {
-    background: #000000;
-    color: #ffffff;
-  }
-  
+  ::selection { background: #000000; color: #ffffff; }
+  ::-moz-selection { background: #000000; color: #ffffff; }
+
   body { background: #ffffff ; color:#000000; -webkit-font-smoothing:antialiased; font-family: Poppins, system-ui, sans-serif; }
   button, input, select, textarea { font-family: inherit; }
   .gold-text {
@@ -52,32 +46,18 @@
   .track > * { flex:0 0 100%; min-width:0; scroll-snap-align:start; }
   .track img { transition: transform .2s cubic-bezier(.22,1,.36,1); }
   .card:hover .track img { transform: scale(1.03); }
-  .dot { transition: width .2s cubic-bezier(.22,1,.36,1), background-color .2s; }
   .btn { transition: transform .2s cubic-bezier(.22,1,.36,1), background-color .2s, box-shadow .2s; }
   .btn:hover { transform: translateY(-1px);}
-  .card.in .slide-right { transform: none; }
-  .card-actions .add-icon { display:none; }
-  .card-actions .card-add { transition: flex .2s cubic-bezier(.22,1,.36,1), width .2s, padding .2s; }
   .card-actions .wa-btn { width:100%; height:auto; flex:1 1 auto; padding:.85rem 1rem; border-radius:9999px; border:0; background:#22c55e; color:#000000; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; white-space:nowrap; }
   .card-actions .wa-btn:hover { background:#22c55e; color:#000000; }
   .card-actions .wa-label { display:inline; font-weight:600; font-size:.875rem; }
-  @media (max-width: 767px) {
-    .card-actions { min-width:0; }
-    .card-actions .card-add { font-size:.6rem; letter-spacing:.06em; padding-left:.4rem; padding-right:.4rem; min-width:0; overflow:hidden; }
-    .card-actions .add-label { white-space:nowrap; overflow:hidden; text-overflow:clip; }
-  }
-  /* Popup: same cream background as the page, black text */
+
   #modalBox { background:#ffffff; color:#000; }
   #modalBox * { color:#000; border-color:#000; }
   #modalBox, #modalBox * { font-weight:700 !important; }
-  #modalPrev, #modalNext { background:rgba(0,0,0,.6) !important; color:#ffffff !important; border:0 !important; }
-  #modalClose { background:rgba(0,0,0,.6) !important; color:#ffffff !important; border:0 !important; }
+  #modalPrev, #modalNext, #modalClose { background:rgba(0,0,0,.6) !important; color:#ffffff !important; border:0 !important; }
   #modalBox .modal-size.bg-black, #modalBox .modal-color.bg-black { background:#000; color:#fff; }
-  @media (max-width: 767px) {
-    .card .card-meta, .card .card-sizes { display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:flex-start !important; text-align:left !important; }
-    .card .card-sizes { gap:.5rem !important; }
-    .card h3, .card .card-meta, .card .card-sizes { text-align:left !important; }
-  }
+
   .announce-item { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 1rem; text-align:center;
     transform: translateY(100%); opacity:0; transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s; }
   .announce-item.on { transform:none; opacity:1; }
@@ -96,7 +76,6 @@
   .bar { animation: loadbar 1.2s ease-in-out infinite; }
   @keyframes loadbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
 
-    /* Moving background for the page loader */
   #pageLoader > *:not(.loader-blob) { position:relative; z-index:1; }
   .loader-blob { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.8; z-index:0; pointer-events:none; }
   .lb1 { background:#d4a52a; width:45vmax; height:45vmax; top:-15vmax; left:-10vmax; opacity:.9; animation: lDrift1 22s ease-in-out infinite alternate; }
@@ -107,18 +86,16 @@
   @keyframes lDrift2 { to { transform: translate(-60vw, 30vh) scale(.9); } }
   @keyframes lDrift3 { to { transform: translate(40vw, -55vh) scale(1.2); } }
   @keyframes lDrift4 { to { transform: translate(-45vw, -25vh) scale(1.3); } }
-  /* Hero: outlined second word with a blinking cursor */
+
   :root { --ink:#000000; }
   html.dark { --ink:#e8c75a; }
   .hero-outline { color:transparent; -webkit-text-stroke:2px var(--ink); }
   .hero-outline::after { content:"|"; -webkit-text-stroke:0; color:var(--ink); margin-left:.04em; animation: blink .9s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0; } }
 
-  /* Day mode: white background, black text (the default above).
-     Dark mode: black background, gold text. */
   html.dark body { background:#000000; color:#e8c75a; }
   html.dark .text-black { color:#e8c75a !important; }
-  html.dark .bg-white, html.dark .bg-\[\#ffffff\] { background-color:#000000 !important; }
+  html.dark .bg-white, html.dark .bg-[\#ffffff] { background-color:#000000 !important; }
   html.dark .border-black, html.dark .border-black\/30, html.dark .border-black\/50, html.dark .border-black\/70 { border-color:#e8c75a !important; }
   html.dark .bg-gold-500, html.dark .bg-gold-400, html.dark .bg-green-500, html.dark .bg-green-400, html.dark .bg-amber-600, html.dark .bg-amber-500 { color:#000000 !important; }
   html.dark #header { background-color:rgba(0,0,0,.85); }
@@ -127,7 +104,6 @@
   html.dark #modalBox * { color:#e8c75a; border-color:#e8c75a; }
   html.dark #modalBox .bg-gold-500, html.dark #modalBox .bg-green-500 { color:#000000 !important; }
 
-  /* Mobile menu: day = white panel, black hover; dark = black panel, gold hover */
   #mobileNav .mobile-link { display:block; padding:.6rem .8rem; }
   #mobileNav .mobile-link:hover { background:#000000; color:#e8c75a; }
   html.dark #mobileNav { background:#000000; color:#e8c75a; }
@@ -136,33 +112,27 @@
 </head>
 <body class="antialiased">
 
-<!-- Header -->
 <header class="fixed inset-x-0 top-0 z-50 nav-blur border-b border-black transition-colors duration-200" id="header">
   <div id="announce" class="relative h-9 overflow-hidden bg-black text-amber-200 text-xs uppercase tracking-widest"></div>
   <div class="mx-auto max-w-7xl px-5 h-16 flex items-center justify-between">
     <a href="shoe.html" class="font-display text-md tracking-[.3em] gold-text font-bold capitalize" id="logo">ellaheart empire</a>
     <div class="ml-auto flex items-center gap-8">
       <nav class="hidden md:flex items-center gap-8 text-sm tracking-widest">
-      <a href="shoe.html" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">Shoes</a>
-      <a href="decor.html" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">Home Decor</a>
-      <a href="#about" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">About</a>
-      <a href="#faq" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">FAQ</a>
-      <a href="#contact" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">Contact</a>
-    </nav>
+        <a href="shoe.html" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">Shoes</a>
+        <a href="decor.html" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">Home Decor</a>
+        <a href="#about" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">About</a>
+        <a href="#faq" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">FAQ</a>
+        <a href="#contact" class="font-bold text-md uppercase hover:text-gold-400 transition-colors duration-200">Contact</a>
+      </nav>
       <div class="flex items-center gap-3">
         <a id="waHeader" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="btn flex items-center gap-1.5 font-medium rounded-full bg-green-500 border border-gold-500/60 px-3 md:px-4 py-2 text-xs uppercase tracking-widest hover:bg-gold-500 hover:text-black">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/>
-      </svg>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>
           <span class="hidden md:inline">WhatsApp</span>
         </a>
         <div id="menuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden rounded-full border border-black px-4 py-2 text-md uppercase tracking-widest flex items-center gap-1 hover:bg-black/10 transition-colors duration-200 cursor-pointer">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-        <p class="capitalize">Menu</p></div>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <p class="capitalize">Menu</p>
+        </div>
       </div>
     </div>
   </div>
@@ -178,9 +148,7 @@
 </header>
 
 <main id="top">
-  <!-- Hero -->
   <section class="relative mx-auto max-w-7xl lg:min-h-screen flex flex-col lg:flex-row items-start lg:items-center lg:justify-between gap-10 text-start px-6 pt-36 sm:pt-32 md:pt-28 pb-16 overflow-hidden">
-    <!-- <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,165,42,.18),transparent_60%)]"></div> -->
     <div class="relative max-w-4xl lg:shrink-0 reveal">
       <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-black leading-none tracking-tight uppercase" id="heroWord1">ELLAHEART</h1>
       <h1 class="hero-outline font-display text-5xl sm:text-7xl lg:text-8xl font-black leading-none tracking-tight uppercase" id="heroWord2">EMPIRE</h1>
@@ -189,10 +157,9 @@
       <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-start">
         <a href="#collection" class="btn w-full sm:w-auto text-center rounded-full bg-gold-500 text-black px-8 py-4 font-bold uppercase tracking-widest text-sm hover:bg-gold-400">Explore Collection</a>
         <a id="waHero" href="#" target="_blank" rel="noopener" class="btn w-full sm:w-auto rounded-full flex items-center justify-center gap-2 border-black bg-green-500 px-8 py-4 font-bold text-sm uppercase tracking-widest hover:bg-green-400 hover:text-black">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/>
-        </svg>
-          Chat on WhatsApp</a>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>
+          Chat on WhatsApp
+        </a>
       </div>
       <p id="heroStats" class="mt-8 text-sm sm:text-base leading-relaxed max-w-xl"></p>
     </div>
@@ -204,7 +171,6 @@
     </div>
   </section>
 
-  <!-- Collection -->
   <section id="collection" class="mx-auto max-w-7xl px-5 py-18 lg:py-20 lg:overflow-hidden">
     <div class="reveal mb-5">
       <p class="text-lg tracking-[.4em] uppercase mb-3">Shop</p>
@@ -225,50 +191,46 @@
   </section>
 
   <div class="mx-auto max-w-7xl px-5 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-  <!-- About -->
-  <section id="about" class="text-left">
-    <div class="reveal">
-      <h2 class="font-semibold text-4xl text-black mb-6">About ELLAHEART EMPIRE</h2>
-      <p class="text-black font-semibold leading-relaxed" id="aboutText">Ellaheart Empire is a shoe shop for people who want style that stands out. We bring together sneakers and everyday shoes from brands like Nike, Adidas, Puma and New Balance, plus corporate shoes and loafers for the office, all in one place.
-      </p>
-    </div>
-  </section>
+    <section id="about" class="text-left">
+      <div class="reveal">
+        <h2 class="font-semibold text-4xl text-black mb-6">About ELLAHEART EMPIRE</h2>
+        <p class="text-black font-semibold leading-relaxed" id="aboutText"></p>
+      </div>
+    </section>
 
-  <!-- faq -->
-  <section id="faq" class="text-left">
-    <div class="reveal mb-10">
-      <h2 class="font-semibold text-4xl text-black">FAQs</h2>
-    </div>
-    <div class="reveal divide-y divide-black border-y border-black">
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">How do I order?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
-        <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Pick a shoe, choose your size and number of items, then tap Add to cart. When you are done, open your cart and tap Send order on WhatsApp.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">What sizes do you have?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
-        <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Sizes 37 to 47 are available. Select or tell us in the chat if you need a size that is not listed.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">Can I order more than one pair?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
-        <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Yes. Add as many pairs as you like, in any size, before you send your order. Everything goes to WhatsApp in one message.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">How do I pay?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
-        <p class="mt-3 text-sm font-semibold leading-relaxed text-black">You pay via whatsapp. Select your order, then it will be sent to whatsapp. Total price will automatically be added in one message.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">How long does delivery take?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
-        <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Delivery takes 1-3 business days within Lagos. Delivery to other areas may take 3-7 business days.</p>
-      </details>
-      <details class="group py-5">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">Will my cart be saved?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
-        <p class="mt-3 text-sm font-semibold leading-relaxed text-black">yes. Items added to the cart will be saved even when the page is refreshed.</p>
-      </details>
-    </div>
-  </section>
+    <section id="faq" class="text-left">
+      <div class="reveal mb-10">
+        <h2 class="font-semibold text-4xl text-black">FAQs</h2>
+      </div>
+      <div class="reveal divide-y divide-black border-y border-black">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">How do I order?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Pick a shoe, choose your size and number of items, then tap Add to cart. When you are done, open your cart and tap Send order on WhatsApp.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">What sizes do you have?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Sizes 37 to 47 are available. Select or tell us in the chat if you need a size that is not listed.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">Can I order more than one pair?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Yes. Add as many pairs as you like, in any size, before you send your order. Everything goes to WhatsApp in one message.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">How do I pay?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-black">You pay via whatsapp. Select your order, then it will be sent to whatsapp. Total price will automatically be added in one message.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">How long does delivery take?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Delivery takes 1-3 business days within Lagos. Delivery to other areas may take 3-7 business days.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-black [&::-webkit-details-marker]:hidden">Will my cart be saved?<span class="text-xl text-black transition-transform duration-200 group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm font-semibold leading-relaxed text-black">Yes. Items added to the cart will be saved even when the page is refreshed.</p>
+        </details>
+      </div>
+    </section>
   </div>
 
-  <!-- Contact -->
   <section id="contact" class="mx-auto max-w-7xl px-5 py-20 text-left text-black">
     <div class="reveal grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
       <div>
@@ -289,808 +251,4 @@
             <label for="cMsg" class="block text-sm font-bold mb-1">Message</label>
             <textarea id="cMsg" rows="4" required class="w-full rounded-xl border border-black bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-black"></textarea>
           </div>
-          <button type="submit" class="w-full rounded-full bg-green-500 text-black py-3 font-bold uppercase tracking-widest text-xs hover:bg-green-400 transition-colors duration-200">Send on WhatsApp</button>
-        </form>
-      </div>
-      <div class="flex flex-col">
-        <p class="text-sm font-semibold tracking-[.4em] uppercase mb-3">Follow us on TikTok</p>
-        <div class="relative flex-1 min-h-[480px] lg:min-h-0">
-          <div class="absolute inset-0 overflow-hidden">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ellahearts_empire" data-unique-id="ellahearts_empire" data-embed-type="creator" style="max-width: 100%; min-width: 0; width: 100%;">
-              <section>
-                <a target="_blank" href="https://www.tiktok.com/@ellahearts_empire?refer=creator_embed">@ellahearts_empire</a>
-              </section>
-            </blockquote>
-          </div>
-        </div>
-        <script async src="https://www.tiktok.com/embed.js"></script>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="border-t border-black py-10 text-xs tracking-widest">
-  <div class="max-w-7xl mx-auto px-5">
-    <p class="text-lg font-bold">&copy; 2026 <span id="footerName">ELLAHEART EMPIRE</span></p>
-  <a href="#top" class="inline-block mt-3 hover:text-black/70 transition-colors duration-200 p-2 border rounded border-black hover:bg-black/60 hover:text-white">Back to top</a>
-  </div>
-</footer>
-
-<!-- Page loader: shows when moving between the shoes and decor pages -->
-<div id="pageLoader" class="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center transition-opacity duration-200 opacity-100 pointer-events-none overflow-hidden">
-  <span class="loader-blob lb1"></span>
-  <span class="loader-blob lb2"></span>
-  <span class="loader-blob lb3"></span>
-  <span class="loader-blob lb4"></span>
-  <p class="gold-text font-display text-2xl sm:text-3xl tracking-[.25em] font-bold">EMBER &amp; ELM x ELLAHEART EMPIRE</p>
-  <div class="w-40 h-px bg-gold-500/20 overflow-hidden"><div class="bar h-full w-1/2 bg-gold-400"></div></div>
-</div>
-
-<!-- Floating cart button -->
-<button id="floatCart" type="button" aria-label="Open your cart" class="fixed bottom-24 right-5 z-[85] flex items-center gap-2 rounded-full bg-gold-500 text-black px-5 py-3 font-bold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(212,165,42,.7)] hover:bg-gold-400 transition-all duration-200">
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-  Cart <span id="cartBadge" class="rounded-full bg-black text-gold-300 px-2 py-0.5 text-[10px]">0</span>
-</button>
-
-<!-- Day / dark toggle: floats above the cart button -->
-<button id="themeToggle" type="button" aria-label="Switch between day and dark mode" class="fixed bottom-40 right-5 z-[85] rounded-full bg-black text-gold-400 border border-gold-500/60 px-5 py-3 font-bold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(0,0,0,.5)] hover:opacity-80 transition-all duration-200"><span id="themeLabel">Dark mode</span></button>
-
-<!-- Toast: confirms each add to cart -->
-<div id="toast" class="fixed left-1/2 bottom-24 z-[95] -translate-x-1/2 max-w-[90vw] rounded-full border border-gold-500/40 bg-panel px-5 py-3 text-xs tracking-wider text-gold-300 opacity-0 translate-y-3 pointer-events-none transition-all duration-200"></div>
-
-<!-- Shoe popup: photos, zoom, details, size, number of items and add to cart -->
-<div id="productModal" class="fixed inset-0 z-[80] bg-black/80 flex items-end sm:items-center justify-center sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Shoe details">
-  <div id="modalBox" class="relative w-full sm:max-w-5xl max-h-[92vh] overflow-y-auto border border-gold-500/30 bg-panel translate-y-full sm:translate-y-6 sm:opacity-0 transition-[transform,opacity] duration-200 ease-out will-change-transform">
-    <div class="sticky top-0 z-10 h-0">
-      <button id="modalClose" type="button" aria-label="Close" class="absolute top-8 right-4 z-10 rounded-full w-11 h-11 text-xl transition-colors duration-200">&times;</button>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 [&>*]:min-w-0">
-      <div>
-        <div class="relative aspect-[4/5] overflow-hidden bg-black">
-          <img id="modalBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none">
-          <img id="modalImg" src="" alt="" class="relative w-full h-full object-contain cursor-zoom-in">
-          <button id="modalPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 text-white text-2xl transition-colors duration-200">&lsaquo;</button>
-          <button id="modalNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 text-white text-2xl transition-colors duration-200">&rsaquo;</button>
-          <span id="modalCount" class="absolute bottom-3 left-3 rounded-full bg-black/70 text-[#ffffff] px-2.5 py-1 text-xs font-bold">1 / 1</span>
-        </div>
-        <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar mt-2"></div>
-      </div>
-      <div class="p-6 sm:p-8">
-        <div id="modalBrand" class="flex justify-between gap-4 text-sm py-2"></div>
-        <h3 id="modalName" class="font-display text-4xl font-bold text-gold-300 mt-1"></h3>
-        <p id="modalPrice" class="text-2xl text-gold-400 font-bold mt-2 pb-4 border-b border-dashed border-black/30"></p>
-        <div id="modalColorWrap" class="mt-4 pb-4 border-b border-dashed border-black/30 hidden">
-          <p class="text-xs uppercase tracking-widest mb-3">Colour</p>
-          <div id="modalColors" class="flex flex-wrap gap-2"></div>
-        </div>
-        <div class="mt-4 pb-4 border-b border-dashed border-black/30">
-          <p class="text-xs uppercase tracking-widest text-gold-300 mb-3">Size</p>
-          <div id="modalSizes" class="flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar"></div>
-        </div>
-        <div class="mt-4 pb-4 border-b border-dashed border-black/30 flex items-center justify-between">
-          <p class="text-xs uppercase tracking-widest text-gold-300">Number of items</p>
-          <div class="flex items-center gap-3">
-            <button id="modalMinus" type="button" aria-label="Fewer" class="w-9 h-9 rounded-full border border-gold-500/50 text-gold-300 text-lg hover:bg-gold-500 hover:text-black transition-colors duration-200">&minus;</button>
-            <span id="modalQty" class="w-6 text-center font-bold text-gold-300">1</span>
-            <button id="modalPlus" type="button" aria-label="More" class="w-9 h-9 rounded-full border border-gold-500/50 text-gold-300 text-lg hover:bg-gold-500 hover:text-black transition-colors duration-200">+</button>
-          </div>
-        </div>
-        <div class="sticky bottom-0 sm:static bg-[#ffffff] pt-3 pb-4 sm:pt-0 sm:pb-0 mt-4 sm:mt-6">
-        <button id="modalAdd" type="button" class="w-full rounded-full bg-gold-500 text-black py-3 font-bold uppercase tracking-widest text-xs hover:bg-gold-400 transition-colors duration-200">Add to cart</button>
-        <a id="modalWa" href="#" target="_blank" rel="noopener" class="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-full bg-green-500 text-black py-3 font-bold uppercase tracking-widest text-xs hover:bg-green-400 transition-colors duration-200"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span>Order on WhatsApp</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Cart page: opens from the floating cart button -->
-<section id="cartView" aria-label="Your cart" class="fixed inset-0 z-[88] bg-[#ffffff] text-black flex flex-col translate-y-full transition-transform duration-200 ease-out">
-  <div class="flex items-center justify-between px-5 h-16 border-b border-black">
-    <h2 class="font-display text-2xl">Your cart</h2>
-    <button id="cartClose" type="button" class="rounded-full border border-black px-4 py-2 text-xs uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-200">Back to shop</button>
-  </div>
-  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3 w-full max-w-2xl mx-auto"></div>
-  <div class="border-t border-gold-500/20 p-5 w-full max-w-2xl mx-auto">
-    <div class="flex justify-between text-sm"><span>Total items</span><span id="cartTotalItems">0</span></div>
-    <div class="flex justify-between text-xl font-bold mt-2"><span>Total amount</span><span id="cartTotal">₦0</span></div>
-    <button id="cartClear" type="button" class="mt-3 w-full rounded-full border border-black py-3 font-bold uppercase tracking-widest text-xs text-black hover:bg-black hover:text-[#ffffff] transition-colors duration-200">Clear all</button>
-    <button id="cartSend" type="button" class="mt-5 w-full rounded-full bg-green-500 text-black py-3 font-bold uppercase tracking-widest text-xs hover:bg-green-400 transition-colors duration-200 disabled:opacity-40">Send order on WhatsApp</button>
-  </div>
-</section>
-
-<!-- Lightbox -->
-<div id="lightbox" class="fixed inset-0 z-[90] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <img id="lbImg" src="" alt="" class="max-h-[85vh] max-w-full rounded-2xl object-contain scale-95 transition-transform duration-200 ease-out">
-  <button id="lbClose" aria-label="Close photo" class="absolute top-5 right-5 rounded-full border border-gold-500/50 w-11 h-11 text-gold-300 text-xl hover:bg-gold-500 hover:text-black transition-colors duration-200">&times;</button>
-</div>
-
-<script>
-  //EDIT THESE //
-  const CONFIG = {
-    brandName: "ELLAHEART",
-    brandName2: "EMPIRE",                // secondary brand name
-    collectionTitle: "Our shoes",
-    heroText: "Browse the pieces, check the price and size, then order on WhatsApp in one tap.",
-    whatsapp: "2347056696231",          
-    phone: "+234 705 669 6231", 
-    about: "Ellaheart Empire is a shoe shop for people who want style that stands out. We bring together sneakers and everyday shoes from brands like Nike, Adidas, Puma and New Balance, plus corporate shoes and loafers for the office, all in one place. Browse the collection, check the price and sizes, and order on WhatsApp in one tap. Sizes 37 to 47 are available on most pairs, and you can send us a message for any size we don't list."
-  };
-
-  const FULL_NAME = CONFIG.brandName + " " + CONFIG.brandName2;
-
-  // Each product: name, brand, price, sizes, and a list of photo URLs.
-  // Placeholder art is used until you swap in real photo links (e.g. "photos/look1.jpg").
-  // Price: type the real amount, e.g. "₦45,000". The cart total is worked out from it.
-  const art = label => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".55" stop-color="#8a6416"/><stop offset="1" stop-color="#f5e6a8"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><text x="50%" y="50%" text-anchor="middle" font-family="Georgia,serif" font-size="60" fill="#0a0a0a" opacity=".8">${label}</text></svg>`
-  );
-
-  const PRODUCTS = [
-    //nike shoes
-    { name: "Nike Panda", category: "Nike",   brand: "Nike", price: "₦20,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-panda/1.jpg", "products/nike-panda/2.jpg", "products/nike-panda/3.jpg"] },
-    { name: "Nike Airforce 1-white", category: "Nike",   brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-airforce1/1.jpg", "products/nike-airforce1/2.jpg", "products/nike-airforce1/3.jpg"] },
-    { name: "Nike Air Jordan 1", category: "Nike", brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/airjordan-1/1.jpg", "products/airjordan-1/2.jpg", "products/airjordan-1/3.jpg", "products/airjordan-1/4.jpg"] },
-    { name: "Nike Dunk SB-Rayssa Leal", category: "Nike", brand: "Nike", price: "₦00,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/nike-sb/1.jpg", "products/nike-sb/2.jpg", "products/nike-sb/3.jpg"] },
-    //new balance shoes
-    { name: "New Balance 9060", category: "New Balance", brand: "new balance", price: "₦32,000", sizes: ["42","43","44","45", "46"], colors: [
-      { name: "grey", photos: ["products/new-balance/1.jpg", "products/new-balance/2.jpg", "products/new-balance/3.jpg"] },
-      { name: "black", photos: ["products/new-balance-black/1.jpg", "products/new-balance-black/2.jpg", ] },
-      { name: "red", photos: ["products/new-balance-red/1.jpg", "products/new-balance-red/2.jpg",] }
-    ] },
-    //puma shoes
-    { name: "Puma Speedcat", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["38","39","40","41","42","43","44","45"], colors: [
-      { name: "Black", photos: ["products/puma-speedcat-black/1.jpg", "products/puma-speedcat-black/2.jpg"] },
-      { name: "Red", photos: ["products/puma-speedcat-red/1.jpg", "products/puma-speedcat-red/2.jpg", "products/puma-speedcat-red/3.jpg",] },
-      { name: "Pink", photos: ["products/puma-speedcat-pink/1.jpg", "products/puma-speedcat-pink/2.jpg", "products/puma-speedcat-pink/3.jpg",] }
-    ] },
-      { name: "Puma Speedcat-Ballet", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["38","39","40","41","42","43",], colors: [
-      { name: "Black", photos: ["products/speedcat-ballet-black/1.jpg", "products/speedcat-ballet-black/2.jpg", "products/speedcat-ballet-black/3.jpg"] },
-      { name: "Red", photos: ["products/speedcat-ballet-red/1.jpg", "products/speedcat-ballet-red/2.jpg", "products/speedcat-ballet-red/3.jpg",] },
-      { name: "Pink", photos: ["products/speedcat-ballet-pink/1.jpg", "products/speedcat-ballet-pink/2.jpg", "products/speedcat-ballet-pink/3.jpg",] }
-    ] },
-    { name: "Puma Suade xl", category: "Puma", brand: "Puma", price: "₦27,000", sizes: ["41","42","43","44","45","46"], colors: [
-      { name: "Black", photos: ["products/puma-suade-xl/1.jpg", "products/puma-suade-xl/2.jpg", "products/puma-suade-xl/3.jpg"] },
-    ] },
-    //adidas shoes
-    { name: "Adidas Campus", category: "Adidas", brand: "Adidas", price: "₦45,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], colors: [
-      { name: "White", photos: ["products/adidas-campus-white/1.jpg", "products/adidas-campus-white/2.jpg"] },
-      { name: "Purple", photos: ["products/adidas-campus-purple/1.jpg", "products/adidas-campus-purple/2.jpg", "products/adidas-campus-purple/3.jpg", "products/adidas-campus-purple/4.jpg"] }
-    ] },
-
-    { name: "Adidas Samba", category: "Adidas", brand: "Adidas", price: "₦27,000", sizes: ["37","38","39","40","41","42","43","44","45","46","47"], photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"], colors: [{ name: "White", photos: ["products/adidas-samba-white/1.jpg", "products/adidas-samba-white/2.jpg"] }, { name: "Pink", photos: ["products/adidas-samba-pink/1.jpg", "products/adidas-samba-pink/2.jpg", "products/adidas-samba-pink/3.jpg", "products/adidas-samba-pink/4.jpg", ] }] },
-    //corporate shoes & loafers
-    { name: "Dr. Martens 1461 Double Stitch", category: "Corporate shoes & loafers", brand: "Dr. Martens", price: "₦40,000", sizes: ["40","41","42","43","44","45","46"], photos: ["products/doc-martens/1.jpg", "products/doc-martens/2.jpg", "products/doc-martens/3.jpg"]},
-    { name: "Penny Loafers For Men", category: "penny loafers", brand: "penny loafers", price: "₦45,000", sizes: ["40","41","42","43","44","45","46"], colors: [
-      { name: "White", photos: ["products/penny-loafers/1.jpg", "products/penny-loafers/2.jpg", "products/penny-loafers/3.jpg"] },
-      { name: "black", photos: ["products/penny-loafers-black/1.jpg", "products/penny-loafers-black/2.jpg", "products/penny-loafers-black/3.jpg"] }
-    ] },
-  ];
-
-  // Shoe sizes: change this list to update every shoe
-  const SIZES = ["38","39","40","41","42","43","44","45","46"];
-  // Every shoe uses the sizes written on its own line above.
-  // To force one size list on every shoe again, uncomment the next line:
-  // PRODUCTS.forEach(p => p.sizes = SIZES);
-
-  // ============ HELPERS ============
-  const $  = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const pad = n => String(n).padStart(2, "0");
-  const waLink = text => `https://wa.me/${CONFIG.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
-  const priceValue = p => Number(p.price.replace(/\D/g, "")) || 0;
-  const colorOf = (p, name) => (p.colors || []).find(c => c.name === name);
-  // Every photo with its colour (colour is null for shoes without colours)
-  const allPhotos = p => p.colors
-    ? p.colors.flatMap(c => c.photos.map(src => ({ src, color: c.name })))
-    : p.photos.map(src => ({ src, color: null }));
-  const photosOf = p => allPhotos(p).map(o => o.src);
-  const money = n => "₦" + n.toLocaleString("en-US");
-  function photoUrl(src) { return new URL(src, location.href).href; }
-  // Message for the card button: the card has no size, colour or quantity chosen yet
-  function orderCardText(p) {
-    return `Hello ${FULL_NAME}, I am interested in buying ${p.name}, price ${p.price}. please, is this available?\n${photoUrl(photosOf(p)[0])}`;
-  }
-  const ACTIVE = "font-bold underline";
-  const IDLE = "opacity-70";
-
-  // ============ DRAGGABLE DAY / DARK TOGGLE ============
-  // Drag the button anywhere on screen so it never covers the popup's +/- buttons.
-  (() => {
-    const btn = $("#themeToggle");
-    let drag = null, moved = false;
-    btn.style.touchAction = "none";
-    btn.style.position = "fixed";
-    btn.style.zIndex = "85";
-    btn.style.userSelect = "none";
-    btn.addEventListener("pointerdown", e => {
-      const r = btn.getBoundingClientRect();
-      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY };
-      moved = false;
-      btn.setPointerCapture(e.pointerId);
-    });
-    btn.addEventListener("pointermove", e => {
-      if (!drag) return;
-      if (!moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
-      if (!moved) btn.style.transition = "none";
-      moved = true;
-      const left = Math.min(Math.max(0, e.clientX - drag.dx), innerWidth - btn.offsetWidth);
-      const top = Math.min(Math.max(0, e.clientY - drag.dy), innerHeight - btn.offsetHeight);
-      Object.assign(btn.style, { left: left + "px", top: top + "px", right: "auto", bottom: "auto" });
-    });
-    const endDrag = () => { drag = null; btn.style.transition = ""; };
-    btn.addEventListener("pointerup", endDrag);
-    btn.addEventListener("pointercancel", endDrag);
-    // A drag should not also count as a click that switches the theme
-    window.addEventListener("click", e => {
-      if (moved && e.target.closest("#themeToggle")) { e.stopPropagation(); e.preventDefault(); moved = false; }
-    }, true);
-    // Keep it on screen when the window or phone rotates
-    window.addEventListener("resize", () => {
-      if (!btn.style.left) return;
-      const r = btn.getBoundingClientRect();
-      btn.style.left = Math.min(r.left, innerWidth - r.width) + "px";
-      btn.style.top = Math.min(r.top, innerHeight - r.height) + "px";
-    });
-  })();
-
-  // ============ DAY / DARK MODE ============
-  const themeBtn = $("#themeToggle");
-  function applyTheme(dark) {
-    document.documentElement.classList.toggle("dark", dark);
-    $("#themeLabel").textContent = dark ? "Day mode" : "Dark mode";
-  }
-  let savedDark = false;
-  try { savedDark = localStorage.getItem("theme") === "dark"; } catch (e) {}
-  applyTheme(savedDark);
-  themeBtn.addEventListener("click", () => {
-    const dark = !document.documentElement.classList.contains("dark");
-    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
-    applyTheme(dark);
-  });
-
-  // ============ DELIVERY ANNOUNCEMENTS ============
-  const ANNOUNCEMENTS = ["DELIVERY WITHIN LAGOS TAKES UP TO 3 DAYS", "DELIVERY OUTSIDE LAGOS TAKES UP TO 5 DAYS", "WELCOME TO ELLAHEART EMPIRE - SHOP OUR SHOES AND ORDER ON WHATSAPP"];
-  const annEl = $("#announce");
-  annEl.innerHTML = ANNOUNCEMENTS.map((t, i) => `<p class="announce-item ${i === 0 ? "on" : ""}">${t}</p>`).join("");
-  let annIdx = 0;
-  setInterval(() => {
-    const items = $$(".announce-item", annEl);
-    items[annIdx].classList.remove("on");
-    items[annIdx].classList.add("out");
-    annIdx = (annIdx + 1) % items.length;
-    const next = items[annIdx];
-    // Put the next message at the bottom without animating, then slide it up
-    next.style.transition = "none";
-    next.classList.remove("out");
-    next.offsetHeight;
-    next.style.transition = "";
-    next.classList.add("on");
-  }, 3000);
-
-  // ============ TYPE-IN FOR THE HERO WORD ============
-  // Types the word out once. Shows the full word straight away for reduced-motion users.
-  // Letter speed for the hero brand: one letter every 0.3 seconds (use 80 for faster)
-  const TYPE_DELAY = 300;
-  // Types the word out once, then calls done(). Shows the full word straight away for reduced-motion users.
-  function typeOnce(el, word, done) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = word; if (done) done(); return; }
-    let i = 0;
-    el.textContent = "";
-    function step() {
-      el.textContent = word.slice(0, i);
-      if (i < word.length) { i++; setTimeout(step, TYPE_DELAY); }
-      else if (done) done();
-    }
-    step();
-  }
-
-  // ============ TEXT & LINKS FROM CONFIG ============
-  $("#logo").textContent = FULL_NAME;
-  typeOnce($("#heroWord1"), CONFIG.brandName, () => typeOnce($("#heroWord2"), CONFIG.brandName2));
-  $("#heroText").textContent = CONFIG.heroText;
-  {
-    const prices = PRODUCTS.map(priceValue).filter(n => n > 0);
-    const sizeNums = PRODUCTS.flatMap(p => p.sizes.map(Number)).filter(n => !isNaN(n));
-    $("#heroStats").textContent = `${PRODUCTS.length} styles in sizes ${Math.min(...sizeNums)}–${Math.max(...sizeNums)}, priced from ${money(Math.min(...prices))} to ${money(Math.max(...prices))}.`;
-  }
-  $("#collectionTitle").textContent = CONFIG.collectionTitle;
-  $("#footerName").textContent = FULL_NAME;
-  $("#aboutText").textContent = CONFIG.about;
-  $("#phoneText").textContent = CONFIG.phone;
-  ["#waHeader", "#waHero"].forEach(id => $(id).href = waLink("Hi, I'd like to know more about your shoes."));
-
-  // Each card remembers its own chosen size and number of items
-  const cardState = PRODUCTS.map(p => ({ size: p.sizes[0], qty: 0, color: allPhotos(p)[0].color, photo: 0 }));
-
-  // ============ PRODUCT GRID ============
-  const grid = $("#grid");
-  grid.innerHTML = PRODUCTS.map((p, i) => `
-    <article data-i="${i}" class="card reveal rounded-3xl overflow-hidden border border-black">
-      <div class="relative group">
-        <div class="track flex aspect-square bg-black" data-track>
-          ${photosOf(p).map((src, j) => `<div class="relative w-full h-full overflow-hidden bg-black"><img src="${src}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none" loading="lazy"><img src="${src}" alt="${p.name} photo ${j + 1}" class="relative w-full h-full object-contain cursor-zoom-in" loading="lazy"></div>`).join("")}
-        </div>
-        ${photosOf(p).length > 1 ? `
-        <button class="prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200" aria-label="Previous photo">&lsaquo;</button>
-        <button class="next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200" aria-label="Next photo">&rsaquo;</button>
-        ` : ""}
-        <span class="photo-count absolute top-3 right-3 rounded-full bg-black/70 text-[#ffffff] px-2.5 py-1 text-xs font-bold">1/${photosOf(p).length}</span>
-        ${p.colors ? `<div class="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1.5">${p.colors.map(c => `<button type="button" class="card-color rounded-full bg-black/70 text-[#ffffff] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" data-color="${c.name}">${c.name}</button>`).join("")}</div>` : ""}
-      </div>
-      <div class="p-3 sm:p-6">
-        <p class="text-[12px] tracking-[.3em] font-bold border-b-2 uppercase">Brand: ${p.brand}</p>
-        <h3 class="font-bold sm:font-extrabold ca text-sm sm:text-lg mt-1 whitespace-nowrap overflow-x-auto no-scrollbar">${p.name}</h3>
-        <div class="mt-2 pb-3 border-b border-dashed border-black/30">
-          <p class="font-bold text-xl text-gold-500">${p.price}</p>
-        </div>
-        <div class="mt-3">
-          <p class="text-xs opacity-70">Sizes</p>
-          <p class="font-bold text-base whitespace-nowrap">${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}</p>
-        </div>
-        <button type="button" class="view-btn mt-4 w-full rounded-full border border-black bg-transparent text-black py-3 font-semibold text-sm hover:bg-gold-500 hover:text-black">View Details</button>
-        <div class="mt-3 card-actions">
-          <a href="${waLink(orderCardText(p))}" target="_blank" rel="noopener"
-           class="wa-btn" aria-label="Order on WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span class="wa-label">Order on WhatsApp</span></a>
-        </div>
-      </div>
-    </article>
-  `).join("");
-
-  // ============ CAROUSELS ============
-  const lb = $("#lightbox"), lbImg = $("#lbImg");
-
-  function openLightbox(src, alt) {
-    lbImg.src = src; lbImg.alt = alt;
-    lb.classList.remove("opacity-0", "pointer-events-none");
-    lb.classList.add("opacity-100");
-    requestAnimationFrame(() => lbImg.classList.replace("scale-95", "scale-100"));
-    document.body.style.overflow = "hidden";
-  }
-  function closeLightbox() {
-    lb.classList.add("opacity-0", "pointer-events-none");
-    lb.classList.remove("opacity-100");
-    lbImg.classList.replace("scale-100", "scale-95");
-    document.body.style.overflow = "";
-  }
-
-  $$("#grid article").forEach((card, i) => {
-    const track = $("[data-track]", card);
-    const counter = $(".photo-count", card);
-    const imgs = $$("img", track);
-
-    const total = track.children.length;
-    if (total < 2) return;
-
-    const step = dir => track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
-    $(".prev", card).addEventListener("click", () => step(-1));
-    $(".next", card).addEventListener("click", () => step(1));
-
-    track.addEventListener("scroll", () => {
-      const active = Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth));
-      counter.textContent = `${active + 1}/${total}`;
-      cardState[i].photo = active;
-      cardState[i].color = allPhotos(PRODUCTS[i])[active].color;
-    }, { passive: true });
-  });
-
-  $("#lbClose").addEventListener("click", closeLightbox);
-  lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
-
-  // ============ TABS & SEARCH ============
-  const CATEGORIES = ["All Shoes", "Corporate shoes & loafers", "Adidas", "Nike", "Puma", "New Balance", "Timberlands", "Others"];
-  let activeCategory = "All Shoes";
-  const tabsEl = $("#tabs");
-
-  function renderTabs() {
-    tabsEl.innerHTML = CATEGORIES.map(c => `<button class="tab shrink-0 whitespace-nowrap lg:flex-1 rounded-full border px-5 py-2 text-xs font-bold uppercase tracking-widest transition-all duration-200 ${c === activeCategory ? "bg-gold-500 text-black border-black/50" : "border-black/70 text-black hover:border-black"}" data-cat="${c}">${c === "All Shoes" ? "All" : c} <span class="opacity-60">${c === "All Shoes" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c).length}</span></button>`).join("");
-    $$(".tab", tabsEl).forEach(b => b.addEventListener("click", () => {
-      activeCategory = b.dataset.cat;
-      renderTabs();
-      applyFilters();
-    }));
-  }
-
-  function applyFilters() {
-    // Each word must match the shoe name, brand, category or a colour, so "pink samba" finds the Samba
-    const words = $("#search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const q = words.join(" ");
-    let shown = 0;
-    $$("#grid > article").forEach((card, i) => {
-      const p = PRODUCTS[i];
-      const catOk = activeCategory === "All Shoes" || p.category === activeCategory;
-      const fields = [p.name, p.category, p.brand, ...(p.colors || []).map(c => c.name)].map(t => t.toLowerCase());
-      const match = catOk && words.every(w => fields.some(t => t.includes(w)));
-      card.classList.toggle("hidden", !match);
-      if (match) shown++;
-      // Only a searched colour moves the photos to that colour; otherwise they show the default first photo
-      const colour = (p.colors || []).find(c => words.some(w => c.name.toLowerCase().includes(w)));
-      const track = $("[data-track]", card);
-      const idx = colour ? allPhotos(p).findIndex(o => o.color === colour.name) : 0;
-      track.scrollLeft = idx * track.clientWidth;
-    });
-    $("#noResults").classList.toggle("hidden", shown > 0);
-
-    const scope = activeCategory === "All Shoes" && !q ? "all " : "";
-    const brand = activeCategory === "All Shoes" ? "" : activeCategory + " ";
-    $("#resultCount").textContent = `Displaying ${scope}${shown} ${brand}sneakers`;
-  }
-
-  $("#search").addEventListener("input", applyFilters);
-  renderTabs();
-  applyFilters();
-
-  // ============ MOBILE MENU ============
-  const menuBtn = $("#menuBtn"), mobileNav = $("#mobileNav");
-  menuBtn.addEventListener("click", () => {
-    const open = mobileNav.classList.toggle("hidden") === false;
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
-  $$(".mobile-link").forEach(a => a.addEventListener("click", () => {
-    mobileNav.classList.add("hidden");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }));
-
-  // ============ HEADER SHADOW ON SCROLL ============
-  const header = $("#header");
-  const onScroll = () => header.classList.toggle("shadow-[0_10px_30px_-15px_rgba(212,165,42,.35)]", window.scrollY > 40);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // ============ REVEAL ON SCROLL ============
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach(el => io.observe(el));
-
-  // ============ CARD CONTROLS: SIZE, NUMBER, ADD ============
-  function setChip(b, on) {
-    b.classList.toggle("font-bold", on);
-    b.classList.toggle("underline", on);
-    
-    b.classList.toggle("opacity-70", !on);
-    
-    
-  }
-  const cardIndex = el => Number(el.closest("article").dataset.i);
-
-  // ============ TOAST ============
-  let toastTimer;
-  function showToast(msg) {
-    const t = $("#toast");
-    t.textContent = msg;
-    t.classList.remove("opacity-0", "translate-y-3");
-    t.classList.add("opacity-100", "translate-y-0");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      t.classList.remove("opacity-100", "translate-y-0");
-      t.classList.add("opacity-0", "translate-y-3");
-    }, 2600);
-  }
-
-  // ============ CART ============
-  // Load the saved cart so it survives a page reload
-  let cart = [];   // each item: { i: product index, size, qty }
-  try { cart = JSON.parse(localStorage.getItem("cart") || "[]"); } catch (e) { cart = []; }
-
-  function addToCart(i, size, qty, color) {
-    const found = cart.find(c => c.i === i && c.size === size && (c.color || null) === (color || null));
-    if (found) found.qty += qty;
-    else cart.push({ i, size, qty, color: color || null });
-    renderCart();
-    showToast(found
-      ? `+${qty} ${PRODUCTS[i].name}, size ${size} added to cart`
-      : `${qty} ${PRODUCTS[i].name}, size ${size} has been added to cart`);
-  }
-
-  function cartLines() {
-    return cart.map(c => {
-      const p = PRODUCTS[c.i];
-      const unit = priceValue(p);
-      const photo = (c.color && colorOf(p, c.color)?.photos?.[0]) || p.photos?.[0] || p.colors?.[0]?.photos?.[0];
-      return { ...c, name: p.name + (c.color ? ` (${c.color})` : ""), photo, unit, line: unit * c.qty };
-    });
-  }
-
-  function renderCart() {
-    // Save the cart every time it changes
-    try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {}
-    const lines = cartLines();
-    const items = lines.reduce((n, l) => n + l.qty, 0);
-    const total = lines.reduce((n, l) => n + l.line, 0);
-    $("#cartBadge").textContent = items;
-    $("#cartTotalItems").textContent = items;
-    $("#cartTotal").textContent = money(total);
-    $("#cartSend").disabled = lines.length === 0;
-    $("#cartItems").innerHTML = lines.length ? lines.map((l, idx) => `
-      <div class="flex items-center justify-between gap-4 rounded-2xl border border-black p-4">
-        <div class="flex items-center gap-4">
-          <div class="relative shrink-0">
-            <img src="${l.photo}" alt="${l.name}" class="w-16 h-16 rounded-xl object-cover border border-black">
-            <span class="absolute -top-2 -right-2 min-w-[1.5rem] rounded-full border border-black bg-[#ffffff] px-1.5 text-center text-xs font-bold text-black">${l.qty}</span>
-          </div>
-          <div>
-            <p class="font-display text-lg text-black">${l.name}</p>
-            <p class="text-sm text-black mt-1">Size ${l.size} · ${money(l.unit)} each</p>
-            <div class="mt-2 flex items-center gap-3">
-              <button type="button" data-dec="${idx}" class="w-8 h-8 rounded-full border border-black text-lg text-black" aria-label="Fewer">&minus;</button>
-              <span class="w-6 text-center font-bold text-black">${l.qty}</span>
-              <button type="button" data-inc="${idx}" class="w-8 h-8 rounded-full border border-black text-lg text-black" aria-label="More">+</button>
-            </div>
-          </div>
-        </div>
-        <div class="text-right">
-          <p class="font-bold text-black">${money(l.line)}</p>
-          <button type="button" data-remove="${idx}" class="mt-1 text-[11px] uppercase tracking-widest text-black hover:text-black/50">Remove</button>
-        </div>
-      </div>`).join("")
-      : `<p class="text-sm text-black">Your cart is empty. Add a shoe to get started.</p>`;
-  }
-
-  // Remember which screen is open so it can be reopened after a reload
-  function saveView(v) { try { localStorage.setItem("view", JSON.stringify(v)); } catch (e) {} }
-
-  function openCartView() {
-    saveView("cart");
-    $("#cartView").classList.remove("translate-y-full");
-    $("#floatCart").classList.add("opacity-0", "pointer-events-none");
-    document.body.style.overflow = "hidden";
-  }
-  function closeCartView() {
-    saveView(null);
-    $("#cartView").classList.add("translate-y-full");
-    $("#floatCart").classList.remove("opacity-0", "pointer-events-none");
-    document.body.style.overflow = "";
-  }
-
-  $("#floatCart").addEventListener("click", openCartView);
-  $("#cartClose").addEventListener("click", closeCartView);
-  $("#cartClear").addEventListener("click", () => {
-    if (!cart.length) return;
-    if (confirm("Clear all items from your cart?")) { cart = []; renderCart(); }
-  });
-  $("#cartItems").addEventListener("click", e => {
-    const step = e.target.closest("[data-inc], [data-dec]");
-    if (step) {
-      const item = cart[Number(step.dataset.inc ?? step.dataset.dec)];
-      if (step.hasAttribute("data-inc")) item.qty = Math.min(99, item.qty + 1);
-      else item.qty = Math.max(1, item.qty - 1);
-      renderCart();
-      return;
-    }
-    const btn = e.target.closest("[data-remove]");
-    if (!btn) return;
-    cart.splice(Number(btn.dataset.remove), 1);
-    renderCart();
-  });
-  $("#cartSend").addEventListener("click", () => {
-    const lines = cartLines();
-    if (!lines.length) return;
-    const items = lines.reduce((n, l) => n + l.qty, 0);
-    const total = lines.reduce((n, l) => n + l.line, 0);
-    const parts = lines.map(l => `${l.name} x${l.qty}, size ${l.size}, price ${money(l.unit)} each (photo: ${photoUrl(l.photo)})`);
-    const text = `Hello ${FULL_NAME}, I am interested in buying ${parts.join("; ")}. Total amount: ${money(total)}. please, is this available?`;
-    window.open(waLink(text), "_blank", "noopener");
-  });
-
-  // ============ POPUP (DETAILS PAGE) ============
-  const modal = $("#productModal"), modalBox = $("#modalBox");
-  let modalIdx = 0, modalProduct = null, modalSize = null, modalQty = 1, modalPhoto = 0, modalColor = null;
-
-  function renderModalSizes() {
-    $("#modalSizes").innerHTML = modalProduct.sizes.map(s =>
-      `<button type="button" data-size="${s}" class="modal-size shrink-0 rounded-sm border px-3 py-2 text-xs font-bold transition-colors duration-200 ${s === modalSize ? "bg-black text-white font-bold" : "opacity-70"}">${s}</button>`
-    ).join("");
-  }
-
-  function updateModalWa() {
-    const colour = modalColor ? `, color ${modalColor}` : "";
-    const qty = modalQty > 1 ? ` x${modalQty}` : "";
-    const total = money(priceValue(modalProduct) * modalQty);
-    const photo = photoUrl(allPhotos(modalProduct)[modalPhoto].src);
-    $("#modalWa").href = waLink(`Hello ${FULL_NAME}, I am interested in buying ${modalProduct.name}${qty}, size ${modalSize}${colour}, price ${modalProduct.price}, total ${total}. please, is this available?\n${photo}`);
-  }
-  function renderModalColor() {
-    $("#modalColorWrap").classList.toggle("hidden", !modalProduct.colors);
-    $("#modalColors").textContent = modalColor || "";
-    updateModalWa();
-  }
-
-  // Showing a photo also sets the colour to the colour of that photo
-  function showModalPhoto(n) {
-    const list = allPhotos(modalProduct);
-    modalPhoto = (n + list.length) % list.length;
-    const photo = list[modalPhoto];
-    modalColor = photo.color;
-    cardState[modalIdx].color = modalColor;
-    cardState[modalIdx].photo = modalPhoto;
-    $("#modalImg").src = photo.src;
-    $("#modalBg").src = photo.src;
-    $("#modalImg").alt = `${modalProduct.name} photo ${modalPhoto + 1}`;
-    $("#modalCount").textContent = `${modalPhoto + 1} / ${list.length}`;
-    $("#modalThumbs").innerHTML = list.map((o, j) =>
-      `<button type="button" data-thumb="${j}" class="shrink-0 w-16 h-16 border-2 overflow-hidden ${j === modalPhoto ? "border-gold-500" : "border-transparent opacity-60"}"><img src="${o.src}" alt="" class="w-full h-full object-cover"></button>`
-    ).join("");
-    const many = list.length > 1;
-    $("#modalPrev").classList.toggle("hidden", !many);
-    $("#modalNext").classList.toggle("hidden", !many);
-    $("#modalThumbs").classList.toggle("hidden", !many);
-    renderModalColor();
-  }
-
-  function openModal(i) {
-    saveView({ modal: i });
-    modalIdx = i;
-    modalProduct = PRODUCTS[i];
-    modalSize = cardState[i].size;
-    modalQty = cardState[i].qty;
-    const brandRow = $("#modalBrand");
-    brandRow.innerHTML = `<span class="opacity-70">Brand</span><span class="font-bold">${modalProduct.brand}</span>`;
-    $("#modalName").textContent = modalProduct.name;
-    $("#modalPrice").textContent = modalProduct.price;
-    $("#modalWa").href = waLink(`Hi, I'd like to order the ${modalProduct.name} (${modalProduct.price}).`);
-    $("#modalQty").textContent = modalQty;
-    showModalPhoto(cardState[i].photo || 0);
-    renderModalSizes();
-    modal.classList.remove("opacity-0", "pointer-events-none");
-    modal.classList.add("opacity-100");
-    requestAnimationFrame(() => modalBox.classList.remove("translate-y-full", "sm:translate-y-6", "sm:opacity-0"));
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    saveView(null);
-    modalBox.classList.add("translate-y-full", "sm:translate-y-6", "sm:opacity-0");
-    modal.classList.add("opacity-0", "pointer-events-none");
-    modal.classList.remove("opacity-100");
-    document.body.style.overflow = "";
-  }
-
-  $("#modalPrev").addEventListener("click", () => showModalPhoto(modalPhoto - 1));
-  $("#modalNext").addEventListener("click", () => showModalPhoto(modalPhoto + 1));
-  $("#modalThumbs").addEventListener("click", e => {
-    const b = e.target.closest("[data-thumb]");
-    if (b) showModalPhoto(Number(b.dataset.thumb));
-  });
-  $("#modalImg").addEventListener("click", () => openLightbox($("#modalImg").src, $("#modalImg").alt));
-  $("#modalSizes").addEventListener("click", e => {
-    const chip = e.target.closest(".modal-size");
-    if (!chip) return;
-    modalSize = chip.dataset.size;
-    cardState[modalIdx].size = modalSize;
-    renderModalSizes();
-    updateModalWa();
-  });
-  $("#modalMinus").addEventListener("click", () => { modalQty = Math.max(0, modalQty - 1); $("#modalQty").textContent = modalQty; updateModalWa(); });
-  $("#modalPlus").addEventListener("click", () => { modalQty = Math.min(20, modalQty + 1); $("#modalQty").textContent = modalQty; updateModalWa(); });
-  $("#modalClose").addEventListener("click", closeModal);
-  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-  $("#modalAdd").addEventListener("click", () => {
-    if (!modalQty) { showToast("Choose how many to add first"); return; }
-    if (modalProduct.colors && !modalColor) { showToast("Choose a colour first"); return; }
-    addToCart(modalIdx, modalSize, modalQty, modalColor);
-  });
-
-  // ============ ONE LISTENER FOR EVERYTHING ON THE CARDS ============
-  grid.addEventListener("click", e => {
-    const link = e.target.closest('a[href^="https://wa.me"]');
-    $$(".card.wa-open").forEach(c => { if (!(link && c === link.closest("article"))) c.classList.remove("wa-open"); });
-
-    const colorBtn = e.target.closest(".card-color");
-    if (colorBtn) {
-      const card = colorBtn.closest("article");
-      const i = cardIndex(card);
-      const track = $("[data-track]", card);
-      const idx = allPhotos(PRODUCTS[i]).findIndex(o => o.color === colorBtn.dataset.color);
-      track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
-      return;
-    }
-
-    const sizeBtn = e.target.closest(".card-size");
-    if (sizeBtn) {
-      const i = cardIndex(sizeBtn);
-      cardState[i].size = sizeBtn.dataset.size;
-      $$(".card-size", sizeBtn.parentElement).forEach(b => setChip(b, b === sizeBtn));
-      return;
-    }
-
-    const minus = e.target.closest(".card-minus");
-    const plus = e.target.closest(".card-plus");
-    if (minus || plus) {
-      const card = (minus || plus).closest("article");
-      const i = cardIndex(card);
-      cardState[i].qty = minus ? Math.max(0, cardState[i].qty - 1) : Math.min(20, cardState[i].qty + 1);
-      $(".card-qty", card).textContent = cardState[i].qty;
-      return;
-    }
-
-    const addBtn = e.target.closest(".card-add");
-    if (addBtn) {
-      const i = cardIndex(addBtn);
-      if (!cardState[i].qty) { showToast("Choose how many to add first"); return; }
-      if (PRODUCTS[i].colors && !cardState[i].color) { showToast("Choose a colour in the details first"); return; }
-      addToCart(i, cardState[i].size, cardState[i].qty, cardState[i].color);
-      cardState[i].qty = 0;
-      $(".card-qty", addBtn.closest("article")).textContent = 0;
-      return;
-    }
-
-    const viewBtn = e.target.closest(".view-btn");
-    if (viewBtn) openModal(cardIndex(viewBtn));
-
-    const photoTap = e.target.closest("[data-track]");
-    if (photoTap) openModal(cardIndex(photoTap));
-  });
-
-  grid.addEventListener("change", e => {
-    if (e.target.matches(".sizes-btn")) cardState[cardIndex(e.target)].size = e.target.value;
-  });
-
-  document.addEventListener("click", e => {
-    if (!e.target.closest("#grid")) $$(".card.wa-open").forEach(c => c.classList.remove("wa-open"));
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { closeModal(); closeCartView(); }
-  });
-  renderCart();
-
-  // Reopen the cart or the shoe details the customer was on before the reload
-  try {
-    const view = JSON.parse(localStorage.getItem("view") || "null");
-    if (view === "cart") openCartView();
-    else if (view && typeof view.modal === "number" && PRODUCTS[view.modal]) openModal(view.modal);
-  } catch (e) {}
-
-  // ============ CONTACT FORM: SENDS TO WHATSAPP ============
-  $("#contactForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const name = $("#cName").value.trim();
-    const phone = $("#cPhone").value.trim();
-    const msg = $("#cMsg").value.trim();
-    const text = `Hi, my name is ${name}.${phone ? "\nPhone: " + phone : ""}\n${msg}`;
-    window.open(waLink(text), "_blank", "noopener");
-  });
-
-  // ============ LOADING SCREENS ============
-  const pageLoader = $("#pageLoader");
-  const LOADER_TEXT = "Ember & Elm x Ellaheart Empire";
-
-  function showPageLoader() { pageLoader.classList.remove("opacity-0"); pageLoader.classList.add("opacity-100"); }
-  function hidePageLoader() { pageLoader.classList.remove("opacity-100"); pageLoader.classList.add("opacity-0"); }
-  // Hide once the page structure is ready, without waiting for the TikTok script or photos
-  document.addEventListener("DOMContentLoaded", () => setTimeout(hidePageLoader, 1200));
-  // Safety net: hide the loader even if something never finishes loading
-  setTimeout(hidePageLoader, 2500);
-  window.addEventListener("pageshow", hidePageLoader);
-
-  // Moving between pages: show the full loader, then go to the page
-  $$('header a[href$=".html"], #mobileNav a[href$=".html"]').forEach(a => {
-    a.addEventListener("click", e => {
-      e.preventDefault();
-      const href = a.getAttribute("href");
-      showPageLoader();
-      setTimeout(() => { location.href = href; }, 300);
-    });
-  });
-
-  // Tapping a product's Order on WhatsApp link: show a small loader on that card
-  function showMiniLoader(card) {
-    card.style.position = "relative";
-    let m = card.querySelector(".mini-loader");
-    if (!m) {
-      m = document.createElement("div");
-      m.className = "mini-loader absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/90 transition-opacity duration-200 opacity-0 pointer-events-none";
-      m.innerHTML = '<span class="spin"></span><p class="text-[10px] tracking-[.3em] uppercase text-gold-300 px-4">' + LOADER_TEXT + '</p>';
-      card.appendChild(m);
-    }
-    requestAnimationFrame(() => { m.classList.remove("opacity-0"); m.classList.add("opacity-100"); });
-    clearTimeout(m._t);
-    m._t = setTimeout(() => { m.classList.remove("opacity-100"); m.classList.add("opacity-0"); }, 900);
-  }
-</script>
-
-
-</body>
-</html>
+          <button type="submit" class="w-full rounded-full bg-green-500 text-black py-3
