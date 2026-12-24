@@ -6,7 +6,7 @@
 <title>Ellaheart Empire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -16,7 +16,7 @@
           gold: { 300: '#f5e6a8', 400: '#e8c75a', 500: '#d4a52a', 600: '#b08520' },
           panel: '#141414'
         },
-        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Inter', 'system-ui', 'sans-serif'] }
+        fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'], display: ['Poppins', 'system-ui', 'sans-serif'] }
       }
     }
   };
@@ -34,7 +34,7 @@
     color: #ffffff;
   }
   
-  body { background: #ffffff ; color:#000000; -webkit-font-smoothing:antialiased; font-family: Inter, system-ui, sans-serif; }
+  body { background: #ffffff ; color:#000000; -webkit-font-smoothing:antialiased; font-family: Poppins, system-ui, sans-serif; }
   button, input, select, textarea { font-family: inherit; }
   .gold-text {
     background: linear-gradient(120deg,#020100a9 0%,#ffffff 40%,#d3760b 55%,#000000 75%,#020201 100%);
@@ -354,7 +354,6 @@
           <span id="modalCount" class="absolute bottom-3 left-3 rounded-full bg-black/70 text-[#ffffff] px-2.5 py-1 text-xs font-bold">1 / 1</span>
         </div>
         <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar mt-2"></div>
-        <p class="mt-2 text-center text-[11px] text-gold-500/60">Tap the photo to zoom</p>
       </div>
       <div class="p-6 sm:p-8">
         <div id="modalBrand" class="flex justify-between gap-4 text-sm py-2"></div>
@@ -494,6 +493,43 @@
   }
   const ACTIVE = "font-bold underline";
   const IDLE = "opacity-70";
+
+  // ============ DRAGGABLE DAY / DARK TOGGLE ============
+  // Drag the button anywhere on screen so it never covers the popup's +/- buttons.
+  (() => {
+    const btn = $("#themeToggle");
+    let drag = null, moved = false;
+    btn.style.touchAction = "none";
+    btn.addEventListener("pointerdown", e => {
+      const r = btn.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY };
+      moved = false;
+      btn.setPointerCapture(e.pointerId);
+    });
+    btn.addEventListener("pointermove", e => {
+      if (!drag) return;
+      if (!moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+      if (!moved) btn.style.transition = "none";
+      moved = true;
+      const left = Math.min(Math.max(0, e.clientX - drag.dx), innerWidth - btn.offsetWidth);
+      const top = Math.min(Math.max(0, e.clientY - drag.dy), innerHeight - btn.offsetHeight);
+      Object.assign(btn.style, { left: left + "px", top: top + "px", right: "auto", bottom: "auto" });
+    });
+    const endDrag = () => { drag = null; btn.style.transition = ""; };
+    btn.addEventListener("pointerup", endDrag);
+    btn.addEventListener("pointercancel", endDrag);
+    // A drag should not also count as a click that switches the theme
+    window.addEventListener("click", e => {
+      if (moved && e.target.closest("#themeToggle")) { e.stopPropagation(); e.preventDefault(); moved = false; }
+    }, true);
+    // Keep it on screen when the window or phone rotates
+    window.addEventListener("resize", () => {
+      if (!btn.style.left) return;
+      const r = btn.getBoundingClientRect();
+      btn.style.left = Math.min(r.left, innerWidth - r.width) + "px";
+      btn.style.top = Math.min(r.top, innerHeight - r.height) + "px";
+    });
+  })();
 
   // ============ DAY / DARK MODE ============
   const themeBtn = $("#themeToggle");
