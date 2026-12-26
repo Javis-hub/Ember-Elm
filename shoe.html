@@ -85,6 +85,17 @@
       object-fit: cover;
       display: block;
     }
+    .ee-tools {display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .ee-tools button, .ee-guide {font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+    #eeDialog {margin:auto;padding:24px;border-radius:20px;width:min(94vw,430px);max-height:90dvh;overflow:auto;color:#111}
+    #eeDialog::backdrop {background:#0008;backdrop-filter:blur(4px)}
+    #eeDialog table {width:100%;font-size:13px;text-align:center;margin:14px 0}
+    #eeDialog th,#eeDialog td {padding:7px 2px;border-bottom:1px solid #eee}
+    #eeDialog thead {background:#111;color:white}
+    #eeDialog input,#eeDialog textarea {display:block;width:100%;font-size:16px;border:1px solid #ccc;padding:10px;border-radius:12px;margin:6px 0 14px}
+    #eeStars {display:flex;margin:4px 0 12px}
+    #eeStars button {font-size:30px;width:44px;height:44px;color:#aaa}
+    #eeStars button.lit {color:#b47800}
   </style>
 </head>
 <body class="bg-white text-black font-sans antialiased">
@@ -371,6 +382,18 @@
   </section>
 
   <!-- Contact Section -->
+  <section id="reviews" class="border-t border-neutral-200 text-center px-4 py-12">
+    <h2 class="font-display text-2xl font-bold">Customer reviews</h2>
+    <p class="text-sm text-neutral-600 mt-3">How did your pair fit? Send us a private review on WhatsApp.</p>
+    <button type="button" class="mt-5 bg-black text-white rounded-full px-6 py-3 text-sm font-semibold" onclick="eeReview()">Write a review</button>
+  </section>
+  <dialog id="eeDialog" aria-labelledby="eeTitle">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="eeTitle" class="font-display text-xl font-bold"></h2>
+      <button type="button" aria-label="Close" class="w-10 h-10 border rounded-full text-xl" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div id="eePanel" class="text-sm mt-3"></div>
+  </dialog>
   <section id="contact" class="border-t border-neutral-200 bg-neutral-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
       <h2 class="font-display font-bold text-2xl sm:text-3xl text-black">Contact</h2>
@@ -489,6 +512,7 @@
           </div>
           <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-black mt-1 leading-tight"></h3>
           <p id="modalPrice" class="font-bold text-xl text-black mt-2"></p>
+          <div class="ee-tools"><button type="button" onclick="eeShare()">Share ↗</button><button type="button" onclick="eeReview(sneakers[activeModalIndex])">Write a review</button></div>
           <p id="modalColors" class="text-xs text-neutral-600 mt-1.5 hidden"></p>
           <p id="modalViewingColor" class="text-xs text-neutral-600 mt-1 hidden"></p>
           <div class="mt-4 pt-4 border-t border-neutral-200">
@@ -496,6 +520,7 @@
               <p class="text-xs font-semibold text-black uppercase tracking-wide">Size</p>
               <span id="selectedSizeLabel" class="text-xs font-medium text-neutral-500">37–47</span>
             </div>
+            <button type="button" class="ee-guide mb-2" onclick="eeGuide()">Size guide</button>
             <div id="sizeSelector" class="grid grid-cols-4 gap-1.5"></div>
           </div>
           <div class="mt-4 flex items-center justify-between">
@@ -1186,12 +1211,12 @@
       if (isSoldOut) { modalAddToCartBtn.disabled = true; modalAddToCartBtn.textContent = 'Sold Out'; modalWhatsappBtn.classList.add('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Sold Out'; return; }
       modalWhatsappBtn.classList.remove('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Order on WhatsApp';
       modalAddToCartBtn.disabled = selectedModalSize === null;
-      selectedSizeLabel.textContent = selectedModalSize ? `Size ${selectedModalSize}` : '37–47';
+      selectedSizeLabel.textContent = selectedModalSize ? `Size ${selectedModalSize}` : s.sizes;
       modalAddToCartBtn.textContent = selectedModalSize ? `Add ${modalQty}× to Cart — ${formatNaira(s.price * modalQty)}` : 'Add to Cart';
       modalWhatsappBtn.href = waOrderUrl(s, selectedModalSize || '', modalQty);
     }
     function renderSizeButtons() {
-      document.getElementById('sizeSelector').innerHTML = ALL_SIZES.map((sz) => `<button type="button" onclick="selectModalSize(${sz})" class="py-1.5 rounded-lg border text-xs font-semibold ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
+      document.getElementById('sizeSelector').innerHTML = ALL_SIZES.filter(sz => sneakerHasSize(sneakers[activeModalIndex].sizes, sz)).map((sz) => `<button type="button" onclick="selectModalSize(${sz})" class="py-1.5 rounded-lg border text-xs font-semibold ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
       updateModalActions();
     }
     function selectModalSize(sz) { selectedModalSize = sz; renderSizeButtons(); }
@@ -1218,7 +1243,7 @@
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open) { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
     searchInputEl.addEventListener('input', () => {
       if (!searchInputEl.value.trim()) {
         sneakers.forEach((s) => { s.currentPhoto = 0; });
@@ -1227,6 +1252,89 @@
     });
 
     renderFilters(); renderSizeFilters(); renderProducts(); updateCartUI(); startAutoplay();
+
+    const eeDialog = document.getElementById('eeDialog');
+    const eePanel = document.getElementById('eePanel');
+    function eeOpen(title, html) {
+      document.getElementById('eeTitle').textContent = title;
+      eePanel.innerHTML = html;
+      eeDialog.showModal();
+      eeDialog.scrollTop = 0;
+    }
+    function eeGuide() {
+      const shoe = sneakers[activeModalIndex];
+      const rows = [[38,5,6,7.5],[39,6,7,8.5],[40,6.5,7.5,9],[41,7.5,8.5,10],[42,8,9,10.5],[43,9,10,'—'],[44,9.5,10.5,'—'],[45,10.5,11.5,'—'],[46,11,12,'—']];
+      eeOpen('Size guide', `
+        <strong>${shoe.name} · EU ${shoe.sizes}</strong>
+        <p class="mt-2">Compare the EU size on a pair that fits you. These conversions use PUMA sizing as a reference. Other brands may differ.</p>
+        <table><thead><tr><th>EU</th><th>UK</th><th>US Men</th><th>US Women</th></tr></thead>
+        <tbody>${rows.filter(r=>sneakerHasSize(shoe.sizes,r[0])).map(r=>'<tr'+(selectedModalSize===r[0]?' style="background:#fff2cc;font-weight:700"':'')+'>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table>
+        <p class="text-xs text-neutral-600">— means no conversion listed in the <a class="underline" target="_blank" rel="noopener" href="https://ng.puma.com/ng/en/size-charts.html">PUMA chart</a>.</p>
+        <p class="mt-3">Unsure? Measure both feet from heel to longest toe while standing. Send us the longer measurement in centimetres to confirm the fit.</p>
+        <a class="block rounded-full bg-whatsapp py-3 mt-4 text-center font-semibold" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi, can you help me choose a size for '+shoe.name+'?')}">Ask about sizing</a>`);
+    }
+    function eeReview(shoe) {
+      eeOpen('Write a review', `<form id="eeForm">
+        <label>Product<input id="eeProduct" list="eeOptions" maxlength="80" placeholder="Shoe or shopping experience" required></label>
+        <datalist id="eeOptions">${sneakers.map(p=>'<option value="'+p.name+'"></option>').join('')}<option value="Shopping experience"></option></datalist>
+        <p>Rating <span id="eeScore" aria-live="polite"></span></p>
+        <div id="eeStars">${[1,2,3,4,5].map(n=>'<button type="button" aria-label="'+n+' out of 5" aria-pressed="false">★</button>').join('')}</div>
+        <label>Your review<textarea id="eeText" required maxlength="600" rows="4" placeholder="Tell us about the fit, quality or delivery"></textarea></label>
+        <p class="text-xs text-neutral-600">Only the store receives your feedback. Tap Send in WhatsApp to finish.</p>
+        <p id="eeError" role="alert" class="text-red-700 mt-2"></p>
+        <button class="w-full bg-whatsapp font-semibold py-3 rounded-full mt-2">Continue to WhatsApp</button></form>`);
+      if (shoe) document.getElementById('eeProduct').value = [shoe.name,getCurrentColor(shoe)].filter(Boolean).join(' · ');
+      let rating = 0;
+      const stars = eePanel.querySelectorAll('#eeStars button');
+      stars.forEach((btn,i)=>btn.onclick=()=>{
+        rating=i+1;
+        stars.forEach((b,j)=>{b.classList.toggle('lit',j<rating);b.setAttribute('aria-pressed',String(j===i));});
+        document.getElementById('eeScore').textContent=rating+' / 5';
+        document.getElementById('eeError').textContent='';
+      });
+      document.getElementById('eeForm').onsubmit=e=>{
+        e.preventDefault();
+        const product=document.getElementById('eeProduct').value.trim();
+        const review=document.getElementById('eeText').value.trim();
+        if (!product || !review || !rating) {
+          document.getElementById('eeError').textContent='Please add a product, rating and review.';
+          return;
+        }
+        const text=['Ellaheart Empire | Customer review',product,'Rating: '+rating+'/5',review].join('\n');
+        window.open('https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+      };
+    }
+    const eeSlug = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    function eeLink(p) {
+      const url=new URL(location.pathname, location.origin);
+      url.searchParams.set('product',eeSlug(p));
+      if(getCurrentColor(p)) url.searchParams.set('color',getCurrentColor(p).toLowerCase());
+      url.searchParams.set('photo',p.currentPhoto+1);
+      return url.href;
+    }
+    async function eeShare() {
+      const p=sneakers[activeModalIndex], url=eeLink(p);
+      const title=[p.name,getCurrentColor(p)].filter(Boolean).join(' · ');
+      if(navigator.share) {
+        try { await navigator.share({title,text:title+' — Ellaheart Empire',url}); return; }
+        catch(err) { if(err.name==='AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(url); showToast('Product link copied'); }
+      catch { window.prompt('Copy this product link',url); }
+    }
+    function eeRestore() {
+      const q=new URLSearchParams(location.search);
+      const index=sneakers.findIndex(p=>eeSlug(p)===q.get('product'));
+      if(index<0) return;
+      const p=sneakers[index], color=(q.get('color')||'').toLowerCase();
+      let photo=Number(q.get('photo'))-1;
+      if(!Number.isInteger(photo)||!p.images[photo]||(color&&p.imageColors[photo]!==color)){
+        photo=color?Math.max(0,p.imageColors.indexOf(color)):0;
+      }
+      setCardImage(index,photo);
+      openModal(index);
+    }
+    eeRestore();
   </script>
 </body>
 </html>
