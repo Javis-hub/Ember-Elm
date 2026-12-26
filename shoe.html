@@ -63,7 +63,7 @@
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Smooth slider track for autoplay & color-search slide-in */
+    /* Smooth slider track for autoplay & color-search slide-in (mobile zoom fix) */
     .card-slider-track {
       display: flex;
       width: 100%;
@@ -149,9 +149,12 @@
           <a
             href="decor.html"
             data-switch="Ember &amp; Elm"
-            class="px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
+            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
           >
-            Ember &amp; Elm ↗
+            Ember &amp; Elm
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
           </a>
         </nav>
 
@@ -187,8 +190,11 @@
 
     <!-- Mobile Dropdown Nav -->
     <nav id="mobileMenu" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 py-4 flex-col gap-3">
-      <a href="decor.html" data-switch="Ember &amp; Elm" class="inline-flex items-center justify-center gap-2 bg-black text-white font-semibold text-sm px-4 py-2.5 rounded-full">
-        Switch to Ember &amp; Elm ↗
+      <a href="decor.html" data-switch="Ember &amp; Elm" class="inline-flex items-center justify-center gap-1.5 bg-black text-white font-semibold text-sm px-4 py-2.5 rounded-full">
+        Switch to Ember &amp; Elm
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+        </svg>
       </a>
       <a href="#collection" class="mobile-nav-link block py-2 text-sm font-semibold text-black">Collection</a>
       <a href="#about" class="mobile-nav-link block py-2 text-sm font-semibold text-black">About</a>
@@ -232,30 +238,33 @@
           <a
             href="decor.html"
             data-switch="Ember &amp; Elm"
-            class="px-6 py-3 rounded-full border border-neutral-300 text-black font-semibold text-sm hover:border-black transition-colors"
+            class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-neutral-300 text-black font-semibold text-sm hover:border-black transition-colors"
           >
-            Shop Ember &amp; Elm ↗
+            Shop Ember &amp; Elm
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
           </a>
         </div>
 
         <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
-          15 styles in sizes 37–47, priced from ₦30,000 to ₦37,000.
+          12 styles in sizes 37–47, priced from ₦30,000 to ₦35,000.
         </p>
       </div>
 
       <!-- Right: 4-Image Grid from hero/ folder -->
       <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal" style="transition-delay: 120ms;">
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero1.jpg" alt="Ellaheart Empire featured sneaker 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="hero/1.jpg" alt="Ellaheart Empire featured sneaker 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero2.jpg" alt="Ellaheart Empire featured sneaker 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="hero/2.jpg" alt="Ellaheart Empire featured sneaker 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero3.jpg" alt="Ellaheart Empire featured sneaker 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="hero/3.jpg" alt="Ellaheart Empire featured sneaker 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero4.jpg" alt="Ellaheart Empire featured sneaker 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="hero/4.jpg" alt="Ellaheart Empire featured sneaker 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
         </div>
       </div>
     </div>
@@ -287,7 +296,7 @@
         <div id="sizeFilters" class="flex items-center gap-1.5"></div>
       </div>
 
-      <p id="resultsCount" class="text-xs font-medium text-neutral-500">Showing all 15 sneakers</p>
+      <p id="resultsCount" class="text-xs font-medium text-neutral-500">Showing all 12 styles</p>
     </div>
 
     <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
@@ -379,7 +388,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-600 reveal">
       <p>© 2026 Ellaheart Empire</p>
       <div class="flex items-center gap-6">
-        <a href="decor.html" data-switch="Ember &amp; Elm" class="font-semibold text-black hover:underline">Ember &amp; Elm ↗</a>
+        <a href="decor.html" data-switch="Ember &amp; Elm" class="inline-flex items-center gap-1 font-semibold text-black hover:underline">
+          Ember &amp; Elm
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
         <a href="#top" class="font-semibold text-black hover:underline">Back to top ↑</a>
       </div>
     </div>
@@ -862,7 +876,7 @@
       }
     ];
 
-    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Balenciaga', 'Corporate Shoes'];
+    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Corporate Shoes'];
     let activeBrand = 'All', activeSizeFilter = 'All';
 
     const loadJSON = (k, f) => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : f; } catch { return f; } };
@@ -896,7 +910,6 @@
     const photosOf = (p) => Array.isArray(p.images) ? p.images.filter(Boolean) : [];
     const photoUrl = (src) => src ? new URL(src, location.href).href : '';
 
-    // Helper: get the formatted color label for the item's currently displayed photo
     function getCurrentColor(item) {
       const raw = (item.imageColors && item.imageColors[item.currentPhoto]) || '';
       return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
@@ -910,7 +923,6 @@
     };
     const waOrderUrl = (p, s = '', q = 1) => `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(orderCardText(p, s, q))}`;
 
-    // Find which photo index matches the user's color search query
     function findMatchingPhotoIndex(s, query) {
       if (!query) return -1;
       const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -942,7 +954,6 @@
     }
     function nextCardImage(index, e) { if (e) e.stopPropagation(); stepCardImage(index, 1); }
 
-    // Autoplay every 3s for all visible cards when search doesn't lock a color
     function startAutoplay() {
       stopAutoplay();
       autoplayTimer = setInterval(() => {
@@ -1002,7 +1013,7 @@
         }
       });
 
-      resultsCountEl.textContent = filtered.length === sneakers.length ? `Showing all ${sneakers.length} sneakers` : `Showing ${filtered.length} of ${sneakers.length} sneakers`;
+      resultsCountEl.textContent = filtered.length === sneakers.length ? `Showing all ${sneakers.length} styles` : `Showing ${filtered.length} of ${sneakers.length} styles`;
       noResultsEl.classList.toggle('hidden', filtered.length > 0);
 
       productGridEl.innerHTML = filtered.map((s, i) => {
@@ -1010,7 +1021,7 @@
         const isSoldOut = s.inStock === false;
         const badgeHtml = isSoldOut ? `<span class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Sold Out</span>` : s.badge ? `<span class="absolute top-2 left-2 z-10 bg-black text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${s.badge}</span>` : '';
         const waBtn = isSoldOut ? `<span class="w-full py-2 px-3 rounded-full bg-neutral-200 text-neutral-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center cursor-not-allowed">Sold Out</span>` : `<a href="${waOrderUrl(s)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors">${whatsappIcon}<span class="truncate">Order on WhatsApp</span></a>`;
-        const slidesHtml = s.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${s.name}" loading="lazy" class="w-full h-full object-cover" /></div>`).join('');
+        const slidesHtml = s.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${s.name}" loading="lazy" /></div>`).join('');
 
         return `
           <article class="reveal bg-white border border-neutral-200 rounded-2xl p-2.5 sm:p-4 flex flex-col" style="transition-delay: ${(i % 6) * 50}ms;">
