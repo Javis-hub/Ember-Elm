@@ -124,23 +124,36 @@
 </main>
 <style>
   #party {position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;overflow:auto}
-  #party::backdrop {background:rgba(255,250,247,.69)}
+  #party::backdrop {background:rgba(255,250,247,.51)}
 </style>
 <dialog id="party" aria-label="Happy New Year"><div id="partyHost"></div></dialog>
 <template id="partyDesign">
 <style>
   :host{display:block;font-family:Poppins,system-ui,sans-serif;color:#120f13;text-shadow:none;text-align:center}
   .scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
-  .message{padding:32px 10px}
+  .message{position:relative;width:100%;min-width:0;padding:32px 0}
+  #greeting{position:absolute;inset:0;display:grid;place-content:center;white-space:nowrap}
+  .brand{white-space:nowrap;font-size:min(5vw,43px);font-weight:600;letter-spacing:-.035em;line-height:1.4;min-height:1.4em}
+  .typing::after{content:"";display:inline-block;height:.9em;width:2px;background:currentColor;margin-left:3px;vertical-align:baseline;animation:blink .7s steps(1) infinite}
+  #greeting span{display:block}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes bounceAway{
+    0%{transform:translateY(0)}
+    24%{transform:translateY(-19px)}
+    45%{transform:translateY(5px) scale(1.035,.94)}
+    62%{transform:translateY(-8px);opacity:1}
+    100%{transform:translateY(-35vh) scale(.9);opacity:0}
+  }
+  .away{animation:bounceAway .78s ease-in both}
+  .waiting{visibility:hidden}
+  .show{animation:fade .5s ease both}
+  .message [hidden]{display:none!important}
   h1,p{margin:0}
   h1{font-size:clamp(28px,8vw,72px);font-weight:800;line-height:1.14;letter-spacing:-.055em}
   .welcome{margin:28px 0 5px;font-size:clamp(13px,2vw,17px)}
-  .brand{font-size:clamp(20px,5.6vw,38px);letter-spacing:-.04em;font-weight:600;line-height:1.32}
-  .cross{font-weight:400;font-size:18px;margin:3px 0}
   .official{font-size:13px;margin:32px 0 10px}
   a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#fff;background:#000;font-size:13px;font-weight:500;min-height:44px;padding:0 19px;border-radius:30px}
   a:focus-visible{outline:3px solid white;outline-offset:3px}
-  .message>*{animation:fade .65s ease both;animation-delay:calc(var(--i)*.68s)}
   @keyframes fade{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
   #decor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
   .balloon{position:absolute;top:105%;width:clamp(43px,8vw,105px);animation:floatUp var(--speed) linear var(--offset) infinite}
@@ -152,13 +165,10 @@
 <div class="scene">
   <div id="decor" aria-hidden="true"></div>
   <div class="message">
-    <h1 style="--i:0">Happy New Year!</h1>
-    <p class="welcome" style="--i:1">Welcome to</p>
-    <p class="brand" style="--i:2">Ellaheart Empire</p>
-    <p class="cross" style="--i:3">×</p>
-    <p class="brand" style="--i:4">Ember &amp; Elm</p>
-    <p class="official" style="--i:5">Our official page</p>
-    <div style="--i:6"><a id="siteLink" href="shoe.html">Shop the shoes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <h1 id="greeting" aria-label="Happy New Year!"><span id="words" aria-hidden="true"></span></h1>
+    <p class="brand waiting" id="brand" aria-label="Ellaheart Empire × Ember &amp; Elm"><span id="letters" aria-hidden="true"></span></p>
+    <p class="official waiting" id="invite">Click to shop with us</p>
+    <div class="waiting" id="action"><a id="siteLink" href="shoe.html">Shop the shoes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </div>
 </div>
 </template>
@@ -204,7 +214,37 @@
     $("party").showModal();
     document.title="Happy New Year! | Ellaheart Empire × Ember & Elm";
     const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(still)return;
+    const greeting='Happy New Year!', name='Ellaheart Empire × Ember & Elm';
+    const show=id=>el(id).className=el(id).className.replace('waiting','show');
+    const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    async function type(id,text,delay){
+      const node=el(id);
+      node.classList.add('typing');
+      for(const char of text){node.textContent+=char;await pause(delay)}
+      node.classList.remove('typing');
+    }
+    async function sequence(){
+      await type('words',greeting,105);
+      await pause(650);
+      el('greeting').classList.add('away');
+      await pause(780);
+      el('greeting').hidden=true;
+      el('brand').classList.remove('waiting');
+      await type('letters',name,115);
+      await pause(180);
+      show('invite');
+      await pause(450);
+      show('action');
+    }
+    if(still){
+      el('greeting').style.position='static';
+      el('greeting').style.marginBottom='20px';
+      el('words').textContent=greeting;
+      el('letters').textContent=name;
+      ['brand','invite','action'].forEach(show);
+      return;
+    }
+    sequence();
     const colors=['#95488b','#e3a327','#d36180','#f8d76e','#682b65'];
     const decor=el('decor');
     for(let i=0;i<8;i++){
