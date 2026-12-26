@@ -133,7 +133,10 @@
   .scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
   .message{position:relative;width:100%;min-width:0;padding:32px 0}
   #greeting{position:absolute;inset:0;display:grid;place-content:center;white-space:nowrap}
-  .brand{white-space:nowrap;font-size:min(5vw,43px);font-weight:600;letter-spacing:-.035em;line-height:1.4;min-height:1.4em}
+  .brand{white-space:nowrap;font-size:min(5vw,43px);font-weight:800;letter-spacing:-.035em;line-height:1.4;min-height:1.4em}
+  #letters b{display:inline-block;font-size:1.48em;font-weight:900;line-height:.7;vertical-align:-.075em}
+  #story .word{display:inline-block;white-space:nowrap}
+  #story .pending{visibility:hidden}
   .typing::after{content:"";display:inline-block;height:.9em;width:2px;background:currentColor;margin-left:3px;vertical-align:baseline;animation:blink .7s steps(1) infinite}
   #greeting span{display:block}
   @keyframes blink{50%{opacity:0}}
@@ -220,10 +223,45 @@
     const greeting='Happy New Year!', name='Ellaheart Empire × Ember & Elm';
     const show=id=>el(id).className=el(id).className.replace('waiting','show');
     const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    function addLetter(node,char){
+      if(char==='×'){
+        const cross=document.createElement('b');
+        cross.textContent=char;
+        node.append(cross);
+      }else node.append(char);
+    }
+    async function typeStory(){
+      const story=el('story');
+      const characters=[];
+      // Lay out the whole message first so the brand stays still while typing.
+      for(const line of Array.from(story.childNodes)){
+        if(line.nodeType!==3)continue;
+        const fragment=document.createDocumentFragment();
+        for(const word of line.textContent.split(/(\s+)/)){
+          if(!word.trim()){fragment.append(word);continue}
+          const group=document.createElement('span');
+          group.className='word';
+          for(const char of word){
+            const letter=document.createElement('span');
+            letter.className='pending';
+            letter.textContent=char;
+            characters.push(letter);
+            group.append(letter);
+          }
+          fragment.append(group);
+        }
+        line.replaceWith(fragment);
+      }
+      story.classList.remove('waiting');
+      for(const letter of characters){
+        letter.classList.remove('pending');
+        await pause(letter.textContent==='.'?300:36);
+      }
+    }
     async function type(id,text,delay){
       const node=el(id);
       node.classList.add('typing');
-      for(const char of text){node.textContent+=char;await pause(delay)}
+      for(const char of text){addLetter(node,char);await pause(delay)}
       node.classList.remove('typing');
     }
     async function sequence(){
@@ -237,7 +275,7 @@
       el('brand').classList.remove('waiting');
       await type('letters',name,115);
       await pause(180);
-      show('story');
+      await typeStory();
       await pause(650);
       show('invite');
       await pause(450);
@@ -247,7 +285,7 @@
       el('greeting').style.position='static';
       el('greeting').style.marginBottom='20px';
       el('words').textContent=greeting;
-      el('letters').textContent=name;
+      for(const char of name)addLetter(el('letters'),char);
       ['welcome','brand','story','invite','action'].forEach(show);
       return;
     }
