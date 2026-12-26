@@ -1,77 +1,157 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ellaheart Empire | Sneaker Catalogue</title>
 
-  <!-- Google Fonts: Syne (Display) & DM Sans (Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Syne:wght@700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Tailwind CSS CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Syne"', 'sans-serif'],
-            sans: ['"DM Sans"', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+            sans: ['DM Sans', 'sans-serif']
           },
           colors: {
             whatsapp: '#25D366',
             'whatsapp-hover': '#1EBE5D',
             gold: '#D4AF37',
-            honeycomb: '#E59F1D',
-          },
-        },
-      },
+            honeycomb: '#E59F1D'
+          }
+        }
+      }
     };
   </script>
 
   <style>
-    ::selection { background-color: #000000; color: #ffffff; }
-    ::-moz-selection { background-color: #000000; color: #ffffff; }
+    html {
+      scroll-padding-top: 5rem;
+    }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::selection {
+      background: #000;
+      color: #fff;
+    }
 
-    .announce-viewport { height: 36px; overflow: hidden; position: relative; }
-    .announce-track { display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .announce-item { height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
 
-    details[open] summary svg { transform: rotate(180deg); }
-    details summary::-webkit-details-marker { display: none; }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
 
-    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .typing-cursor { display: inline-block; width: 3px; height: 0.9em; background-color: #000; margin-left: 4px; vertical-align: middle; animation: blinkCursor 0.8s infinite; }
+    .announce-viewport {
+      height: 36px;
+      overflow: hidden;
+      position: relative;
+    }
 
-    .zoom-active { transform: scale(2); cursor: zoom-out; }
+    .announce-track {
+      display: flex;
+      flex-direction: column;
+      transition: transform .55s cubic-bezier(.22,1,.36,1);
+    }
 
-    @keyframes floatBlob1 { 0%, 100% { transform: translate(0px, 0px) scale(1); } 50% { transform: translate(40px, -30px) scale(1.12); } }
-    @keyframes floatBlob2 { 0%, 100% { transform: translate(0px, 0px) scale(1.05); } 50% { transform: translate(-35px, 35px) scale(0.95); } }
-    @keyframes floatBlob3 { 0%, 100% { transform: translate(0px, 0px) scale(0.95); } 50% { transform: translate(25px, 30px) scale(1.1); } }
-    .blob-1 { animation: floatBlob1 6s ease-in-out infinite; }
-    .blob-2 { animation: floatBlob2 7s ease-in-out infinite; }
-    .blob-3 { animation: floatBlob3 5.5s ease-in-out infinite; }
+    .announce-item {
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes blinkCursor {
+      0%,49% { opacity: 1; }
+      50%,100% { opacity: 0; }
+    }
 
-    /* Smooth slider track for autoplay & color-search slide-in (mobile zoom fix) */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: .9em;
+      background: black;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkCursor .8s infinite;
+    }
+
+    @keyframes floatBlob1 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(40px,-30px) scale(1.12); }
+    }
+
+    @keyframes floatBlob2 {
+      0%,100% { transform: translate(0,0) scale(1.05); }
+      50% { transform: translate(-35px,35px) scale(.95); }
+    }
+
+    @keyframes floatBlob3 {
+      0%,100% { transform: scale(.95); }
+      50% { transform: translate(25px,30px) scale(1.1); }
+    }
+
+    .blob-1 {
+      animation: floatBlob1 6s ease-in-out infinite;
+    }
+
+    .blob-2 {
+      animation: floatBlob2 7s ease-in-out infinite;
+    }
+
+    .blob-3 {
+      animation: floatBlob3 5.5s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s cubic-bezier(.22,1,.36,1),
+                  transform .6s cubic-bezier(.22,1,.36,1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Original full-coverage hero images */
+
+    #heroGrid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      padding: 0;
+      transition: transform .5s;
+    }
+
+    #heroGrid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Original product card image presentation */
+
     .card-slider-track {
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform .5s cubic-bezier(.22,1,.36,1);
       will-change: transform;
     }
+
     .card-slide {
       width: 100%;
       min-width: 100%;
@@ -80,107 +160,2614 @@
       flex: 0 0 100%;
       overflow: hidden;
     }
+
     .card-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
+      padding: 0;
     }
-  
-    /* Keep the full image visible in the zoom viewer and thumbnails. */
-    :root { --photo-bg: #f5f5f5; }
-    html { scroll-padding-top: 5rem; }
-    #modalImageContainer,
-    #modalThumbnails button, #cartItemsContainer img {
-      background-color: var(--photo-bg);
-      border-style: solid;
+
+    /* Premium pop-up image presentation */
+
+    #modalImageContainer {
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 9px rgb(0 0 0 / 5%);
     }
-    #modalZoomContent img,
-    #modalThumbnails img, #cartItemsContainer img {
+
+    #modalZoomContent {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s ease-out;
+      transform-origin: center center;
+    }
+
+    #modalZoomContent img {
+      width: 100%;
+      height: 100%;
       box-sizing: border-box;
       object-fit: contain;
       object-position: center;
       padding: 4%;
+      display: block;
     }
-    #modalImageContainer {
-      box-shadow: 0 3px 9px rgb(0 0 0 / 5%);
+
+    #modalZoomContent.zoom-active {
+      transform: scale(2);
+      cursor: zoom-out;
     }
-    #modalImageContainer { flex-shrink: 0; }
-    #modalThumbnails { min-width: 0; }
-    #sizeSelector button { min-height: 40px; }
+
+    #modalThumbnails {
+      min-width: 0;
+    }
+
+    #modalThumbnails button {
+      background: #f5f5f5;
+      border-style: solid;
+      overflow: hidden;
+    }
+
+    #modalThumbnails img,
+    #cartItemsContainer img {
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      object-fit: contain;
+      object-position: center;
+      padding: 4%;
+      background: #f5f5f5;
+    }
+
+    #sizeSelector button {
+      min-height: 40px;
+      transition: all .2s;
+    }
+
+    details summary {
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary::after {
+      content: '+';
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    details[open] summary::after {
+      content: '−';
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid #d4d4d4;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    .field:focus {
+      border-color: black;
+    }
+
+    .wa-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: #25D366;
+      color: black;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background .2s;
+    }
+
+    .wa-button:hover {
+      background: #1EBE5D;
+    }
+
+    .round-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #d4d4d4;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,.95);
+      font-size: 22px;
+      color: black;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
+
 <body class="bg-white text-black font-sans antialiased">
 
-  <!-- Full-Screen Floating Blob Loader -->
-  <div
-    id="pageLoader"
-    class="fixed inset-0 z-[100] bg-neutral-950 flex items-center justify-center overflow-hidden transition-opacity duration-200"
-  >
+  <!-- PAGE LOADER -->
+
+  <div id="pageLoader"
+    class="fixed inset-0 z-[100] bg-neutral-950 flex items-center justify-center overflow-hidden transition-opacity duration-200">
+
     <div class="blob-1 absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gold/65 blur-3xl"></div>
-    <div class="blob-2 absolute -bottom-20 -right-12 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-honeycomb/60 blur-3xl"></div>
-    <div class="blob-3 absolute top-1/3 left-1/3 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-black/90 blur-2xl"></div>
+
+    <div class="blob-2 absolute -bottom-20 -right-12 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-honeycomb/60 blur-3xl"></div>
+
+    <div class="blob-3 absolute top-1/3 left-1/3 w-64 h-64 rounded-full bg-black/90 blur-2xl"></div>
 
     <div class="relative z-10 text-center px-6">
-      <p id="loaderTitle" class="font-display font-extrabold text-3xl sm:text-5xl tracking-wider uppercase text-white drop-shadow-lg">
-        ellaheart empire
+
+      <p class="font-display font-extrabold text-3xl sm:text-5xl tracking-wider uppercase text-white">
+        Ellaheart Empire
       </p>
-      <p id="loaderSubtitle" class="text-gold text-xs sm:text-sm uppercase tracking-[0.25em] mt-2 font-semibold">
+
+      <p id="loaderSubtitle"
+        class="text-gold text-xs sm:text-sm uppercase tracking-[0.25em] mt-2 font-semibold">
         Sneakers
       </p>
-      <div class="mt-5 flex items-center justify-center gap-1.5">
+
+      <div class="mt-5 flex justify-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-gold animate-bounce"></span>
         <span class="w-2 h-2 rounded-full bg-honeycomb animate-bounce [animation-delay:150ms]"></span>
         <span class="w-2 h-2 rounded-full bg-white animate-bounce [animation-delay:300ms]"></span>
       </div>
+
     </div>
   </div>
 
-  <!-- Sliding-Up Announcement Bar -->
-  <div class="bg-black text-white text-xs sm:text-sm font-medium border-b border-neutral-800">
+  <!-- ANNOUNCEMENT -->
+
+  <div class="bg-black text-white text-xs sm:text-sm font-medium">
+
     <div class="announce-viewport max-w-7xl mx-auto px-4">
+
       <div id="announceTrack" class="announce-track">
-        <div class="announce-item tracking-wide">
-          <span class="text-gold mr-2">●</span> Same-day &amp; next-day dispatch available
+
+        <div class="announce-item">
+          <span class="text-gold mr-2">●</span>
+          Same-day &amp; next-day dispatch available
         </div>
-        <div class="announce-item tracking-wide">
-          <span class="text-gold mr-2">●</span> Sizes 38–46 in stock — order directly on WhatsApp
+
+        <div class="announce-item">
+          <span class="text-gold mr-2">●</span>
+          Sizes 38–46 available — order directly on WhatsApp
         </div>
-        <div class="announce-item tracking-wide">
-          <span class="text-gold mr-2">●</span> Explore Ember &amp; Elm — our Home Decor &amp; Scented Candles ✨
+
+        <div class="announce-item">
+          <span class="text-gold mr-2">●</span>
+          Explore Ember &amp; Elm — Home Decor &amp; Scented Candles ✨
         </div>
+
       </div>
     </div>
   </div>
 
-  <!-- Sticky Navigation Bar -->
+  <!-- NAVIGATION -->
+
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200">
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="font-display font-extrabold text-sm sm:text-base tracking-wider uppercase text-black">
+
+      <a href="#top"
+        class="font-display font-extrabold text-sm sm:text-base tracking-wider uppercase">
         Ellaheart Empire
       </a>
 
       <div class="flex items-center gap-3 sm:gap-5">
+
         <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-neutral-700">
-          <a href="#collection" class="hover:text-black transition-colors">Collection</a>
-          <a href="#about" class="hover:text-black transition-colors">About</a>
-          <a href="#faq" class="hover:text-black transition-colors">FAQ</a>
-          <a href="#contact" class="hover:text-black transition-colors">Contact</a>
-          <button type="button" onclick="openPaymentModal()" class="hover:text-black transition-colors">
+
+          <a href="#collection">Collection</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+
+          <button onclick="openPaymentModal()">
             Payment Info
           </button>
-          <a class='inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors' data-switch='Ember &amp; Elm' href='/decor'>
-            Ember &amp; Elm
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
-            </svg>
+
+          <a href="decor.html"
+            data-switch="Ember & Elm"
+            class="px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold">
+            Ember &amp; Elm ↗
           </a>
+
         </nav>
 
-        <a
-          href="https://wa.me/2347056696231"
+        <a href="https://wa.me/2347056696231"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm px-4 py-2 rounded-full transition-colors"
-        >
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          class="hidden sm:inline-flex bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm px-4 py-2 rounded-full">
+          WhatsApp
+        </a>
+
+        <button id="mobileMenuBtn"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          class="md:hidden w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center text-xl">
+          ☰
+        </button>
+
+      </div>
+    </div>
+
+    <nav id="mobileMenu"
+      class="hidden md:hidden border-t border-neutral-200 bg-white px-4 py-4 flex-col gap-3 text-sm font-semibold">
+
+      <a href="decor.html"
+        data-switch="Ember & Elm"
+        class="text-center bg-black text-white px-4 py-2.5 rounded-full">
+        Switch to Ember &amp; Elm ↗
+      </a>
+
+      <a href="#collection" class="mobile-nav-link py-2">Collection</a>
+      <a href="#about" class="mobile-nav-link py-2">About</a>
+      <a href="#faq" class="mobile-nav-link py-2">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-2">Contact</a>
+
+      <button onclick="toggleMobileMenu(true);openPaymentModal()"
+        class="text-left py-2">
+        Payment Info
+      </button>
+
+      <a href="https://wa.me/2347056696231"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-button px-4 py-2.5">
+        Chat on WhatsApp
+      </a>
+
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section id="top"
+    class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-20 sm:pb-20">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+
+      <div class="text-center lg:text-left reveal">
+
+        <span class="inline-block border border-neutral-300 text-neutral-700 text-xs font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5">
+          Sneaker Catalogue
+        </span>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase leading-[1.08] min-h-[1.2em]">
+          <span id="typingText"></span><span class="typing-cursor"></span>
+        </h1>
+
+        <p class="text-neutral-700 text-sm sm:text-base max-w-lg mx-auto lg:mx-0 mt-5 leading-relaxed">
+          Browse our sneakers, filter by your exact size or search by color
+          to slide straight to that colorway, add to cart, or order directly
+          on WhatsApp.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+
+          <a href="#collection"
+            class="px-6 py-3 rounded-full bg-black text-white font-semibold text-sm hover:bg-neutral-800">
+            Explore Collection
+          </a>
+
+          <a href="decor.html"
+            data-switch="Ember & Elm"
+            class="px-6 py-3 rounded-full border border-neutral-300 font-semibold text-sm hover:border-black">
+            Shop Ember &amp; Elm ↗
+          </a>
+
+        </div>
+
+        <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
+          12 styles in sizes 38–46, priced from ₦30,000 to ₦35,000.
+        </p>
+
+      </div>
+
+      <div id="heroGrid"
+        class="grid grid-cols-2 gap-3 sm:gap-4 reveal"
+        style="transition-delay:120ms">
+
+        <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+          <img src="images/hero1.jpg" alt="Ellaheart Empire featured sneaker 1">
+        </div>
+
+        <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+          <img src="images/hero2.jpg" alt="Ellaheart Empire featured sneaker 2">
+        </div>
+
+        <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+          <img src="images/hero3.jpg" alt="Ellaheart Empire featured sneaker 3">
+        </div>
+
+        <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
+          <img src="images/hero4.jpg" alt="Ellaheart Empire featured sneaker 4">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+
+  <main id="collection"
+    class="max-w-7xl mx-auto px-3 sm:px-6 py-12 border-t border-neutral-200">
+
+    <div class="flex flex-col gap-4 mb-8 reveal">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+
+        <div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl">
+            Our collection
+          </h2>
+
+          <p class="text-xs sm:text-sm text-neutral-600 mt-1">
+            Photos change automatically. Tap, swipe, or search a color
+            (like pink or black) to jump straight to it.
+          </p>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+
+          <svg class="w-4 h-4 text-neutral-500 absolute left-4 top-1/2 -translate-y-1/2"
+            fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+
+          <input id="searchInput"
+            type="search"
+            placeholder="Search sneakers, brand, color..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black">
+
+        </div>
+      </div>
+
+      <div id="brandFilters"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+
+        <span class="text-xs font-semibold text-neutral-500 uppercase shrink-0">
+          Size:
+        </span>
+
+        <div id="sizeFilters"
+          class="flex items-center gap-1.5">
+        </div>
+
+      </div>
+
+      <p id="resultsCount"
+        class="text-xs font-medium text-neutral-500"
+        aria-live="polite">
+      </p>
+
+    </div>
+
+    <div id="productGrid"
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+    </div>
+
+    <p id="noResults"
+      class="hidden text-center text-neutral-500 py-16 text-sm">
+      No sneakers match your current filters.
+    </p>
+
+  </main>
+
+  <!-- ABOUT -->
+
+  <section id="about" class="border-t border-neutral-200 bg-neutral-50">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
+
+      <h2 class="font-display font-bold text-2xl sm:text-3xl">
+        About Ellaheart Empire
+      </h2>
+
+      <p class="text-neutral-700 text-sm sm:text-base leading-relaxed mt-5">
+        Ellaheart Empire brings curated sneakers and luxury home fragrances
+        under one roof. Every pair in this catalogue comes with photos,
+        pricing, available colors, and sizes.
+      </p>
+
+      <p class="text-neutral-700 text-sm sm:text-base leading-relaxed mt-4">
+        Looking for scented candles, reed diffusers, and home decor accents?
+        Visit our
+        <a href="decor.html"
+          data-switch="Ember & Elm"
+          class="font-semibold text-black underline underline-offset-4">
+          Ember &amp; Elm Catalogue
+        </a>.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FAQ AND TIKTOK -->
+
+  <section id="faq" class="border-t border-neutral-200">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 reveal">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+
+        <div>
+
+          <span class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+            Got Questions?
+          </span>
+
+          <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1 mb-6">
+            Frequently Asked Questions
+          </h2>
+
+          <div class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+
+            <details class="py-4" open>
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base">
+                How do I place an order?
+              </summary>
+
+              <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">
+                Tap View Details on any sneaker to pick your size and add
+                it to cart, or hit Order on WhatsApp directly. Your message
+                automatically includes the shoe photo link and color.
+              </p>
+            </details>
+
+            <details class="py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base">
+                How long does delivery take?
+              </summary>
+
+              <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">
+                Same-day or next-day dispatch is available depending on
+                your location. Delivery fees are confirmed on WhatsApp
+                before payment.
+              </p>
+            </details>
+
+            <details class="py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base">
+                Do I pay before confirming availability?
+              </summary>
+
+              <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">
+                No. Always confirm your size and stock on WhatsApp first
+                before making a bank transfer.
+              </p>
+            </details>
+
+            <details class="py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base">
+                What sizes are available?
+              </summary>
+
+              <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">
+                Our current catalogue covers sizes 38–46. Use the size
+                filters at the top of the collection to see what fits you.
+              </p>
+            </details>
+
+          </div>
+        </div>
+
+        <div class="w-full min-w-0">
+
+          <span class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+            Watch Us
+          </span>
+
+          <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1 mb-6">
+            On TikTok
+          </h2>
+
+          <div class="w-full rounded-2xl bg-neutral-50 border border-neutral-200 p-3 sm:p-4 overflow-hidden">
+
+            <blockquote class="tiktok-embed"
+              cite="https://www.tiktok.com/@ellahearts_empire"
+              data-unique-id="ellahearts_empire"
+              data-embed-type="creator"
+              style="max-width:780px;min-width:288px;margin:0 auto">
+
+              <section>
+                <a target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.tiktok.com/@ellahearts_empire">
+                  @ellahearts_empire
+                </a>
+              </section>
+
+            </blockquote>
+
+            <script async src="https://www.tiktok.com/embed.js"></script>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="border-t border-neutral-200 bg-neutral-50">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
+
+      <h2 class="font-display font-bold text-2xl sm:text-3xl">
+        Contact
+      </h2>
+
+      <p class="text-neutral-700 text-sm sm:text-base mt-4">
+        Ready to order, or want to ask about a pair? Message us on WhatsApp.
+      </p>
+
+      <p id="contactPhoneText"
+        class="font-display font-bold text-xl sm:text-2xl mt-4 tracking-wide">
+        +234 705 669 6231
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+
+        <a href="https://wa.me/2347056696231"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-button text-sm px-6 py-3">
+          Chat on WhatsApp
+        </a>
+
+        <button onclick="openPaymentModal()"
+          class="border border-neutral-300 font-semibold text-sm px-6 py-3 rounded-full bg-white">
+          Payment &amp; Delivery Info
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="border-t border-neutral-200 bg-white pb-20 sm:pb-8">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-600 reveal">
+
+      <p>© 2026 Ellaheart Empire</p>
+
+      <div class="flex items-center gap-6">
+
+        <a href="decor.html"
+          data-switch="Ember & Elm"
+          class="font-semibold text-black hover:underline">
+          Ember &amp; Elm ↗
+        </a>
+
+        <a href="#top" class="font-semibold text-black hover:underline">
+          Back to top ↑
+        </a>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART -->
+
+  <button id="floatingCartBtn"
+    aria-label="Open shopping cart"
+    class="fixed bottom-20 right-5 z-40 inline-flex items-center gap-2.5 bg-black text-white px-5 py-3.5 rounded-full shadow-xl hover:bg-neutral-800 active:scale-95">
+
+    <svg class="w-5 h-5"
+      fill="none" stroke="currentColor"
+      stroke-width="2" viewBox="0 0 24 24">
+
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 3h14M9 20h.01M17 20h.01"/>
+
+    </svg>
+
+    <span class="font-semibold text-sm">Cart</span>
+
+    <span id="cartBadge"
+      class="bg-whatsapp text-black text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full inline-flex items-center justify-center">
+      0
+    </span>
+
+  </button>
+
+  <!-- CART OVERLAY -->
+
+  <div id="cartOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Shopping cart"
+    class="fixed inset-0 z-50 hidden bg-white text-black flex-col">
+
+    <div class="border-b border-neutral-200 px-4 sm:px-6 h-16 flex items-center justify-between max-w-4xl w-full mx-auto shrink-0">
+
+      <h2 class="font-display font-bold text-xl sm:text-2xl">
+        Your Cart (<span id="cartHeaderCount">0</span>)
+      </h2>
+
+      <button onclick="closeCart()" class="round-close" aria-label="Close cart">
+        ×
+      </button>
+
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-6 max-w-4xl w-full mx-auto">
+
+      <div id="cartItemsContainer"></div>
+
+      <div id="deliveryFormWrapper"
+        class="mt-8 pt-6 border-t border-neutral-200 hidden">
+
+        <h3 class="font-display font-bold text-lg mb-1">
+          Delivery Details
+        </h3>
+
+        <p class="text-xs text-neutral-500 mb-4">
+          Fill these in so your WhatsApp order is ready to process immediately.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+          <input id="custName" class="field" placeholder="Full Name">
+
+          <input id="custPhone" type="tel" class="field" placeholder="Phone Number">
+
+          <input id="custAddress"
+            class="field sm:col-span-2"
+            placeholder="City & Delivery Address">
+
+          <textarea id="custNote"
+            rows="2"
+            class="field sm:col-span-2 resize-none"
+            placeholder="Color preference or delivery note (optional)"></textarea>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-neutral-200 bg-neutral-50 px-4 sm:px-6 py-4 shrink-0">
+
+      <div class="max-w-4xl mx-auto flex flex-col gap-3">
+
+        <div class="flex items-center justify-between">
+
+          <span class="text-sm text-neutral-600">Total</span>
+
+          <span id="cartTotal" class="font-display font-extrabold text-2xl">
+            ₦0
+          </span>
+
+        </div>
+
+        <button id="checkoutWhatsappBtn"
+          class="wa-button w-full py-3.5 px-6 text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          Order Cart on WhatsApp
+        </button>
+
+        <p class="text-xs text-neutral-500 text-center">
+          Sneaker name and price auto-populate from your selection
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+
+  <div id="paymentModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Payment and delivery information"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-neutral-200 relative">
+
+      <button onclick="closePaymentModal()"
+        aria-label="Close payment information"
+        class="round-close absolute top-4 right-4">
+        ×
+      </button>
+
+      <h3 class="font-display font-bold text-xl pr-8">
+        Payment &amp; Delivery
+      </h3>
+
+      <p class="text-xs text-neutral-500 mt-2">
+        Confirm availability on WhatsApp before making a transfer.
+      </p>
+
+      <div id="bankDetails"
+        class="mt-5 p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-3 text-sm">
+
+        <div class="flex justify-between gap-3">
+          <span class="text-neutral-500">Bank</span>
+          <span id="bankNameText" class="font-semibold"></span>
+        </div>
+
+        <div class="flex justify-between gap-3">
+          <span class="text-neutral-500">Account Name</span>
+          <span id="bankAcctNameText" class="font-semibold"></span>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-neutral-200">
+
+          <div>
+            <p class="text-xs text-neutral-500">Account Number</p>
+            <p id="bankAcctNumber" class="font-display font-bold text-lg"></p>
+          </div>
+
+          <button onclick="copyBankDetails()"
+            class="px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold">
+            Copy
+          </button>
+
+        </div>
+      </div>
+
+      <p id="paymentNotice" class="hidden mt-4 text-sm">
+        Please contact us on WhatsApp for payment details.
+      </p>
+
+      <p id="deliveryNoteText"
+        class="text-xs text-neutral-600 mt-4 leading-relaxed">
+      </p>
+
+    </div>
+  </div>
+
+  <!-- PREMIUM PRODUCT DETAILS MODAL -->
+
+  <div id="detailsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm">
+
+    <div class="bg-white text-black rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-neutral-200 relative">
+
+      <button id="closeModalBtn"
+        aria-label="Close details"
+        class="round-close absolute top-3 right-3 z-20">
+        ×
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+
+        <div class="p-4 sm:p-5 bg-neutral-50 flex flex-col gap-3 min-w-0">
+
+          <div id="modalImageContainer"
+            class="relative aspect-square w-full flex items-center justify-center cursor-zoom-in select-none">
+
+            <div id="modalZoomContent"></div>
+
+            <span id="modalPhotosBadge"
+              class="absolute top-2.5 left-2.5 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none">
+            </span>
+
+            <span id="modalZoomHint"
+              class="absolute bottom-2.5 right-2.5 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">
+              Tap to zoom
+            </span>
+
+          </div>
+
+          <div id="modalThumbnails"
+            class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          </div>
+
+        </div>
+
+        <div class="p-5 sm:p-6 flex flex-col">
+
+          <div class="flex items-center justify-between gap-2">
+
+            <span id="modalBrand"
+              class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+            </span>
+
+            <span id="modalStockBadge"
+              class="hidden text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white px-2.5 py-0.5 rounded-full">
+              Sold Out
+            </span>
+
+          </div>
+
+          <h3 id="modalTitle"
+            class="font-display font-bold text-xl sm:text-2xl mt-1 leading-tight">
+          </h3>
+
+          <p id="modalPrice" class="font-bold text-xl mt-2"></p>
+
+          <p id="modalColors"
+            class="text-xs text-neutral-600 mt-1.5">
+          </p>
+
+          <p id="modalViewingColor"
+            class="text-xs text-neutral-600 mt-1">
+          </p>
+
+          <div class="mt-4 pt-4 border-t border-neutral-200">
+
+            <div class="flex items-center justify-between mb-2">
+
+              <p class="text-xs font-semibold uppercase tracking-wide">
+                Size
+              </p>
+
+              <span id="selectedSizeLabel"
+                class="text-xs font-medium text-neutral-500">
+              </span>
+
+            </div>
+
+            <div id="sizeSelector" class="grid grid-cols-4 gap-1.5"></div>
+
+          </div>
+
+          <div class="mt-4 flex items-center justify-between">
+
+            <p class="text-xs font-semibold uppercase tracking-wide">
+              Quantity
+            </p>
+
+            <div class="inline-flex items-center gap-3 border border-neutral-300 rounded-full px-3 py-1">
+
+              <button id="modalQtyMinus" class="w-6 h-6 font-bold">−</button>
+
+              <span id="modalQtyValue" class="text-sm font-bold min-w-[18px] text-center">
+                1
+              </span>
+
+              <button id="modalQtyPlus" class="w-6 h-6 font-bold">+</button>
+
+            </div>
+          </div>
+
+          <div class="mt-auto pt-5 flex flex-col gap-2.5">
+
+            <button id="modalAddToCartBtn"
+              disabled
+              class="w-full py-2.5 px-4 rounded-full bg-black text-white font-semibold text-sm hover:bg-neutral-800 disabled:opacity-35 disabled:cursor-not-allowed">
+              Add to Cart
+            </button>
+
+            <a id="modalWhatsappBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wa-button w-full py-2.5 px-4 text-sm">
+              Order on WhatsApp
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+
+  <div id="toast"
+    role="status"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 text-center w-max max-w-[90vw]">
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const FULL_NAME = 'Ellaheart Empire';
+
+    const CONFIG = {
+      whatsappNumber: '2347056696231',
+      displayPhone: '+234 705 669 6231',
+      bankName: 'OPay / GTBank (Update)',
+      accountName: 'Ellaheart Empire',
+      accountNumber: '0123456789',
+      deliveryNote:
+        'Same-day or next-day dispatch available depending on location. Delivery fee is confirmed on WhatsApp.'
+    };
+
+    const CART_STORAGE_KEY = 'ellaheart_empire_cart';
+
+    const ALL_SIZES = [
+      37,38,39,40,41,42,43,44,45,46,47
+    ];
+
+    const formatNaira = amount =>
+      '₦' + Number(amount).toLocaleString('en-NG');
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    function showToast(message) {
+      const toast = $('toast');
+
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(toast.timer);
+
+      toast.timer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function showOverlay(id) {
+      $(id).classList.remove('hidden');
+      $(id).classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function hideOverlay(id) {
+      $(id).classList.add('hidden');
+      $(id).classList.remove('flex');
+
+      const anyOpen = [
+        'detailsModal',
+        'cartOverlay',
+        'paymentModal'
+      ].some(key => !$(key).classList.contains('hidden'));
+
+      if (!anyOpen) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // REVEAL ANIMATIONS
+
+    const revealObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -30px 0px'
+        })
+      : null;
+
+    function observeReveals(scope = document) {
+      scope.querySelectorAll('.reveal:not(.is-visible)')
+        .forEach(element => {
+          if (revealObserver && !reducedMotion) {
+            revealObserver.observe(element);
+          } else {
+            element.classList.add('is-visible');
+          }
+        });
+    }
+
+    // PAGE LOADER
+
+    function hideLoader() {
+      $('pageLoader').classList.add(
+        'opacity-0',
+        'pointer-events-none'
+      );
+
+      observeReveals();
+    }
+
+    setTimeout(hideLoader, 150);
+
+    window.addEventListener('pageshow', hideLoader);
+
+    document.querySelectorAll('[data-switch]')
+      .forEach(link => {
+
+        link.addEventListener('click', event => {
+          event.preventDefault();
+
+          $('loaderSubtitle').textContent =
+            link.dataset.switch;
+
+          $('pageLoader').classList.remove(
+            'opacity-0',
+            'pointer-events-none'
+          );
+
+          setTimeout(() => {
+            window.location.href = link.href;
+          }, 120);
+        });
+
+      });
+
+    // ANNOUNCEMENT BAR
+
+    let announcementIndex = 0;
+
+    if (!reducedMotion) {
+      setInterval(() => {
+        const track = $('announceTrack');
+
+        announcementIndex =
+          (announcementIndex + 1) % track.children.length;
+
+        track.style.transform =
+          `translateY(-${announcementIndex * 36}px)`;
+
+      }, 3500);
+    }
+
+    // TYPING ANIMATION
+
+    const typingPhrases = [
+      'ELLAHEART EMPIRE',
+      'STEP IN STYLE',
+      'WALK IN CONFIDENCE'
+    ];
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function runTyping() {
+      const phrase = typingPhrases[phraseIndex];
+
+      if (reducedMotion) {
+        $('typingText').textContent = typingPhrases[0];
+        return;
+      }
+
+      charIndex += deleting ? -1 : 1;
+
+      $('typingText').textContent =
+        phrase.slice(0, charIndex);
+
+      if (!deleting && charIndex === phrase.length) {
+        deleting = true;
+        setTimeout(runTyping, 1600);
+        return;
+      }
+
+      if (deleting && charIndex === 0) {
+        deleting = false;
+
+        phraseIndex =
+          (phraseIndex + 1) % typingPhrases.length;
+      }
+
+      setTimeout(runTyping, deleting ? 55 : 95);
+    }
+
+    runTyping();
+
+    // MOBILE NAVIGATION
+
+    function toggleMobileMenu(forceClose = false) {
+      const menu = $('mobileMenu');
+
+      const open =
+        !forceClose && menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !open);
+      menu.classList.toggle('flex', open);
+
+      $('mobileMenuBtn').textContent = open ? '×' : '☰';
+
+      $('mobileMenuBtn').setAttribute(
+        'aria-expanded',
+        String(open)
+      );
+    }
+
+    $('mobileMenuBtn').addEventListener('click', () => {
+      toggleMobileMenu();
+    });
+
+    document.querySelectorAll('.mobile-nav-link')
+      .forEach(link => {
+        link.addEventListener('click', () => {
+          toggleMobileMenu(true);
+        });
+      });
+
+    // PAYMENT INFORMATION
+
+    $('bankNameText').textContent = CONFIG.bankName;
+    $('bankAcctNameText').textContent = CONFIG.accountName;
+    $('bankAcctNumber').textContent = CONFIG.accountNumber;
+    $('contactPhoneText').textContent = CONFIG.displayPhone;
+
+    $('deliveryNoteText').textContent =
+      'Delivery: ' + CONFIG.deliveryNote;
+
+    // Hide placeholder payment details until updated.
+
+    if (
+      CONFIG.accountNumber === '0123456789' ||
+      CONFIG.bankName.includes('(Update)')
+    ) {
+      $('bankDetails').classList.add('hidden');
+      $('paymentNotice').classList.remove('hidden');
+    }
+
+    function openPaymentModal() {
+      showOverlay('paymentModal');
+    }
+
+    function closePaymentModal() {
+      hideOverlay('paymentModal');
+    }
+
+    async function copyBankDetails() {
+      try {
+        await navigator.clipboard.writeText(
+          CONFIG.accountNumber
+        );
+
+        showToast('Account number copied!');
+      } catch {
+        showToast('Please copy the account number manually.');
+      }
+    }
+
+    $('paymentModal').addEventListener('click', event => {
+      if (event.target === $('paymentModal')) {
+        closePaymentModal();
+      }
+    });
+
+    // PRODUCT DATA
+    // Each photo group contains folder, quantity and color.
+    // All original image paths are retained.
+
+    function createProduct(
+      id,
+      name,
+      brand,
+      price,
+      sizes,
+      colors,
+      badge,
+      groups,
+      inStock = true
+    ) {
+      const images = [];
+      const imageColors = [];
+
+      groups.forEach(([folder, count, color]) => {
+        for (let i = 1; i <= count; i++) {
+          images.push(`products/${folder}/${i}.jpg`);
+          imageColors.push(color);
+        }
+      });
+
+      return {
+        id,
+        name,
+        brand,
+        price,
+        sizes,
+        colors,
+        badge,
+        inStock,
+        images,
+        imageColors,
+        totalPhotos: images.length,
+        currentPhoto: 0
+      };
+    }
+
+    const sneakers = [
+
+      createProduct(
+        1,
+        'New Balance 9060',
+        'New Balance',
+        35000,
+        '42–46',
+        'Grey, Red, Black',
+        'Bestseller',
+        [
+          ['new-balance', 3, 'grey'],
+          ['new-balance-red', 2, 'red'],
+          ['new-balance-black', 2, 'black']
+        ]
+      ),
+
+      createProduct(
+        2,
+        'Adidas Samba',
+        'Adidas',
+        30000,
+        '38–46',
+        'White, Pink',
+        'Bestseller',
+        [
+          ['adidas-samba-white', 2, 'white'],
+          ['adidas-samba-pink', 5, 'pink']
+        ]
+      ),
+
+      createProduct(
+        3,
+        'Adidas Campus',
+        'Adidas',
+        32000,
+        '38–45',
+        'White, Purple',
+        'New Drop',
+        [
+          ['adidas-campus-white', 2, 'white'],
+          ['adidas-campus-purple', 4, 'purple']
+        ]
+      ),
+
+      createProduct(
+        4,
+        'Puma Speedcat Ballet',
+        'Puma',
+        35000,
+        '38–43',
+        'Red, Pink, Black',
+        'New Drop',
+        [
+          ['speedcat-ballet-red', 3, 'red'],
+          ['speedcat-ballet-pink', 3, 'pink'],
+          ['speedcat-ballet-black', 3, 'black']
+        ]
+      ),
+
+      createProduct(
+        5,
+        'Puma Speedcat',
+        'Puma',
+        35000,
+        '39–45',
+        'Red, Pink, Black',
+        'Bestseller',
+        [
+          ['puma-speedcat-red', 3, 'red'],
+          ['puma-speedcat-pink', 3, 'pink'],
+          ['puma-speedcat-black', 2, 'black']
+        ]
+      ),
+
+      createProduct(
+        6,
+        'Puma Suede XL',
+        'Puma',
+        32000,
+        '38–44',
+        'Suede',
+        '',
+        [
+          ['puma-suade-xl', 3, '']
+        ]
+      ),
+
+      createProduct(
+        7,
+        'Nike SB',
+        'Nike',
+        35000,
+        '40–46',
+        'Standard',
+        '',
+        [
+          ['nike-sb', 3, '']
+        ]
+      ),
+
+      createProduct(
+        8,
+        'Nike Dunk Panda',
+        'Nike',
+        35000,
+        '39–46',
+        'Black, White',
+        'Bestseller',
+        [
+          ['nike-panda', 3, 'black']
+        ]
+      ),
+
+      createProduct(
+        9,
+        'Nike Air Force 1',
+        'Nike',
+        30000,
+        '41–46',
+        'Standard',
+        'Bestseller',
+        [
+          ['nike-airforce1', 3, '']
+        ]
+      ),
+
+      createProduct(
+        10,
+        'Air Jordan 1',
+        'Nike',
+        35000,
+        '40–46',
+        'Standard',
+        'Limited',
+        [
+          ['airjordan-1', 4, '']
+        ]
+      ),
+
+      createProduct(
+        11,
+        'Doc Martens',
+        'Corporate Shoes',
+        35000,
+        '38–45',
+        'Black',
+        '',
+        [
+          ['doc-martens', 3, 'black']
+        ]
+      ),
+
+      createProduct(
+        12,
+        'Penny Loafers',
+        'Corporate Shoes',
+        35000,
+        '38–45',
+        'Brown, Black',
+        '',
+        [
+          ['penny-loafers', 4, 'brown'],
+          ['penny-loafers-black', 3, 'black']
+        ]
+      )
+
+    ];
+
+    const brands = [
+      'All',
+      'Adidas',
+      'Puma',
+      'New Balance',
+      'Nike',
+      'Corporate Shoes'
+    ];
+
+    let activeBrand = 'All';
+    let activeSizeFilter = 'All';
+    let activeModalIndex = 0;
+    let selectedModalSize = null;
+    let modalQty = 1;
+    let isZoomed = false;
+    let autoplayTimer = null;
+
+    const hoveredCards = new Set();
+
+    // SIZE MANAGEMENT
+
+    function sneakerHasSize(range, target) {
+      if (target === 'All') return true;
+
+      const parts = range.split(/[–-]/).map(Number);
+
+      const size = Number(target);
+
+      return (
+        Number.isInteger(size) &&
+        size >= parts[0] &&
+        size <= parts[1]
+      );
+    }
+
+    function sizesFor(product) {
+      return ALL_SIZES.filter(size =>
+        sneakerHasSize(product.sizes, size)
+      );
+    }
+
+    const catalogueSizes = ALL_SIZES.filter(size =>
+      sneakers.some(product =>
+        sizesFor(product).includes(size)
+      )
+    );
+
+    // PRODUCT COLOR AND WHATSAPP
+
+    function getCurrentColor(product) {
+      const color =
+        product.imageColors[product.currentPhoto] || '';
+
+      return color
+        ? color.charAt(0).toUpperCase() + color.slice(1)
+        : '';
+    }
+
+    function photoUrl(path) {
+      return path
+        ? new URL(path, document.baseURI).href
+        : '';
+    }
+
+    function orderCardText(product, size = '', qty = 1) {
+      const image = product.images[product.currentPhoto];
+
+      const color = getCurrentColor(product);
+
+      const name = color
+        ? `${product.name} (${color})`
+        : product.name;
+
+      return (
+        `Hello ${FULL_NAME}, I am interested in buying ${name}` +
+        (qty > 1 ? ` (x${qty})` : '') +
+        `, price ${formatNaira(product.price * qty)}` +
+        (size ? `, size ${size}` : '') +
+        '. Please, is this available?' +
+        (image ? `\n${photoUrl(image)}` : '')
+      );
+    }
+
+    function waOrderUrl(product, size = '', qty = 1) {
+      const message = orderCardText(product, size, qty);
+
+      return (
+        `https://wa.me/${CONFIG.whatsappNumber}` +
+        `?text=${encodeURIComponent(message)}`
+      );
+    }
+
+    function updateCardWhatsApp(index) {
+      const product = sneakers[index];
+
+      const link = $('order-' + index);
+
+      if (!link || !product.inStock) return;
+
+      const size = activeSizeFilter === 'All'
+        ? ''
+        : activeSizeFilter;
+
+      link.href = waOrderUrl(product, size);
+    }
+
+    // TOUCH SWIPES
+
+    function attachSwipe(element, onLeft, onRight) {
+      let startX = 0;
+      let startY = 0;
+
+      element.addEventListener('touchstart', event => {
+        startX = event.changedTouches[0].clientX;
+        startY = event.changedTouches[0].clientY;
+      }, { passive: true });
+
+      element.addEventListener('touchend', event => {
+        const dx =
+          event.changedTouches[0].clientX - startX;
+
+        const dy =
+          event.changedTouches[0].clientY - startY;
+
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          element.lastSwipe = Date.now();
+
+          if (dx < 0) {
+            onLeft();
+          } else {
+            onRight();
+          }
+        }
+      }, { passive: true });
+    }
+
+    // PRODUCT CAROUSEL
+
+    function setCardImage(index, photoIndex) {
+      const product = sneakers[index];
+
+      if (!product || !product.totalPhotos) return;
+
+      product.currentPhoto =
+        ((photoIndex % product.totalPhotos) +
+        product.totalPhotos) % product.totalPhotos;
+
+      const track = $('track-' + index);
+      const counter = $('counter-' + index);
+
+      if (track) {
+        track.style.transform =
+          `translateX(-${product.currentPhoto * 100}%)`;
+      }
+
+      if (counter) {
+        counter.textContent =
+          `${product.currentPhoto + 1}/${product.totalPhotos}`;
+      }
+
+      updateCardWhatsApp(index);
+    }
+
+    function stepCardImage(index, delta) {
+      setCardImage(
+        index,
+        sneakers[index].currentPhoto + delta
+      );
+    }
+
+    function stopAutoplay() {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+
+      if (reducedMotion) return;
+
+      autoplayTimer = setInterval(() => {
+        if (document.hidden) return;
+
+        if ($('searchInput').value.trim()) return;
+
+        if (!$('detailsModal').classList.contains('hidden')) {
+          return;
+        }
+
+        if (!$('cartOverlay').classList.contains('hidden')) {
+          return;
+        }
+
+        document.querySelectorAll('[data-card-index]')
+          .forEach(box => {
+            const index = Number(box.dataset.cardIndex);
+
+            if (hoveredCards.has(index)) return;
+
+            if (sneakers[index].totalPhotos > 1) {
+              stepCardImage(index, 1);
+            }
+          });
+
+      }, 3000);
+    }
+
+    // BRAND FILTERS
+
+    function renderFilters() {
+      $('brandFilters').innerHTML = brands.map(brand => {
+        const count = brand === 'All'
+          ? sneakers.length
+          : sneakers.filter(item => item.brand === brand).length;
+
+        const style = brand === activeBrand
+          ? 'bg-black text-white border-black'
+          : 'bg-white text-black border-neutral-300 hover:border-black';
+
+        return `
+          <button
+            type="button"
+            data-brand="${brand}"
+            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border ${style}">
+            ${brand}
+            <span class="opacity-70 ml-1">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.filter-pill')
+        .forEach(button => {
+          button.addEventListener('click', () => {
+            activeBrand = button.dataset.brand;
+            renderFilters();
+            renderProducts();
+          });
+        });
+    }
+
+    function renderSizeFilters() {
+      $('sizeFilters').innerHTML =
+        ['All', ...catalogueSizes].map(size => {
+
+          const selected =
+            String(size) === String(activeSizeFilter);
+
+          const style = selected
+            ? 'bg-black text-white border-black'
+            : 'bg-white text-neutral-700 border-neutral-300 hover:border-black';
+
+          return `
+            <button
+              type="button"
+              onclick="selectSizeFilter('${size}')"
+              class="px-3 py-1 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors ${style}">
+              ${size}
+            </button>
+          `;
+        }).join('');
+    }
+
+    function selectSizeFilter(size) {
+      activeSizeFilter = size;
+
+      renderSizeFilters();
+      renderProducts();
+    }
+
+    // SEARCH AND PRODUCT RENDERING
+
+    function findMatchingPhotoIndex(product, query) {
+      if (!query) return -1;
+
+      const tokens = query.toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      return product.imageColors.findIndex(color =>
+        color && tokens.some(token => color.includes(token))
+      );
+    }
+
+    const whatsappIcon = `
+      <svg
+        class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        viewBox="0 0 24 24"
+        aria-hidden="true">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.5-4.5A9 9 0 1 1 21 11.5Z"/>
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M8 8c0 4 4 8 8 8l1-2-3-1-1 1c-1.5-.7-2.3-1.5-3-3l1-1-1-3-2 1Z"/>
+      </svg>
+    `;
+
+    function renderProducts() {
+      const query = $('searchInput').value.trim().toLowerCase();
+
+      const tokens = query.split(/\s+/).filter(Boolean);
+
+      hoveredCards.clear();
+
+      const filtered = sneakers.filter(product => {
+        const brandMatch =
+          activeBrand === 'All' ||
+          product.brand === activeBrand;
+
+        const searchable = [
+          product.name,
+          product.brand,
+          product.colors,
+          ...product.imageColors
+        ].join(' ').toLowerCase();
+
+        const searchMatch = tokens.every(token =>
+          searchable.includes(token)
+        );
+
+        return (
+          brandMatch &&
+          sneakerHasSize(product.sizes, activeSizeFilter) &&
+          searchMatch
+        );
+      });
+
+      filtered.forEach(product => {
+        const match = findMatchingPhotoIndex(product, query);
+
+        if (match !== -1) {
+          product.currentPhoto = match;
+        }
+      });
+
+      $('resultsCount').textContent =
+        filtered.length === sneakers.length
+          ? `Showing all ${sneakers.length} styles`
+          : `Showing ${filtered.length} of ${sneakers.length} styles`;
+
+      $('noResults').classList.toggle(
+        'hidden',
+        filtered.length > 0
+      );
+
+      $('productGrid').innerHTML =
+        filtered.map((product, position) => {
+
+          const index = sneakers.indexOf(product);
+
+          const badge = !product.inStock
+            ? 'Sold Out'
+            : product.badge;
+
+          const badgeColor = product.inStock
+            ? 'bg-black'
+            : 'bg-red-600';
+
+          const selectedSize = activeSizeFilter === 'All'
+            ? ''
+            : activeSizeFilter;
+
+          const slides = product.images.map((src, i) => `
+            <div class="card-slide">
+              <img
+                src="${src}"
+                alt="${product.name} ${product.imageColors[i]}"
+                loading="lazy"
+                draggable="false">
+            </div>
+          `).join('');
+
+          const orderButton = product.inStock
+            ? `
+              <a
+                id="order-${index}"
+                href="${waOrderUrl(product, selectedSize)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wa-button w-full py-2 px-2 sm:px-3 text-xs sm:text-sm">
+                ${whatsappIcon}
+                <span class="truncate">Order on WhatsApp</span>
+              </a>
+            `
+            : `
+              <span class="w-full py-2 rounded-full bg-neutral-200 text-neutral-500 font-semibold text-xs sm:text-sm text-center">
+                Sold Out
+              </span>
+            `;
+
+          return `
+            <article
+              class="reveal bg-white border border-neutral-200 rounded-2xl p-2.5 sm:p-4 flex flex-col min-w-0"
+              style="transition-delay:${(position % 6) * 50}ms">
+
+              <div
+                data-card-index="${index}"
+                class="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200 mb-3 sm:mb-4 cursor-pointer select-none ${product.inStock ? '' : 'opacity-60'}">
+
+                <div
+                  id="track-${index}"
+                  class="card-slider-track"
+                  style="transform:translateX(-${product.currentPhoto * 100}%)">
+                  ${slides}
+                </div>
+
+                ${badge ? `
+                  <span class="absolute top-2 left-2 z-10 ${badgeColor} text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+                    ${badge}
+                  </span>
+                ` : ''}
+
+                <span
+                  id="counter-${index}"
+                  class="absolute top-2 right-2 z-10 bg-black/75 text-white text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full">
+                  ${product.currentPhoto + 1}/${product.totalPhotos}
+                </span>
+
+              </div>
+
+              <div class="flex flex-col flex-1">
+
+                <h3 class="font-display font-bold text-sm sm:text-lg text-black leading-snug line-clamp-2">
+                  ${product.name}
+                </h3>
+
+                <p class="font-bold text-sm sm:text-lg mt-1">
+                  ${formatNaira(product.price)}
+                </p>
+
+                <div class="mt-2.5 mb-3.5">
+
+                  <p class="text-[10px] sm:text-xs text-neutral-500 font-medium">
+                    Sizes
+                  </p>
+
+                  <p class="text-xs sm:text-sm font-semibold mt-0.5">
+                    ${product.sizes}
+                  </p>
+
+                  <p class="text-[10px] sm:text-xs text-neutral-500 mt-1">
+                    Available in
+                    <span class="font-semibold text-black">
+                      ${product.colors}
+                    </span>
+                  </p>
+
+                </div>
+
+                <div class="mt-auto flex flex-col gap-2">
+
+                  <button
+                    type="button"
+                    onclick="openModal(${index})"
+                    class="w-full py-2 px-3 rounded-full border border-neutral-300 text-black font-semibold text-xs sm:text-sm hover:bg-neutral-100">
+                    View Details
+                  </button>
+
+                  ${orderButton}
+
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+      observeReveals($('productGrid'));
+
+      document.querySelectorAll('[data-card-index]')
+        .forEach(box => {
+
+          const index = Number(box.dataset.cardIndex);
+
+          attachSwipe(
+            box,
+            () => stepCardImage(index, 1),
+            () => stepCardImage(index, -1)
+          );
+
+          box.addEventListener('click', () => {
+            if (Date.now() - (box.lastSwipe || 0) < 400) {
+              return;
+            }
+
+            stepCardImage(index, 1);
+          });
+
+          const card = box.closest('article');
+
+          card.addEventListener('mouseenter', () => {
+            hoveredCards.add(index);
+          });
+
+          card.addEventListener('mouseleave', () => {
+            hoveredCards.delete(index);
+          });
+
+        });
+    }
+
+    $('searchInput').addEventListener('input', () => {
+      if (!$('searchInput').value.trim()) {
+        sneakers.forEach(product => {
+          product.currentPhoto = 0;
+        });
+      }
+
+      renderProducts();
+    });
+
+    // CART STORAGE
+
+    function loadCart() {
+      try {
+        const stored = JSON.parse(
+          localStorage.getItem(CART_STORAGE_KEY) || '[]'
+        );
+
+        if (!Array.isArray(stored)) return [];
+
+        return stored.flatMap(item => {
+          if (!item) return [];
+
+          const product = sneakers.find(p => p.id === item.id);
+
+          if (!product) return [];
+
+          const qty = Number(item.qty);
+          const size = Number(item.size);
+
+          if (!Number.isSafeInteger(qty) || qty < 1) {
+            return [];
+          }
+
+          if (!Number.isInteger(size)) return [];
+
+          const image = product.images.includes(item.image)
+            ? item.image
+            : product.images[0];
+
+          const imageIndex = product.images.indexOf(image);
+
+          const rawColor =
+            product.imageColors[imageIndex] || '';
+
+          const color = rawColor
+            ? rawColor.charAt(0).toUpperCase() + rawColor.slice(1)
+            : '';
+
+          return [{
+            id: product.id,
+            name: color
+              ? `${product.name} (${color})`
+              : product.name,
+            color,
+            brand: product.brand,
+            price: product.price,
+            image,
+            size,
+            qty
+          }];
+        });
+
+      } catch {
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+
+    function saveCart() {
+      try {
+        localStorage.setItem(
+          CART_STORAGE_KEY,
+          JSON.stringify(cart)
+        );
+      } catch {
+        showToast('Cart saved for this session only.');
+      }
+    }
+
+    function addToCart(index, size, qty = 1) {
+      const product = sneakers[index];
+
+      if (!product || !product.inStock) {
+        showToast('This product is currently sold out.');
+        return;
+      }
+
+      if (!sizesFor(product).includes(Number(size))) {
+        showToast('Please select an available size.');
+        return;
+      }
+
+      if (!Number.isSafeInteger(qty) || qty < 1) return;
+
+      const color = getCurrentColor(product);
+
+      const name = color
+        ? `${product.name} (${color})`
+        : product.name;
+
+      const existing = cart.find(item =>
+        item.id === product.id &&
+        item.size === Number(size) &&
+        item.color === color
+      );
+
+      if (existing) {
+        existing.qty += qty;
+        existing.image = product.images[product.currentPhoto];
+      } else {
+        cart.push({
+          id: product.id,
+          name,
+          color,
+          brand: product.brand,
+          price: product.price,
+          image: product.images[product.currentPhoto],
+          size: Number(size),
+          qty
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+
+      showToast(`Added ${qty}× ${name} (Size ${size}) to cart`);
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+
+      cart[index].qty += delta;
+
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce(
+        (sum, item) => sum + item.qty, 0
+      );
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.qty, 0
+      );
+
+      $('cartBadge').textContent = count;
+      $('cartHeaderCount').textContent = count;
+      $('cartTotal').textContent = formatNaira(total);
+
+      $('checkoutWhatsappBtn').disabled = cart.length === 0;
+
+      $('deliveryFormWrapper').classList.toggle(
+        'hidden',
+        cart.length === 0
+      );
+
+      if (!cart.length) {
+        $('cartItemsContainer').innerHTML = `
+          <div class="text-center py-20">
+
+            <p class="font-display font-bold text-xl">
+              Your cart is empty
+            </p>
+
+            <p class="text-sm text-neutral-500 mt-2">
+              Tap View Details on any sneaker to add it here.
+            </p>
+
+          </div>
+        `;
+
+        return;
+      }
+
+      $('cartItemsContainer').innerHTML =
+        cart.map((item, index) => `
+
+          <div class="flex items-center justify-between gap-3 py-4 border-b border-neutral-200">
+
+            <div class="flex items-center gap-3 min-w-0">
+
+              <div class="w-16 h-16 rounded-xl bg-neutral-100 border border-neutral-200 shrink-0 overflow-hidden">
+                <img src="${item.image}" alt="${item.name}">
+              </div>
+
+              <div class="min-w-0">
+
+                <p class="text-[10px] font-semibold uppercase text-neutral-500">
+                  ${item.brand}
+                </p>
+
+                <h4 class="font-display font-bold text-sm truncate">
+                  ${item.name}
+                </h4>
+
+                <p class="text-xs text-neutral-600 mt-0.5">
+                  Size ${item.size} · ${formatNaira(item.price)}
+                </p>
+
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+
+              <div class="flex items-center gap-1.5">
+
+                <button onclick="changeQty(${index},-1)"
+                  class="w-7 h-7 rounded-full border border-neutral-300 font-bold">
+                  −
+                </button>
+
+                <span class="w-6 text-center text-sm font-bold">
+                  ${item.qty}
+                </span>
+
+                <button onclick="changeQty(${index},1)"
+                  class="w-7 h-7 rounded-full border border-neutral-300 font-bold">
+                  +
+                </button>
+
+              </div>
+
+              <button onclick="removeCartItem(${index})"
+                class="text-xs font-semibold text-neutral-500 underline">
+                Remove
+              </button>
+
+            </div>
+          </div>
+
+        `).join('');
+    }
+
+    function openCart() {
+      stopAutoplay();
+      updateCartUI();
+      showOverlay('cartOverlay');
+    }
+
+    function closeCart() {
+      hideOverlay('cartOverlay');
+      startAutoplay();
+    }
+
+    $('floatingCartBtn').addEventListener('click', openCart);
+
+    // WHATSAPP CART CHECKOUT
+
+    $('checkoutWhatsappBtn').addEventListener('click', () => {
+      if (!cart.length) return;
+
+      const invalid = cart.find(item => {
+        const product = sneakers.find(p => p.id === item.id);
+
+        return (
+          !product ||
+          !product.inStock ||
+          !sizesFor(product).includes(item.size)
+        );
+      });
+
+      if (invalid) {
+        showToast(
+          `Remove ${invalid.name} (size ${invalid.size}) and select an available size.`
+        );
+
+        return;
+      }
+
+      const lines = cart.map(item => {
+        return (
+          `- ${item.name} (Size ${item.size}) x${item.qty}` +
+          `: ${formatNaira(item.price * item.qty)}` +
+          `\n${photoUrl(item.image)}`
+        );
+      });
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.qty,
+        0
+      );
+
+      const name = $('custName').value.trim();
+      const phone = $('custPhone').value.trim();
+      const address = $('custAddress').value.trim();
+      const note = $('custNote').value.trim();
+
+      const delivery = [];
+
+      if (name) delivery.push(`Name: ${name}`);
+      if (phone) delivery.push(`Phone: ${phone}`);
+      if (address) delivery.push(`Address: ${address}`);
+      if (note) delivery.push(`Note: ${note}`);
+
+      let message =
+        `Hello ${FULL_NAME}, I am interested in buying:\n\n` +
+        lines.join('\n\n') +
+        `\n\nTotal: ${formatNaira(total)}`;
+
+      if (delivery.length) {
+        message += '\n\nDelivery Details:\n' +
+          delivery.join('\n');
+      }
+
+      const url =
+        `https://wa.me/${CONFIG.whatsappNumber}` +
+        `?text=${encodeURIComponent(message)}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // PREMIUM PRODUCT MODAL
+
+    const modalImageContainer = $('modalImageContainer');
+    const modalZoomContent = $('modalZoomContent');
+
+    function resetZoom() {
+      isZoomed = false;
+
+      modalZoomContent.classList.remove('zoom-active');
+
+      modalZoomContent.style.transformOrigin =
+        'center center';
+
+      modalImageContainer.classList.remove('cursor-zoom-out');
+      modalImageContainer.classList.add('cursor-zoom-in');
+
+      $('modalZoomHint').textContent = 'Tap to zoom';
+    }
+
+    function renderModalImageAndThumbs() {
+      const product = sneakers[activeModalIndex];
+
+      $('modalPhotosBadge').textContent =
+        `${product.currentPhoto + 1}/${product.totalPhotos}`;
+
+      modalZoomContent.innerHTML = `
+        <img
+          src="${product.images[product.currentPhoto]}"
+          alt="${product.name} ${getCurrentColor(product)}"
+          draggable="false">
+      `;
+
+      $('modalThumbnails').innerHTML =
+        product.images.map((image, index) => {
+
+          const selected = index === product.currentPhoto;
+
+          const style = selected
+            ? 'border-black ring-2 ring-black/15'
+            : 'border-neutral-300 opacity-70';
+
+          return `
+            <button
+              onclick="selectModalPhoto(${index})"
+              type="button"
+              aria-label="View photo ${index + 1}"
+              class="w-12 h-12 rounded-lg border shrink-0 overflow-hidden ${style}">
+
+              <img
+                src="${image}"
+                alt="${product.name} ${index + 1}">
+
+            </button>
+          `;
+
+        }).join('');
+
+      const color = getCurrentColor(product);
+
+      $('modalViewingColor').classList.toggle(
+        'hidden',
+        !color
+      );
+
+      $('modalViewingColor').innerHTML = color
+        ? `Currently viewing: <span class="font-semibold text-black">${color}</span>`
+        : '';
+
+      const activeThumb =
+        $('modalThumbnails').children[product.currentPhoto];
+
+      if (activeThumb) {
+        const container = $('modalThumbnails');
+
+        const target =
+          activeThumb.getBoundingClientRect().left -
+          container.getBoundingClientRect().left +
+          container.scrollLeft -
+          container.clientWidth / 2 +
+          activeThumb.offsetWidth / 2;
+
+        container.scrollLeft = target;
+      }
+
+      resetZoom();
+    }
+
+    function selectModalPhoto(index) {
+      setCardImage(activeModalIndex, index);
+      renderModalImageAndThumbs();
+      updateModalActions();
+    }
+
+    attachSwipe(
+      modalImageContainer,
+
+      () => {
+        if (isZoomed) return;
+
+        const product = sneakers[activeModalIndex];
+
+        selectModalPhoto(product.currentPhoto + 1);
+      },
+
+      () => {
+        if (isZoomed) return;
+
+        const product = sneakers[activeModalIndex];
+
+        selectModalPhoto(product.currentPhoto - 1);
+      }
+    );
+
+    // IMAGE ZOOM
+
+    function updateZoomOrigin(clientX, clientY) {
+      const rect =
+        modalImageContainer.getBoundingClientRect();
+
+      const x = Math.max(
+        0,
+        Math.min(100, (clientX - rect.left) / rect.width * 100)
+      );
+
+      const y = Math.max(
+        0,
+        Math.min(100, (clientY - rect.top) / rect.height * 100)
+      );
+
+      modalZoomContent.style.transformOrigin =
+        `${x}% ${y}%`;
+    }
+
+    modalImageContainer.addEventListener('click', event => {
+      if (
+        Date.now() -
+        (modalImageContainer.lastSwipe || 0) < 400
+      ) {
+        return;
+      }
+
+      if (isZoomed) {
+        resetZoom();
+        return;
+      }
+
+      updateZoomOrigin(event.clientX, event.clientY);
+
+      modalZoomContent.classList.add('zoom-active');
+
+      modalImageContainer.classList.remove('cursor-zoom-in');
+      modalImageContainer.classList.add('cursor-zoom-out');
+
+      $('modalZoomHint').textContent = 'Tap to reset';
+
+      isZoomed = true;
+    });
+
+    modalImageContainer.addEventListener('mousemove', event => {
+      if (!isZoomed) return;
+
+      updateZoomOrigin(event.clientX, event.clientY);
+    });
+
+    modalImageContainer.addEventListener('touchmove', event => {
+      if (!isZoomed || event.touches.length !== 1) return;
+
+      event.preventDefault();
+
+      const touch = event.touches[0];
+
+      updateZoomOrigin(touch.clientX, touch.clientY);
+    }, { passive: false });
+
+    // MODAL ORDER AND SIZE MANAGEMENT
+
+    function updateModalActions() {
+      const product = sneakers[activeModalIndex];
+
+      const soldOut = !product.inStock;
+
+      $('modalStockBadge').classList.toggle(
+        'hidden',
+        !soldOut
+      );
+
+      $('selectedSizeLabel').textContent =
+        selectedModalSize !== null
+          ? `Size ${selectedModalSize}`
+          : product.sizes;
+
+      const cartButton = $('modalAddToCartBtn');
+      const whatsappButton = $('modalWhatsappBtn');
+
+      if (soldOut) {
+        cartButton.disabled = true;
+        cartButton.textContent = 'Sold Out';
+
+        whatsappButton.classList.add(
+          'opacity-40',
+          'pointer-events-none'
+        );
+
+        whatsappButton.removeAttribute('href');
+        whatsappButton.textContent = 'Sold Out';
+
+        return;
+      }
+
+      whatsappButton.classList.remove(
+        'opacity-40',
+        'pointer-events-none'
+      );
+
+      whatsappButton.textContent = 'Order on WhatsApp';
+
+      cartButton.disabled = selectedModalSize === null;
+
+      cartButton.textContent =
+        selectedModalSize !== null
+          ? `Add ${modalQty}× to Cart — ${formatNaira(product.price * modalQty)}`
+          : 'Add to Cart';
+
+      whatsappButton.href = waOrderUrl(
+        product,
+        selectedModalSize || '',
+        modalQty
+      );
+    }
+
+    function renderSizeButtons() {
+      const product = sneakers[activeModalIndex];
+
+      $('sizeSelector').innerHTML =
+        sizesFor(product).map(size => {
+
+          const selected = size === selectedModalSize;
+
+          const style = selected
+            ? 'bg-black text-white border-black'
+            : 'bg-white text-black border-neutral-300 hover:border-black';
+
+          return `
+            <button
+              type="button"
+              onclick="selectModalSize(${size})"
+              aria-pressed="${selected}"
+              class="py-1.5 rounded-lg border text-xs font-semibold ${style}">
+              ${size}
+            </button>
+          `;
+
+        }).join('');
+
+      updateModalActions();
+    }
+
+    function selectModalSize(size) {
+      const product = sneakers[activeModalIndex];
+
+      if (!sizesFor(product).includes(size)) return;
+
+      selectedModalSize = size;
+
+      renderSizeButtons();
+    }
+
+    $('modalQtyMinus').addEventListener('click', () => {
+      if (modalQty > 1) {
+        modalQty--;
+
+        $('modalQtyValue').textContent = modalQty;
+
+        updateModalActions();
+      }
+    });
+
+    $('modalQtyPlus').addEventListener('click', () => {
+      modalQty++;
+
+      $('modalQtyValue').textContent = modalQty;
+
+      updateModalActions();
+    });
+
+    function openModal(index) {
+      stopAutoplay();
+
+      activeModalIndex = index;
+
+      const product = sneakers[index];
+
+      const filteredSize = Number(activeSizeFilter);
+
+      selectedModalSize =
+        sizesFor(product).includes(filteredSize)
+          ? filteredSize
+          : null;
+
+      modalQty = 1;
+
+      $('modalQtyValue').textContent = 1;
+
+      $('modalBrand').textContent = product.brand;
+
+      $('modalTitle').textContent = product.name;
+
+      $('modalPrice').textContent =
+        formatNaira(product.price);
+
+      $('modalColors').innerHTML =
+        `Available in: <span class="font-semibold text-black">${product.colors}</span>`;
+
+      showOverlay('detailsModal');
+
+      $('detailsModal').firstElementChild.scrollTop = 0;
+
+      renderModalImageAndThumbs();
+      renderSizeButtons();
+    }
+
+    function closeModal() {
+      resetZoom();
+
+      hideOverlay('detailsModal');
+
+      startAutoplay();
+    }
+
+    $('modalAddToCartBtn').addEventListener('click', () => {
+      if (selectedModalSize === null) return;
+
+      addToCart(
+        activeModalIndex,
+        selectedModalSize,
+        modalQty
+      );
+
+      selectedModalSize = null;
+      modalQty = 1;
+
+      $('modalQtyValue').textContent = 1;
+
+      renderSizeButtons();
+    });
+
+    $('closeModalBtn').addEventListener('click', closeModal);
+
+    $('detailsModal').addEventListener('click', event => {
+      if (event.target === $('detailsModal')) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+
+      if (!$('paymentModal').classList.contains('hidden')) {
+        closePaymentModal();
+      } else if (!$('detailsModal').classList.contains('hidden')) {
+        closeModal();
+      } else if (!$('cartOverlay').classList.contains('hidden')) {
+        closeCart();
+      } else {
+        toggleMobileMenu(true);
+      }
+    });
+
+    // INITIALISE CATALOGUE
+
+    renderFilters();
+    renderSizeFilters();
+    renderProducts();
+    updateCartUI();
+    startAutoplay();
+    observeReveals();
+
+  </script>
+
+</body>
+</html>
