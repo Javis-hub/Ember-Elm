@@ -53,12 +53,46 @@
 
     .zoom-active { transform: scale(2); cursor: zoom-out; }
 
-    @keyframes floatBlob1 { 0%, 100% { transform: translate(0px, 0px) scale(1); } 50% { transform: translate(40px, -30px) scale(1.12); } }
-    @keyframes floatBlob2 { 0%, 100% { transform: translate(0px, 0px) scale(1.05); } 50% { transform: translate(-35px, 35px) scale(0.95); } }
-    @keyframes floatBlob3 { 0%, 100% { transform: translate(0px, 0px) scale(0.95); } 50% { transform: translate(25px, 30px) scale(1.1); } }
-    .blob-1 { animation: floatBlob1 6s ease-in-out infinite; }
-    .blob-2 { animation: floatBlob2 7s ease-in-out infinite; }
-    .blob-3 { animation: floatBlob3 5.5s ease-in-out infinite; }
+    /* Ellaheart signature reveal */
+    #pageLoader {
+      --intro: 1350ms;
+      position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+      overflow:hidden;background:#090807;color:#fffaf1;text-align:center;
+      opacity:1;transition:opacity .42s ease;
+      animation:eeSafety 0s 4s forwards;
+    }
+    #pageLoader::before {
+      content:"";position:absolute;inset:-18%;
+      background:radial-gradient(ellipse 53% 60% at 14% 16%,#c89a4959,transparent 80%),
+        radial-gradient(ellipse 48% 58% at 86% 85%,#ab732b50,transparent 80%);
+      animation:eeGlow 7s ease-in-out infinite alternate;
+    }
+    .ee-mark {position:relative;transition:transform .48s cubic-bezier(.22,1,.36,1)}
+    #loaderTitle {
+      font:800 clamp(14px,4.35vw,54px)/1.2 Syne,sans-serif;
+      text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;
+      animation:eeLetters var(--intro) cubic-bezier(.2,.8,.2,1) both;
+    }
+    #loaderSubtitle {
+      font:500 clamp(10px,1vw,12px)/1.4 "DM Sans",sans-serif;
+      text-transform:uppercase;letter-spacing:.38em;padding-left:.38em;
+      color:#e2c28b;margin:16px 0 24px;
+      animation:eeCaption var(--intro) ease both;
+    }
+    .ee-line {width:clamp(112px,30vw,210px);height:2px;margin:auto;background:#e2c28b26}
+    .ee-line::after {content:"";display:block;height:100%;transform-origin:left;
+      background:linear-gradient(90deg,#956529,#f8d89d);animation:eeLine var(--intro) ease-in-out both}
+    #pageLoader.short {--intro:260ms;transition-duration:.2s}
+    #pageLoader.short #loaderTitle,#pageLoader.short #loaderSubtitle {animation:none}
+    #pageLoader.leaving {opacity:0;pointer-events:none}
+    #pageLoader.leaving .ee-mark {transform:scale(1.055)}
+    #pageLoader[hidden] {display:none}
+    @keyframes eeSafety {to{visibility:hidden;pointer-events:none}}
+    @keyframes eeGlow {from{transform:scale(1)}to{transform:scale(1.19) rotate(9deg)}}
+    @keyframes eeLetters {from{opacity:0;letter-spacing:.15em;transform:translateY(9px)}70%,100%{opacity:1;letter-spacing:.04em;transform:none}}
+    @keyframes eeCaption {0%,22%{opacity:0}70%,100%{opacity:1}}
+    @keyframes eeLine {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @media(prefers-reduced-motion:reduce){#pageLoader{display:none}}
 
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -100,29 +134,27 @@
 </head>
 <body class="bg-white text-black font-sans antialiased">
 
-  <!-- Full-Screen Floating Blob Loader -->
-  <div
-    id="pageLoader"
-    class="fixed inset-0 z-[100] bg-neutral-950 flex items-center justify-center overflow-hidden transition-opacity duration-200"
-  >
-    <div class="blob-1 absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gold/65 blur-3xl"></div>
-    <div class="blob-2 absolute -bottom-20 -right-12 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-honeycomb/60 blur-3xl"></div>
-    <div class="blob-3 absolute top-1/3 left-1/3 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-black/90 blur-2xl"></div>
-
-    <div class="relative z-10 text-center px-6">
-      <p id="loaderTitle" class="font-display font-extrabold text-3xl sm:text-5xl tracking-wider uppercase text-white drop-shadow-lg">
-        ellaheart empire
-      </p>
-      <p id="loaderSubtitle" class="text-gold text-xs sm:text-sm uppercase tracking-[0.25em] mt-2 font-semibold">
-        Sneakers
-      </p>
-      <div class="mt-5 flex items-center justify-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-gold animate-bounce"></span>
-        <span class="w-2 h-2 rounded-full bg-honeycomb animate-bounce [animation-delay:150ms]"></span>
-        <span class="w-2 h-2 rounded-full bg-white animate-bounce [animation-delay:300ms]"></span>
-      </div>
+  <!-- Signature loader -->
+  <div id="pageLoader" role="status" aria-label="Loading Ellaheart Empire">
+    <div class="ee-mark">
+      <p id="loaderTitle">Ellaheart Empire</p>
+      <p id="loaderSubtitle">Sneakers</p>
+      <div class="ee-line" aria-hidden="true"></div>
     </div>
   </div>
+  <script>
+    (() => {
+      const el = document.getElementById('pageLoader');
+      const params = new URLSearchParams(location.search);
+      let brief = params.has('product') || !!location.hash;
+      try {
+        brief = brief || !!sessionStorage.getItem('ellaheart-intro-v1');
+        sessionStorage.setItem('ellaheart-intro-v1', '1');
+      } catch {}
+      el.classList.toggle('short', brief && params.get('intro') !== '1');
+      el.dataset.started = performance.now();
+    })();
+  </script>
 
   <!-- Sliding-Up Announcement Bar -->
   <div class="bg-black text-white text-xs sm:text-sm font-medium border-b border-neutral-800">
@@ -563,32 +595,44 @@
     const CART_STORAGE_KEY = 'ellaheart_empire_cart';
     const ALL_SIZES = [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47];
 
-    // Snappy Page Loader
+    // First visit, repeat visits and catalogue transitions
     const pageLoader = document.getElementById('pageLoader');
     const loaderSubtitle = document.getElementById('loaderSubtitle');
-
+    const quietIntro = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let introTimer, hideTimer, switchTimer;
     function hideLoader() {
-      pageLoader.classList.add('opacity-0', 'pointer-events-none');
+      clearTimeout(introTimer);
+      clearTimeout(hideTimer);
+      pageLoader.classList.add('leaving');
       observeReveals();
+      hideTimer = setTimeout(() => { pageLoader.hidden = true; }, 460);
     }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 150));
-    } else {
-      setTimeout(hideLoader, 150);
-    }
-
-    setTimeout(hideLoader, 1200);
-    window.addEventListener('pageshow', (e) => { if (e.persisted) hideLoader(); });
-
-    document.querySelectorAll('a[data-switch]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (!href) return;
+    const duration = pageLoader.classList.contains('short') ? 260 : 1350;
+    introTimer = setTimeout(hideLoader, quietIntro ? 0 :
+      Math.max(0, duration - (performance.now() - Number(pageLoader.dataset.started))));
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) {
+        clearTimeout(switchTimer);
+        loaderSubtitle.textContent = 'Sneakers';
+        hideLoader();
+        pageLoader.hidden = true;
+      }
+    });
+    document.querySelectorAll('a[data-switch]').forEach(link => {
+      link.addEventListener('click', e => {
+        if (quietIntro || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
-        if (loaderSubtitle) loaderSubtitle.textContent = link.dataset.switch;
-        pageLoader.classList.remove('opacity-0', 'pointer-events-none');
-        setTimeout(() => { window.location.href = href; }, 120);
+        clearTimeout(introTimer);
+        clearTimeout(hideTimer);
+        clearTimeout(switchTimer);
+        loaderSubtitle.textContent = link.dataset.switch;
+        pageLoader.hidden = true;
+        pageLoader.classList.add('short');
+        pageLoader.classList.remove('leaving');
+        void pageLoader.offsetWidth;
+        pageLoader.hidden = false;
+        switchTimer = setTimeout(() => { location.href = link.href; }, 320);
+        hideTimer = setTimeout(hideLoader, 2000);
       });
     });
 
