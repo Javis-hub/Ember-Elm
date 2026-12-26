@@ -51,7 +51,6 @@
     @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .typing-cursor { display: inline-block; width: 3px; height: 0.9em; background-color: #000; margin-left: 4px; vertical-align: middle; animation: blinkCursor 0.8s infinite; }
 
-    .zoom-active { transform: scale(2); cursor: zoom-out; }
 
     /* Ellaheart signature reveal */
     #pageLoader {
@@ -131,16 +130,32 @@
     #eeStars button {font-size:30px;width:44px;height:44px;color:#aaa}
     #eeStars button.lit {color:#b47800}
     /* Product detail transitions */
-    #detailsModal {opacity:0;transition:opacity 250ms ease}
-    #detailsModal > div {transform:translateY(20px) scale(.97);transition:transform 290ms cubic-bezier(.2,.8,.25,1)}
+    #detailsModal {opacity:0;transition:opacity 155ms ease}
+    #detailsModal > div {transform:translateY(20px) scale(.97);transition:transform 205ms cubic-bezier(.2,.8,.25,1)}
     #detailsModal.ee-visible {opacity:1}
     #detailsModal.ee-visible > div {transform:none}
-    #detailsModal.ee-visible #modalZoomContent img {animation:eePhoto 280ms ease-out both}
-    @keyframes eePhoto {from{opacity:0}to{opacity:1}}
     @media (prefers-reduced-motion:reduce) {
       #detailsModal, #detailsModal > div {transition:none}
-      #detailsModal.ee-visible #modalZoomContent img {animation:none}
     }
+    @media(max-width:639px){
+      #contact .ee-contact {gap:8px;flex-wrap:nowrap}
+      #contact .ee-contact > * {white-space:nowrap;min-height:44px;padding:10px clamp(8px,3vw,18px);font-size:clamp(11px,3.35vw,14px);gap:0}
+    }
+    #modalImageContainer {touch-action:pan-y}
+    #modalZoomContent img {width:100%;height:100%;object-fit:contain}
+    #modalThumbnails button[aria-pressed=true]{border-color:#111;opacity:1;box-shadow:inset 0 0 0 1px #111}
+    #eeGallery {inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:hidden;background:rgba(9,9,11,.95);color:white;opacity:0;transition:opacity .18s}
+    #eeGallery::backdrop {background:#0006;backdrop-filter:blur(8px)}
+    #eeGallery.shown {opacity:1}
+    #eeStage {position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+    #eeStage img {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;will-change:transform}
+    #eeStage:not(.moving) img {transition:transform .2s ease-out}
+    #eeGallery .bar {position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:14px 18px;pointer-events:none;text-shadow:0 1px 3px #000}
+    #eeGallery .headbar {top:0;padding-top:max(14px,env(safe-area-inset-top));background:linear-gradient(#000a,transparent)}
+    #eeGallery .footbar {bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b);text-align:center}
+    #eeGallery button {pointer-events:auto;min-width:44px;height:44px;border-radius:24px;background:#151515aa;border:1px solid #ffffff45;color:white;font-size:23px}
+    #eeGallery #eeScale {font-size:14px;padding:0 12px}
+    @media(prefers-reduced-motion:reduce){#eeGallery,#eeStage img{transition:none!important}}
   </style>
 </head>
 <body class="bg-white text-black font-sans antialiased">
@@ -442,9 +457,9 @@
       <h2 class="font-display font-bold text-2xl sm:text-3xl text-black">Contact</h2>
       <p class="text-neutral-700 text-sm sm:text-base mt-4">Ready to order, or want to ask about a pair? Message us on WhatsApp.</p>
       <p id="contactPhoneText" class="font-display font-bold text-xl sm:text-2xl text-black mt-4 tracking-wide">+234 705 669 6231</p>
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div class="ee-contact mt-6 flex items-center justify-center gap-3">
         <a href="https://wa.me/2347056696231" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm px-6 py-3 rounded-full transition-colors">Chat on WhatsApp</a>
-        <button type="button" onclick="openPaymentModal()" class="inline-flex items-center gap-2 border border-neutral-300 hover:border-black text-black font-semibold text-sm px-6 py-3 rounded-full transition-colors bg-white">Payment &amp; Delivery Info</button>
+        <button type="button" onclick="openPaymentModal()" class="inline-flex items-center gap-2 border border-neutral-300 hover:border-black text-black font-semibold text-sm px-6 py-3 rounded-full transition-colors bg-white"><span class="sm:hidden">Payment Info</span><span class="hidden sm:inline">Payment &amp; Delivery Info</span></button>
       </div>
     </div>
   </section>
@@ -540,11 +555,11 @@
       </button>
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <div class="p-4 sm:p-5 bg-neutral-50 flex flex-col gap-3">
-          <div id="modalImageContainer" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
+          <div id="modalImageContainer" tabindex="0" role="button" aria-label="Open full-screen photo gallery" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
             <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
             <div id="modalZoomContent" class="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
             <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 z-20 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
-            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to zoom</span>
+            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to expand</span>
           </div>
           <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
@@ -555,7 +570,7 @@
           </div>
           <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-black mt-1 leading-tight"></h3>
           <p id="modalPrice" class="font-bold text-xl text-black mt-2"></p>
-          <div class="ee-tools"><button type="button" onclick="eeShare()">Share ↗</button><button type="button" onclick="eeReview(sneakers[activeModalIndex])">Write a review</button></div>
+          <div class="ee-tools"><button type="button" onclick="eeShare()" class="inline-flex items-center gap-1.5 text-black"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share</button><button type="button" onclick="eeReview(sneakers[activeModalIndex])">Write a review</button></div>
           <p id="modalColors" class="text-xs text-neutral-600 mt-1.5 hidden"></p>
           <p id="modalViewingColor" class="text-xs text-neutral-600 mt-1 hidden"></p>
           <div class="mt-4 pt-4 border-t border-neutral-200">
@@ -583,6 +598,18 @@
     </div>
   </div>
 
+  <dialog id="eeGallery" aria-label="Product photos">
+    <div id="eeStage"><img id="eeFull" draggable="false" alt=""></div>
+    <div class="bar headbar"><strong id="eeName"></strong>
+      <button id="eeScale" type="button" aria-label="Toggle zoom">1×</button>
+      <button id="eeExit" type="button" aria-label="Close gallery" autofocus>×</button>
+    </div>
+    <div class="bar footbar">
+      <button id="eePrev" type="button" aria-label="Previous photo">‹</button>
+      <div><strong id="eeCount" aria-live="polite"></strong><br>Pinch or double-tap to zoom</div>
+      <button id="eeNext" type="button" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
@@ -965,7 +992,7 @@
     const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
     let cart = loadJSON(CART_STORAGE_KEY, []);
-    let activeModalIndex = 0, selectedModalSize = null, modalQty = 1, isZoomed = false;
+    let activeModalIndex = 0, selectedModalSize = null, modalQty = 1;
     let autoplayTimer = null;
     const hoveredCards = new Set();
 
@@ -1220,7 +1247,6 @@
     const modalImageContainer = document.getElementById('modalImageContainer');
     const modalBlurBg = document.getElementById('modalBlurBg');
     const modalZoomContent = document.getElementById('modalZoomContent');
-    const modalZoomHint = document.getElementById('modalZoomHint');
     const modalPhotosBadge = document.getElementById('modalPhotosBadge');
     const modalThumbnails = document.getElementById('modalThumbnails');
     const modalStockBadge = document.getElementById('modalStockBadge');
@@ -1229,35 +1255,170 @@
     const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
     const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
 
-    function resetZoom() { isZoomed = false; modalZoomContent.classList.remove('zoom-active'); modalZoomContent.style.transformOrigin = 'center center'; modalImageContainer.classList.replace('cursor-zoom-out', 'cursor-zoom-in'); modalZoomHint.textContent = 'Tap to zoom'; }
-    function renderModalImageAndThumbs() {
-      const s = sneakers[activeModalIndex];
-      const currentSrc = s.images[s.currentPhoto];
-      modalPhotosBadge.textContent = `${s.currentPhoto + 1}/${s.totalPhotos}`;
-      if (modalBlurBg) modalBlurBg.src = currentSrc;
-      modalZoomContent.innerHTML = `<img src="${currentSrc}" alt="${s.name}" class="w-full h-full object-contain drop-shadow-md" draggable="false" />`;
-      modalThumbnails.innerHTML = s.images.map((u, i) => `<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-neutral-100 border shrink-0 overflow-hidden ${i === s.currentPhoto ? 'border-black ring-2 ring-black/15' : 'border-neutral-300 opacity-70'}"><img src="${u}" alt="${s.name} ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
-
-      const viewingEl = document.getElementById('modalViewingColor');
-      const currentColor = getCurrentColor(s);
-      if (viewingEl) {
-        if (currentColor) {
-          viewingEl.innerHTML = `Currently viewing: <span class="font-semibold text-black">${currentColor}</span>`;
-          viewingEl.classList.remove('hidden');
-        } else {
-          viewingEl.classList.add('hidden');
-        }
+    const gallery=document.getElementById('eeGallery');
+    const stage=document.getElementById('eeStage');
+    const full=document.getElementById('eeFull');
+    const byId=id=>document.getElementById(id);
+    const mainShot=new Image();
+    mainShot.draggable=false;
+    mainShot.fetchPriority='high';
+    modalZoomContent.append(mainShot);
+    let warmPhotos=[];
+    function renderModalImageAndThumbs(){
+      const s=sneakers[activeModalIndex], n=s.currentPhoto, src=s.images[n];
+      const name=[s.name,getCurrentColor(s)].filter(Boolean).join(' · ');
+      mainShot.alt=full.alt=name;
+      if(mainShot.getAttribute('src')!==src) mainShot.src=src;
+      if(modalBlurBg) modalBlurBg.src=src;
+      modalPhotosBadge.textContent=(n+1)+'/'+s.images.length;
+      if(gallery.open){
+        full.src=src;
+        byId('eeName').textContent=name;
+        byId('eeCount').textContent=modalPhotosBadge.textContent;
       }
-
-      resetZoom();
+      warmPhotos=[1,-1].map(offset=>{
+        const img=new Image();
+        img.src=s.images[(n+offset+s.images.length)%s.images.length];
+        if(img.decode) img.decode().catch(()=>{});
+        return img;
+      });
+      if(modalThumbnails.dataset.product!==String(s.id)){
+        modalThumbnails.dataset.product=s.id;
+        modalThumbnails.innerHTML=s.images.map((u,i)=>`<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-neutral-100 border border-neutral-300 opacity-70 shrink-0 overflow-hidden"><img src="${u}" alt="${s.name} ${i+1}" class="w-full h-full object-cover" fetchpriority="low"></button>`).join('');
+      }
+      Array.from(modalThumbnails.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+      requestAnimationFrame(()=>{
+        const b=modalThumbnails.children[n];
+        if(!b)return;
+        const r=b.getBoundingClientRect(), box=modalThumbnails.getBoundingClientRect();
+        if(r.left<box.left||r.right>box.right)modalThumbnails.scrollLeft+=r.left-box.left-(box.width-r.width)/2;
+      });
+      const el=byId('modalViewingColor');
+      el.textContent='Currently viewing: '+getCurrentColor(s);
+      el.classList.toggle('hidden',!getCurrentColor(s));
     }
-    function selectModalPhoto(idx) { setCardImage(activeModalIndex, idx); renderModalImageAndThumbs(); updateModalActions(); }
-    attachSwipe(modalImageContainer, () => { if (!isZoomed) { const s = sneakers[activeModalIndex]; selectModalPhoto((s.currentPhoto + 1) % s.totalPhotos); } }, () => { if (!isZoomed) { const s = sneakers[activeModalIndex]; selectModalPhoto((s.currentPhoto - 1 + s.totalPhotos) % s.totalPhotos); } });
-    modalImageContainer.addEventListener('click', (e) => {
-      if (!isZoomed) { const r = modalImageContainer.getBoundingClientRect(); modalZoomContent.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; modalZoomContent.classList.add('zoom-active'); modalImageContainer.classList.replace('cursor-zoom-in', 'cursor-zoom-out'); modalZoomHint.textContent = 'Tap to reset'; isZoomed = true; }
-      else resetZoom();
+    function selectModalPhoto(i){
+      setCardImage(activeModalIndex,i);
+      renderModalImageAndThumbs();
+      updateModalActions();
+    }
+    const points=new Map();
+    let zoom=1,dx=0,dy=0,base=null,lastTap=null,closing=false,swiped=0;
+    const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+    function paint(){
+      const w=stage.clientWidth,h=stage.clientHeight;
+      const ratio=full.naturalWidth/ full.naturalHeight || 1;
+      const mx=Math.max(0,(Math.min(w,h*ratio)*zoom-w)/2);
+      const my=Math.max(0,(Math.min(h,w/ratio)*zoom-h)/2);
+      dx=clamp(dx,-mx,mx);dy=clamp(dy,-my,my);
+      full.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+zoom+')';
+      byId('eeScale').textContent=Number(zoom.toFixed(1))+'×';
+    }
+    function resetZoom(){zoom=1;dx=dy=0;paint()}
+    function toggleScale(x=stage.clientWidth/2,y=stage.clientHeight/2){
+      if(zoom>1)return resetZoom();
+      zoom=2.5;dx=(stage.clientWidth/2-x)*(zoom-1);dy=(stage.clientHeight/2-y)*(zoom-1);paint();
+    }
+    function stepGallery(d){
+      lastTap=null;resetZoom();
+      selectModalPhoto(sneakers[activeModalIndex].currentPhoto+d);
+    }
+    function clearGesture(){
+      points.clear();base=null;stage.classList.remove('moving');
+    }
+    function showGallery(){
+      if(gallery.open||closing)return;
+      gallery.showModal();
+      full.src=mainShot.src;
+      byId('eeName').textContent=mainShot.alt;
+      byId('eeCount').textContent=modalPhotosBadge.textContent;
+      resetZoom();
+      void gallery.offsetWidth;
+      gallery.classList.add('shown');
+    }
+    function dismissGallery(){
+      if(!gallery.open||closing)return;
+      closing=true;clearGesture();lastTap=null;
+      gallery.classList.remove('shown');
+      setTimeout(()=>{
+        gallery.close();closing=false;resetZoom();
+        modalImageContainer.focus({preventScroll:true});
+      },matchMedia('(prefers-reduced-motion: reduce)').matches?0:180);
+    }
+    function swipeModal(d){swiped=Date.now();stepGallery(d)}
+    attachSwipe(modalImageContainer,()=>swipeModal(1),()=>swipeModal(-1));
+    modalImageContainer.onclick=()=>{if(Date.now()-swiped>350)showGallery()};
+    modalImageContainer.onkeydown=e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();showGallery()}
+    };
+    byId('eeExit').onclick=dismissGallery;
+    byId('eeScale').onclick=()=>toggleScale();
+    byId('eePrev').onclick=()=>stepGallery(-1);
+    byId('eeNext').onclick=()=>stepGallery(1);
+    gallery.querySelectorAll('button').forEach(btn=>{
+      let lastTouch=0;
+      const action=btn.onclick;
+      btn.onpointerup=e=>{
+        if(e.pointerType!=='touch'||!e.isPrimary||document.elementFromPoint(e.clientX,e.clientY)!==btn)return;
+        lastTouch=Date.now();action();
+      };
+      btn.onclick=e=>{if(!e.detail||Date.now()-lastTouch>500)action()};
     });
-    modalImageContainer.addEventListener('mousemove', (e) => { if (!isZoomed) return; const r = modalImageContainer.getBoundingClientRect(); modalZoomContent.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; });
+    gallery.oncancel=e=>{e.preventDefault();dismissGallery()};
+    gallery.onkeydown=e=>{
+      if(e.key==='ArrowLeft')stepGallery(-1);
+      if(e.key==='ArrowRight')stepGallery(1);
+    };
+    full.onload=paint;
+    window.addEventListener('resize',()=>{if(gallery.open)paint()});
+    function geometry(){
+      const [a,b=a]=points.values();
+      return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};
+    }
+    function beginGesture(multi){
+      base={...geometry(),zoom,dx,dy,multi,time:Date.now()};
+    }
+    stage.onpointerdown=e=>{
+      if(closing||points.size>=2||e.button!==0)return;
+      stage.setPointerCapture(e.pointerId);
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      stage.classList.add('moving');
+      if(points.size===2)lastTap=null;
+      beginGesture(points.size===2);
+    };
+    stage.onpointermove=e=>{
+      if(!points.has(e.pointerId))return;
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      const p=geometry();
+      if(points.size===2){
+        zoom=clamp(base.zoom*p.d/Math.max(base.d,1),1,5);
+        const k=zoom/base.zoom,cx=stage.clientWidth/2,cy=stage.clientHeight/2;
+        dx=p.x-cx-(base.x-cx-base.dx)*k;
+        dy=p.y-cy-(base.y-cy-base.dy)*k;
+        paint();
+      }else if(zoom>1){
+        dx=base.dx+p.x-base.x;dy=base.dy+p.y-base.y;paint();
+      }else if(!base.multi){
+        const x=p.x-base.x,y=p.y-base.y;
+        full.style.transform=Math.abs(x)>Math.abs(y)?'translateX('+x*.45+'px)':'translateY('+Math.max(y,0)*.7+'px)';
+      }
+    };
+    stage.onpointerup=e=>{
+      if(!points.delete(e.pointerId))return;
+      if(points.size){beginGesture(true);return}
+      const x=e.clientX-base.x,y=e.clientY-base.y,t=Date.now(),start=base;
+      clearGesture();paint();
+      if(start.multi)return;
+      if(zoom===1 && y>80 && y>Math.abs(x)*1.2)return dismissGallery();
+      if(zoom===1 && Math.abs(x)>45 && Math.abs(x)>Math.abs(y))return stepGallery(x<0?1:-1);
+      if(Math.hypot(x,y)>12||t-start.time>350){lastTap=null;return}
+      if(lastTap&&t-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40){
+        lastTap=null;toggleScale(e.clientX,e.clientY);
+      }else lastTap={x:e.clientX,y:e.clientY,t};
+    };
+    stage.onpointercancel=stage.onlostpointercapture=e=>{
+      if(points.has(e.pointerId)){clearGesture();paint()}
+    };
 
     function updateModalActions() {
       const s = sneakers[activeModalIndex];
@@ -1303,7 +1464,6 @@
       if (!detailsModal.classList.contains('ee-visible')) return;
       detailsModal.classList.remove('ee-visible');
       eeCloseTimer = setTimeout(() => {
-        resetZoom();
         detailsModal.classList.add('hidden');
         detailsModal.classList.remove('flex');
         document.body.classList.remove('overflow-hidden');
@@ -1312,7 +1472,7 @@
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open) { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open && !gallery.open) { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
     searchInputEl.addEventListener('input', () => {
       if (!searchInputEl.value.trim()) {
         sneakers.forEach((s) => { s.currentPhoto = 0; });
