@@ -130,6 +130,17 @@
     #eeStars {display:flex;margin:4px 0 12px}
     #eeStars button {font-size:30px;width:44px;height:44px;color:#aaa}
     #eeStars button.lit {color:#b47800}
+    /* Product detail transitions */
+    #detailsModal {opacity:0;transition:opacity 250ms ease}
+    #detailsModal > div {transform:translateY(20px) scale(.97);transition:transform 290ms cubic-bezier(.2,.8,.25,1)}
+    #detailsModal.ee-visible {opacity:1}
+    #detailsModal.ee-visible > div {transform:none}
+    #detailsModal.ee-visible #modalZoomContent img {animation:eePhoto 280ms ease-out both}
+    @keyframes eePhoto {from{opacity:0}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce) {
+      #detailsModal, #detailsModal > div {transition:none}
+      #detailsModal.ee-visible #modalZoomContent img {animation:none}
+    }
   </style>
 </head>
 <body class="bg-white text-black font-sans antialiased">
@@ -1267,7 +1278,9 @@
     document.getElementById('modalQtyMinus').addEventListener('click', () => { if (modalQty > 1) { modalQty--; modalQtyValue.textContent = modalQty; updateModalActions(); } });
     document.getElementById('modalQtyPlus').addEventListener('click', () => { modalQty++; modalQtyValue.textContent = modalQty; updateModalActions(); });
 
+    let eeCloseTimer;
     function openModal(index) {
+      clearTimeout(eeCloseTimer);
       activeModalIndex = index; selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1;
       const s = sneakers[index];
       document.getElementById('modalBrand').textContent = s.brand;
@@ -1281,9 +1294,21 @@
         modalColorsEl.classList.add('hidden');
       }
       renderModalImageAndThumbs(); renderSizeButtons();
-      detailsModal.classList.remove('hidden'); detailsModal.classList.add('flex'); document.body.classList.add('overflow-hidden');
+      detailsModal.classList.remove('hidden'); detailsModal.classList.add('flex');
+      detailsModal.firstElementChild.scrollTop = 0;
+      void detailsModal.offsetWidth;
+      detailsModal.classList.add('ee-visible'); document.body.classList.add('overflow-hidden');
     }
-    function closeModal() { resetZoom(); detailsModal.classList.add('hidden'); detailsModal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
+    function closeModal() {
+      if (!detailsModal.classList.contains('ee-visible')) return;
+      detailsModal.classList.remove('ee-visible');
+      eeCloseTimer = setTimeout(() => {
+        resetZoom();
+        detailsModal.classList.add('hidden');
+        detailsModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250);
+    }
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
@@ -1372,11 +1397,7 @@
     }
     const eeSlug = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
     function eeLink(p) {
-      const url=new URL(location.pathname, location.origin);
-      url.searchParams.set('product',eeSlug(p));
-      if(getCurrentColor(p)) url.searchParams.set('color',getCurrentColor(p).toLowerCase());
-      url.searchParams.set('photo',p.currentPhoto+1);
-      return url.href;
+      return new URL('/share/'+eeSlug(p)+'-'+(p.currentPhoto+1),location.origin).href;
     }
     async function eeShare() {
       const p=sneakers[activeModalIndex], url=eeLink(p);
