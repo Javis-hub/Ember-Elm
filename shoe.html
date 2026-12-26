@@ -474,10 +474,11 @@
       </button>
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <div class="p-4 sm:p-5 bg-neutral-50 flex flex-col gap-3">
-          <div id="modalImageContainer" class="relative aspect-square w-full rounded-xl bg-neutral-100 border border-dashed border-neutral-300 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
-            <div id="modalZoomContent" class="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
-            <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
-            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to zoom</span>
+          <div id="modalImageContainer" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
+            <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
+            <div id="modalZoomContent" class="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
+            <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 z-20 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
+            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to zoom</span>
           </div>
           <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
@@ -1135,6 +1136,7 @@
     // Modal
     const detailsModal = document.getElementById('detailsModal');
     const modalImageContainer = document.getElementById('modalImageContainer');
+    const modalBlurBg = document.getElementById('modalBlurBg');
     const modalZoomContent = document.getElementById('modalZoomContent');
     const modalZoomHint = document.getElementById('modalZoomHint');
     const modalPhotosBadge = document.getElementById('modalPhotosBadge');
@@ -1148,8 +1150,10 @@
     function resetZoom() { isZoomed = false; modalZoomContent.classList.remove('zoom-active'); modalZoomContent.style.transformOrigin = 'center center'; modalImageContainer.classList.replace('cursor-zoom-out', 'cursor-zoom-in'); modalZoomHint.textContent = 'Tap to zoom'; }
     function renderModalImageAndThumbs() {
       const s = sneakers[activeModalIndex];
+      const currentSrc = s.images[s.currentPhoto];
       modalPhotosBadge.textContent = `${s.currentPhoto + 1}/${s.totalPhotos}`;
-      modalZoomContent.innerHTML = `<img src="${s.images[s.currentPhoto]}" alt="${s.name}" class="w-full h-full object-cover" draggable="false" />`;
+      if (modalBlurBg) modalBlurBg.src = currentSrc;
+      modalZoomContent.innerHTML = `<img src="${currentSrc}" alt="${s.name}" class="w-full h-full object-contain drop-shadow-md" draggable="false" />`;
       modalThumbnails.innerHTML = s.images.map((u, i) => `<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-neutral-100 border shrink-0 overflow-hidden ${i === s.currentPhoto ? 'border-black ring-2 ring-black/15' : 'border-neutral-300 opacity-70'}"><img src="${u}" alt="${s.name} ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
 
       const viewingEl = document.getElementById('modalViewingColor');
