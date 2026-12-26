@@ -150,8 +150,9 @@
   .message [hidden]{display:none!important}
   h1,p{margin:0}
   h1{font-size:clamp(28px,8vw,72px);font-weight:800;line-height:1.14;letter-spacing:-.055em}
-  .welcome{margin:28px 0 5px;font-size:clamp(13px,2vw,17px)}
-  .official{font-size:13px;margin:32px 0 10px}
+  .welcome{margin:0 0 10px;font-size:clamp(13px,2vw,17px)}
+  .story,.official{font-size:clamp(13px,1.6vw,16px);line-height:1.65;width:min(82%,470px);margin:18px auto 0;text-wrap:balance}
+  .official{font-weight:500;margin:14px auto 22px}
   a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#fff;background:#000;font-size:13px;font-weight:500;min-height:44px;padding:0 19px;border-radius:30px}
   a:focus-visible{outline:3px solid white;outline-offset:3px}
   @keyframes fade{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
@@ -166,9 +167,11 @@
   <div id="decor" aria-hidden="true"></div>
   <div class="message">
     <h1 id="greeting" aria-label="Happy New Year!"><span id="words" aria-hidden="true"></span></h1>
+    <p class="welcome waiting" id="welcome">Welcome to our little world.</p>
     <p class="brand waiting" id="brand" aria-label="Ellaheart Empire × Ember &amp; Elm"><span id="letters" aria-hidden="true"></span></p>
-    <p class="official waiting" id="invite">Click to shop with us</p>
-    <div class="waiting" id="action"><a id="siteLink" href="shoe.html">Shop the shoes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <p class="story waiting" id="story">What started as a dream is finally here.<br>Every detail has been put together with love, and we’re so excited to share it with you.</p>
+    <p class="official waiting" id="invite">Here’s to new beginnings. 🥂</p>
+    <div class="waiting" id="action"><a id="siteLink" href="shoe.html">Come on in <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
   </div>
 </div>
 </template>
@@ -229,9 +232,13 @@
       el('greeting').classList.add('away');
       await pause(780);
       el('greeting').hidden=true;
+      show('welcome');
+      await pause(500);
       el('brand').classList.remove('waiting');
       await type('letters',name,115);
       await pause(180);
+      show('story');
+      await pause(650);
       show('invite');
       await pause(450);
       show('action');
@@ -241,7 +248,7 @@
       el('greeting').style.marginBottom='20px';
       el('words').textContent=greeting;
       el('letters').textContent=name;
-      ['brand','invite','action'].forEach(show);
+      ['welcome','brand','story','invite','action'].forEach(show);
       return;
     }
     sequence();
