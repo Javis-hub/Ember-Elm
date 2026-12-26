@@ -317,7 +317,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
-          12 styles in sizes 37–47, priced from ₦30,000 to ₦35,000.
+          12 styles in sizes 37–47, priced from ₦22,000 to ₦45,000.
         </p>
       </div>
 
@@ -570,6 +570,10 @@
           </div>
           <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-black mt-1 leading-tight"></h3>
           <p id="modalPrice" class="font-bold text-xl text-black mt-2"></p>
+          <aside id="gradeNotice" hidden class="mt-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm leading-relaxed">
+            <p>A lower-grade version is also available for <strong id="gradePrice"></strong>.</p>
+            <a id="gradeEnquiry" class="block mt-1 text-black font-semibold underline underline-offset-4" target="_blank" rel="noopener noreferrer">Confirm with us on WhatsApp for more details ↗</a>
+          </aside>
           <div class="ee-tools"><button type="button" onclick="eeShare()" class="inline-flex items-center gap-1.5 text-black"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share</button><button type="button" onclick="eeReview(sneakers[activeModalIndex])">Write a review</button></div>
           <p id="modalColors" class="text-xs text-neutral-600 mt-1.5 hidden"></p>
           <p id="modalViewingColor" class="text-xs text-neutral-600 mt-1 hidden"></p>
@@ -766,7 +770,7 @@
         id: 2,
         name: 'Adidas Samba',
         brand: 'Adidas',
-        price: 30000,
+        price: 26000,
         sizes: '38–46',
         colors: 'White, Pink',
         badge: 'Bestseller',
@@ -788,7 +792,7 @@
         id: 3,
         name: 'Adidas Campus',
         brand: 'Adidas',
-        price: 32000,
+        price: 26000,
         sizes: '38–45',
         colors: 'Standard, Purple',
         badge: 'New Drop',
@@ -809,7 +813,7 @@
         id: 4,
         name: 'Puma Speedcat Ballet',
         brand: 'Puma',
-        price: 35000,
+        price: 45000,
         sizes: '38–43',
         colors: 'Red, Pink, Black',
         badge: 'New Drop',
@@ -833,7 +837,7 @@
         id: 5,
         name: 'Puma Speedcat',
         brand: 'Puma',
-        price: 35000,
+        price: 28000,
         sizes: '39–45',
         colors: 'Red, Pink, Black',
         badge: 'Bestseller',
@@ -856,7 +860,7 @@
         id: 6,
         name: 'Puma Suede XL',
         brand: 'Puma',
-        price: 32000,
+        price: 28000,
         sizes: '38–44',
         colors: 'Suede',
         badge: '',
@@ -874,7 +878,7 @@
         id: 7,
         name: 'Nike SB',
         brand: 'Nike',
-        price: 35000,
+        price: 27000,
         sizes: '40–46',
         colors: 'Standard',
         badge: '',
@@ -892,7 +896,7 @@
         id: 8,
         name: 'Nike Dunk Panda',
         brand: 'Nike',
-        price: 35000,
+        price: 22000,
         sizes: '39–46',
         colors: 'Standard',
         badge: 'Bestseller',
@@ -910,7 +914,8 @@
         id: 9,
         name: 'Nike Air Force 1',
         brand: 'Nike',
-        price: 30000,
+        price: 28000,
+        lowerGradePrice: 21000,
         sizes: '41–46',
         colors: 'Standard',
         badge: 'Bestseller',
@@ -947,7 +952,7 @@
         id: 11,
         name: 'Doc Martens',
         brand: 'Corporate Shoes',
-        price: 35000,
+        price: 45000,
         sizes: '38–45',
         colors: 'Black',
         badge: '',
@@ -965,7 +970,7 @@
         id: 12,
         name: 'Penny Loafers',
         brand: 'Corporate Shoes',
-        price: 35000,
+        price: 45000,
         sizes: '38–45',
         colors: 'Standard, Black',
         badge: '',
@@ -992,6 +997,12 @@
     const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
     let cart = loadJSON(CART_STORAGE_KEY, []);
+    // Refresh prices for pairs saved before a catalogue update.
+    if (!Array.isArray(cart)) cart = [];
+    cart.forEach(item => {
+      const product = sneakers.find(p => p.id === item?.id);
+      if (product) item.price = product.price;
+    });
     let activeModalIndex = 0, selectedModalSize = null, modalQty = 1;
     let autoplayTimer = null;
     const hoveredCards = new Set();
@@ -1447,6 +1458,16 @@
       document.getElementById('modalBrand').textContent = s.brand;
       document.getElementById('modalTitle').textContent = s.name;
       document.getElementById('modalPrice').textContent = formatNaira(s.price);
+      const notice = document.getElementById('gradeNotice');
+      const enquiry = document.getElementById('gradeEnquiry');
+      notice.hidden = !s.lowerGradePrice;
+      enquiry.removeAttribute('href');
+      if (s.lowerGradePrice) {
+        const amount = formatNaira(s.lowerGradePrice);
+        document.getElementById('gradePrice').textContent = amount;
+        const message = 'Hello Ellaheart Empire, please confirm availability and share more details about the ' + amount + ' lower-grade version of the ' + s.name + '.';
+        enquiry.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
+      }
       const modalColorsEl = document.getElementById('modalColors');
       if (s.colors) {
         modalColorsEl.innerHTML = `Available in: <span class="font-semibold text-black">${s.colors}</span>`;
