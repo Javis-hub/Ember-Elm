@@ -98,6 +98,7 @@
   .sub { white-space: nowrap; font-size: clamp(0.5rem, 4.6vw, 1.05rem); }
   #reveal h1, #reveal .sub, #reveal .btn { white-space: nowrap; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Syne:wght@700;800&display=swap">
 </head>
 <body>
 <div class="swim" aria-hidden="true">
@@ -129,11 +130,11 @@
 <dialog id="party" aria-label="Happy New Year"><div id="partyHost"></div></dialog>
 <template id="partyDesign">
 <style>
-  :host{display:block;font-family:Poppins,system-ui,sans-serif;color:#120f13;text-shadow:none;text-align:center}
+  :host{display:block;font-family:"DM Sans",system-ui,sans-serif;color:#120f13;text-shadow:none;text-align:center}
   .scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
   .message{position:relative;width:100%;min-width:0;padding:32px 0}
   #greeting{position:absolute;inset:0;display:grid;place-content:center;white-space:nowrap}
-  .brand{white-space:nowrap;font-size:min(5vw,43px);font-weight:800;letter-spacing:-.035em;line-height:1.4;min-height:1.4em}
+  .brand{font-family:Syne,sans-serif;white-space:nowrap;font-size:min(5.85vw,43px);font-weight:700;letter-spacing:-.035em;line-height:1.4;min-height:1.4em}
   #letters b{display:inline-block;font-size:1.48em;font-weight:900;line-height:.7;vertical-align:-.075em}
   #story .word{display:inline-block;white-space:nowrap}
   #story .pending{visibility:hidden}
@@ -152,7 +153,7 @@
   .show{animation:fade .5s ease both}
   .message [hidden]{display:none!important}
   h1,p{margin:0}
-  h1{font-size:clamp(28px,8vw,72px);font-weight:800;line-height:1.14;letter-spacing:-.055em}
+  h1{font-family:Syne,sans-serif;font-size:clamp(30px,9.6vw,72px);font-weight:700;line-height:1.14;letter-spacing:-.055em}
   .welcome{margin:0 0 10px;font-size:clamp(13px,2vw,17px)}
   .story,.official{font-size:clamp(13px,1.6vw,16px);line-height:1.65;width:min(82%,470px);margin:18px auto 0;text-wrap:balance}
   .official{font-weight:500;margin:14px auto 22px}
@@ -160,6 +161,13 @@
   a:focus-visible{outline:3px solid white;outline-offset:3px}
   @keyframes fade{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
   #decor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  @media(max-width:680px){
+    #decor{-webkit-mask-image:linear-gradient(black 20%,#0003 37%,#0003 65%,black 80%);mask-image:linear-gradient(black 20%,#0003 37%,#0003 65%,black 80%)}
+    .welcome{font-size:18px;font-weight:500}
+    .story,.official{font-size:clamp(16px,4.5vw,19px);line-height:1.5;width:min(83%,470px)}
+    .official{font-weight:600}
+    a{font-size:15px}
+  }
   .balloon{position:absolute;top:105%;width:clamp(43px,8vw,105px);animation:floatUp var(--speed) linear var(--offset) infinite}
   @keyframes floatUp{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(10%,-78vh) rotate(6deg)}100%{transform:translate(0,-156vh) rotate(-5deg)}}
   .piece{position:absolute;top:-16px;width:5px;height:11px;animation:fall var(--speed) linear var(--offset) infinite}
@@ -221,6 +229,22 @@
     document.title="Happy New Year! | Ellaheart Empire × Ember & Elm";
     const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
     const greeting='Happy New Year!', name='Ellaheart Empire × Ember & Elm';
+    function fitHeadings(){
+      for(const [id,text] of [['brand',name],['greeting',greeting]]){
+        const row=el(id),sample=document.createElement('span');
+        sample.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';
+        row.style.removeProperty('font-size');
+        sample.textContent=text;
+        row.append(sample);
+        const width=sample.getBoundingClientRect().width+12;
+        const size=parseFloat(getComputedStyle(row).fontSize);
+        sample.remove();
+        if(width>innerWidth*.94) row.style.fontSize=size*innerWidth*.94/width+'px';
+      }
+    }
+    fitHeadings();
+    document.fonts.ready.then(fitHeadings);
+    window.addEventListener('resize',fitHeadings);
     const show=id=>el(id).className=el(id).className.replace('waiting','show');
     const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     function addLetter(node,char){
@@ -255,7 +279,7 @@
       story.classList.remove('waiting');
       for(const letter of characters){
         letter.classList.remove('pending');
-        await pause(letter.textContent==='.'?300:36);
+        await pause(letter.textContent==='.'?380:46);
       }
     }
     async function type(id,text,delay){
@@ -292,11 +316,11 @@
     sequence();
     const colors=['#95488b','#e3a327','#d36180','#f8d76e','#682b65'];
     const decor=el('decor');
-    for(let i=0;i<8;i++){
+    for(let i=0;i<14;i++){
       const b=document.createElement('div');
       b.className='balloon';
       const side=i%2?'right':'left';
-      b.style.cssText=side+':'+(innerWidth<620 ? '-1.8%' : (i*5%13+2)+'%')+';color:'+colors[i%5]+';--speed:16s;--offset:-'+(i*2+0.5)+'s';
+      b.style.cssText=side+':'+(innerWidth<620 ? (-6+i*3%5)+'%' : (i*5%13+2)+'%')+';color:'+colors[i%5]+';--speed:16s;--offset:-'+(i*16/14+0.5)+'s';
       b.innerHTML='<svg viewBox="0 0 80 188" fill="none"><path d="M40 94C65 123 13 139 40 182" stroke="#462839" stroke-width="1.2"/><path fill="currentColor" d="M40 94C25 94 3 68 3 39a37 37 0 0 1 74 0C77 68 55 94 40 94L45 101H35Z"/><path d="M16 33Q18 23 26 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
       decor.append(b);
     }
