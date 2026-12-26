@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ellaheart Empire | Sneaker Catalogue</title>
 
@@ -82,9 +83,31 @@
     .card-slide img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
+  
+    /* Uniform frames preserve the entire photograph, including its own background. */
+    :root { --photo-bg: #f5f5f5; }
+    html { scroll-padding-top: 5rem; }
+    #top .aspect-square, [data-card-index], .card-slide, #modalImageContainer,
+    #modalThumbnails button, #cartItemsContainer img {
+      background-color: var(--photo-bg);
+      border-style: solid;
+    }
+    #top img, .card-slide img, #modalZoomContent img,
+    #modalThumbnails img, #cartItemsContainer img {
+      box-sizing: border-box;
+      object-fit: contain;
+      object-position: center;
+      padding: 4%;
+    }
+    #top .aspect-square, [data-card-index], #modalImageContainer {
+      box-shadow: 0 3px 9px rgb(0 0 0 / 5%);
+    }
+    #modalImageContainer { flex-shrink: 0; }
+    #modalThumbnails { min-width: 0; }
+    #sizeSelector button { min-height: 40px; }
   </style>
 </head>
 <body class="bg-white text-black font-sans antialiased">
@@ -121,7 +144,7 @@
           <span class="text-gold mr-2">●</span> Same-day &amp; next-day dispatch available
         </div>
         <div class="announce-item tracking-wide">
-          <span class="text-gold mr-2">●</span> Sizes 37–47 in stock — order directly on WhatsApp
+          <span class="text-gold mr-2">●</span> Sizes 38–46 in stock — order directly on WhatsApp
         </div>
         <div class="announce-item tracking-wide">
           <span class="text-gold mr-2">●</span> Explore Ember &amp; Elm — our Home Decor &amp; Scented Candles ✨
@@ -146,11 +169,7 @@
           <button type="button" onclick="openPaymentModal()" class="hover:text-black transition-colors">
             Payment Info
           </button>
-          <a
-            href="decor.html"
-            data-switch="Ember &amp; Elm"
-            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
-          >
+          <a class='inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-semibold hover:bg-neutral-800 transition-colors' data-switch='Ember &amp; Elm' href='/decor'>
             Ember &amp; Elm
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
@@ -190,7 +209,7 @@
 
     <!-- Mobile Dropdown Nav -->
     <nav id="mobileMenu" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 py-4 flex-col gap-3">
-      <a href="decor.html" data-switch="Ember &amp; Elm" class="inline-flex items-center justify-center gap-1.5 bg-black text-white font-semibold text-sm px-4 py-2.5 rounded-full">
+      <a class='inline-flex items-center justify-center gap-1.5 bg-black text-white font-semibold text-sm px-4 py-2.5 rounded-full' data-switch='Ember &amp; Elm' href='/decor'>
         Switch to Ember &amp; Elm
         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
@@ -235,11 +254,7 @@
           >
             Explore Collection
           </a>
-          <a
-            href="decor.html"
-            data-switch="Ember &amp; Elm"
-            class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-neutral-300 text-black font-semibold text-sm hover:border-black transition-colors"
-          >
+          <a class='inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-neutral-300 text-black font-semibold text-sm hover:border-black transition-colors' data-switch='Ember &amp; Elm' href='/decor'>
             Shop Ember &amp; Elm
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
@@ -248,23 +263,23 @@
         </div>
 
         <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
-          12 styles in sizes 37–47, priced from ₦30,000 to ₦35,000.
+          12 styles in sizes 38–46, priced from ₦30,000 to ₦35,000.
         </p>
       </div>
 
       <!-- Right: 4-Image Grid from hero/ folder -->
       <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal" style="transition-delay: 120ms;">
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero1.jpg" alt="Ellaheart Empire featured sneaker 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero1.jpg" alt="Ellaheart Empire featured sneaker 1" class="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-500" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero2.jpg" alt="Ellaheart Empire featured sneaker 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero2.jpg" alt="Ellaheart Empire featured sneaker 2" class="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-500" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero3.jpg" alt="Ellaheart Empire featured sneaker 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero3.jpg" alt="Ellaheart Empire featured sneaker 3" class="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-500" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero4.jpg" alt="Ellaheart Empire featured sneaker 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero4.jpg" alt="Ellaheart Empire featured sneaker 4" class="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-500" />
         </div>
       </div>
     </div>
@@ -277,7 +292,7 @@
         <div>
           <h2 class="font-display font-bold text-2xl sm:text-3xl text-black">Our collection</h2>
           <p class="text-xs sm:text-sm text-neutral-600 mt-1">
-            Images autoplay automatically. Tap, swipe, or search a color (like pink or black) to jump straight to it.
+            Photos change automatically. Tap, swipe, or search a color (like pink or black) to jump straight to it.
           </p>
         </div>
 
@@ -308,11 +323,11 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
       <h2 class="font-display font-bold text-2xl sm:text-3xl text-black">About Ellaheart Empire</h2>
       <p class="text-neutral-700 text-sm sm:text-base leading-relaxed mt-5">
-        Ellaheart Empire brings curated sneakers and luxury home fragrances under one roof. Every pair in this catalogue comes with photos, pricing, available colors, and sizes (37–47).
+        Ellaheart Empire brings curated sneakers and luxury home fragrances under one roof. Every pair in this catalogue comes with photos, pricing, available colors, and sizes (38–46).
       </p>
       <p class="text-neutral-700 text-sm sm:text-base leading-relaxed mt-4">
         Looking for scented candles, reed diffusers, and home decor accents? Visit our
-        <a href="decor.html" data-switch="Ember &amp; Elm" class="font-semibold text-black underline underline-offset-4 hover:text-gold transition-colors">Ember &amp; Elm Catalogue</a>.
+        <a class='font-semibold text-black underline underline-offset-4 hover:text-gold transition-colors' data-switch='Ember &amp; Elm' href='/decor'>Ember &amp; Elm Catalogue</a>.
       </p>
     </div>
   </section>
@@ -351,7 +366,7 @@
                 <span>What sizes are available?</span>
                 <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
-              <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">Our catalogue covers sizes 37–47. Use the size filter pills at the top of the collection to see what fits you.</p>
+              <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">Our catalogue covers sizes 38–46. Use the size filter pills at the top of the collection to see what fits you.</p>
             </details>
           </div>
         </div>
@@ -388,7 +403,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-600 reveal">
       <p>© 2026 Ellaheart Empire</p>
       <div class="flex items-center gap-6">
-        <a href="decor.html" data-switch="Ember &amp; Elm" class="inline-flex items-center gap-1 font-semibold text-black hover:underline">
+        <a class='inline-flex items-center gap-1 font-semibold text-black hover:underline' data-switch='Ember &amp; Elm' href='/decor'>
           Ember &amp; Elm
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
@@ -493,7 +508,7 @@
           <div class="mt-4 pt-4 border-t border-neutral-200">
             <div class="flex items-center justify-between mb-2">
               <p class="text-xs font-semibold text-black uppercase tracking-wide">Size</p>
-              <span id="selectedSizeLabel" class="text-xs font-medium text-neutral-500">37–47</span>
+              <span id="selectedSizeLabel" class="text-xs font-medium text-neutral-500">38–46</span>
             </div>
             <div id="sizeSelector" class="grid grid-cols-4 gap-1.5"></div>
           </div>
@@ -908,6 +923,8 @@
       const num = parseInt(target, 10);
       return p.length === 2 && num >= p[0] && num <= p[1];
     };
+    const sizesFor = (shoe) => ALL_SIZES.filter(size => sneakerHasSize(shoe.sizes, size));
+    const catalogueSizes = ALL_SIZES.filter(size => sneakers.some(shoe => sizesFor(shoe).includes(size)));
     const photosOf = (p) => Array.isArray(p.images) ? p.images.filter(Boolean) : [];
     const photoUrl = (src) => src ? new URL(src, location.href).href : '';
 
@@ -945,6 +962,8 @@
       s.currentPhoto = ((photoIdx % s.totalPhotos) + s.totalPhotos) % s.totalPhotos;
       const track = document.getElementById(`track-${index}`);
       const counter = document.getElementById(`counter-${index}`);
+      const link = document.getElementById('order-' + index);
+      if (link) link.href = waOrderUrl(s, activeSizeFilter === 'All' ? '' : activeSizeFilter);
       if (track) track.style.transform = `translateX(-${s.currentPhoto * 100}%)`;
       if (counter) counter.textContent = `${s.currentPhoto + 1}/${s.totalPhotos}`;
     }
@@ -988,7 +1007,7 @@
     }
 
     function renderSizeFilters() {
-      sizeFiltersEl.innerHTML = ['All', ...ALL_SIZES].map((sz) => {
+      sizeFiltersEl.innerHTML = ['All', ...catalogueSizes].map((sz) => {
         const cls = String(sz) === String(activeSizeFilter) ? 'bg-black text-white border-black' : 'bg-white text-neutral-700 border-neutral-300 hover:border-black';
         return `<button type="button" onclick="selectSizeFilter('${sz}')" class="px-3 py-1 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors ${cls}">${sz}</button>`;
       }).join('');
@@ -1021,7 +1040,7 @@
         const index = sneakers.indexOf(s);
         const isSoldOut = s.inStock === false;
         const badgeHtml = isSoldOut ? `<span class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Sold Out</span>` : s.badge ? `<span class="absolute top-2 left-2 z-10 bg-black text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${s.badge}</span>` : '';
-        const waBtn = isSoldOut ? `<span class="w-full py-2 px-3 rounded-full bg-neutral-200 text-neutral-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center cursor-not-allowed">Sold Out</span>` : `<a href="${waOrderUrl(s)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors">${whatsappIcon}<span class="truncate">Order on WhatsApp</span></a>`;
+        const waBtn = isSoldOut ? `<span class="w-full py-2 px-3 rounded-full bg-neutral-200 text-neutral-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center cursor-not-allowed">Sold Out</span>` : `<a id="order-${index}" href="${waOrderUrl(s, activeSizeFilter === 'All' ? '' : activeSizeFilter)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors">${whatsappIcon}<span class="truncate">Order on WhatsApp</span></a>`;
         const slidesHtml = s.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${s.name}" loading="lazy" /></div>`).join('');
 
         return `
@@ -1068,7 +1087,7 @@
     const checkoutWhatsappBtn = document.getElementById('checkoutWhatsappBtn');
 
     function addToCart(index, size, qty = 1) {
-      const s = sneakers[index]; if (s.inStock === false) return;
+      const s = sneakers[index]; if (s.inStock === false || !sizesFor(s).includes(size)) return;
       const color = getCurrentColor(s);
       const displayName = color ? `${s.name} (${color})` : s.name;
       const ex = cart.find((it) => it.id === s.id && it.size === size && (it.color || '') === color);
@@ -1103,7 +1122,7 @@
       cartItemsContainer.innerHTML = cart.map((item, i) => `
         <div class="flex items-center justify-between gap-3 py-4 border-b border-neutral-200">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-16 h-16 rounded-xl bg-neutral-100 border border-neutral-200 shrink-0 overflow-hidden"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" /></div>
+            <div class="w-16 h-16 rounded-xl bg-neutral-100 border border-neutral-200 shrink-0 overflow-hidden"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain" /></div>
             <div class="min-w-0"><p class="text-[10px] font-semibold uppercase text-neutral-500">${item.brand}</p><h4 class="font-display font-bold text-sm text-black truncate">${item.name}</h4><p class="text-xs text-neutral-600 mt-0.5">Size ${item.size} · ${formatNaira(item.price)}</p></div>
           </div>
           <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
@@ -1117,6 +1136,9 @@
 
     checkoutWhatsappBtn.addEventListener('click', () => {
       if (!cart.length) return;
+      const invalid = cart.find(item => !sneakers.some(shoe =>
+        shoe.id === item.id && shoe.inStock && sizesFor(shoe).includes(Number(item.size))));
+      if (invalid) return showToast('Remove ' + invalid.name + ' (size ' + invalid.size + ') and select an available size.');
       const lines = cart.map((item) => {
         const sn = sneakers.find((s) => s.id === item.id);
         const fp = item.image || (sn ? photosOf(sn)[0] : '');
@@ -1149,8 +1171,8 @@
     function renderModalImageAndThumbs() {
       const s = sneakers[activeModalIndex];
       modalPhotosBadge.textContent = `${s.currentPhoto + 1}/${s.totalPhotos}`;
-      modalZoomContent.innerHTML = `<img src="${s.images[s.currentPhoto]}" alt="${s.name}" class="w-full h-full object-cover" draggable="false" />`;
-      modalThumbnails.innerHTML = s.images.map((u, i) => `<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-neutral-100 border shrink-0 overflow-hidden ${i === s.currentPhoto ? 'border-black ring-2 ring-black/15' : 'border-neutral-300 opacity-70'}"><img src="${u}" alt="${s.name} ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
+      modalZoomContent.innerHTML = `<img src="${s.images[s.currentPhoto]}" alt="${s.name}" class="w-full h-full object-contain" draggable="false" />`;
+      modalThumbnails.innerHTML = s.images.map((u, i) => `<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-neutral-100 border shrink-0 overflow-hidden ${i === s.currentPhoto ? 'border-black ring-2 ring-black/15' : 'border-neutral-300 opacity-70'}"><img src="${u}" alt="${s.name} ${i + 1}" class="w-full h-full object-contain" /></button>`).join('');
 
       const viewingEl = document.getElementById('modalViewingColor');
       const currentColor = getCurrentColor(s);
@@ -1180,20 +1202,22 @@
       if (isSoldOut) { modalAddToCartBtn.disabled = true; modalAddToCartBtn.textContent = 'Sold Out'; modalWhatsappBtn.classList.add('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Sold Out'; return; }
       modalWhatsappBtn.classList.remove('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Order on WhatsApp';
       modalAddToCartBtn.disabled = selectedModalSize === null;
-      selectedSizeLabel.textContent = selectedModalSize ? `Size ${selectedModalSize}` : '37–47';
+      selectedSizeLabel.textContent = selectedModalSize ? `Size ${selectedModalSize}` : s.sizes;
       modalAddToCartBtn.textContent = selectedModalSize ? `Add ${modalQty}× to Cart — ${formatNaira(s.price * modalQty)}` : 'Add to Cart';
       modalWhatsappBtn.href = waOrderUrl(s, selectedModalSize || '', modalQty);
     }
     function renderSizeButtons() {
-      document.getElementById('sizeSelector').innerHTML = ALL_SIZES.map((sz) => `<button type="button" onclick="selectModalSize(${sz})" class="py-1.5 rounded-lg border text-xs font-semibold ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
+      document.getElementById('sizeSelector').innerHTML = sizesFor(sneakers[activeModalIndex]).map((sz) => `<button type="button" onclick="selectModalSize(${sz})" class="py-1.5 rounded-lg border text-xs font-semibold ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
       updateModalActions();
     }
-    function selectModalSize(sz) { selectedModalSize = sz; renderSizeButtons(); }
+    function selectModalSize(sz) { if (!sizesFor(sneakers[activeModalIndex]).includes(sz)) return; selectedModalSize = sz; renderSizeButtons(); }
     document.getElementById('modalQtyMinus').addEventListener('click', () => { if (modalQty > 1) { modalQty--; modalQtyValue.textContent = modalQty; updateModalActions(); } });
     document.getElementById('modalQtyPlus').addEventListener('click', () => { modalQty++; modalQtyValue.textContent = modalQty; updateModalActions(); });
 
     function openModal(index) {
-      activeModalIndex = index; selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1;
+      stopAutoplay();
+      activeModalIndex = index;
+      selectedModalSize = sizesFor(sneakers[index]).includes(Number(activeSizeFilter)) ? Number(activeSizeFilter) : null; modalQty = 1; modalQtyValue.textContent = 1;
       const s = sneakers[index];
       document.getElementById('modalBrand').textContent = s.brand;
       document.getElementById('modalTitle').textContent = s.name;
@@ -1208,7 +1232,7 @@
       renderModalImageAndThumbs(); renderSizeButtons();
       detailsModal.classList.remove('hidden'); detailsModal.classList.add('flex'); document.body.classList.add('overflow-hidden');
     }
-    function closeModal() { resetZoom(); detailsModal.classList.add('hidden'); detailsModal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
+    function closeModal() { startAutoplay(); resetZoom(); detailsModal.classList.add('hidden'); detailsModal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
