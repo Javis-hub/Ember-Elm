@@ -1308,14 +1308,27 @@
     function eeGuide() {
       const shoe = sneakers[activeModalIndex];
       const sizes = shoe.inStock === false ? [] : ALL_SIZES.filter(sz => sneakerHasSize(shoe.sizes, sz));
+      // Approximate UK, US men's and US women's equivalents by EU size.
+      const equivalents = {
+        37:[4.5,5,6.5], 38:[5.5,6,7.5], 39:[6,6.5,8],
+        40:[6.5,7,8.5], 41:[7.5,8,9.5], 42:[8.5,9,10.5],
+        43:[9,9.5,11], 44:[10,10.5,12], 45:[10.5,11,12.5],
+        46:[11.5,12,13.5], 47:[12,12.5,14]
+      };
       const options = sizes.map(sz => {
         const selected = selectedModalSize === sz;
-        return '<button type="button" data-eu="'+sz+'" aria-pressed="'+selected+'" class="rounded-lg border py-3 font-semibold '+(selected?'bg-black text-white border-black':'border-neutral-300 hover:border-black')+'">EU '+sz+'</button>';
+        const values = equivalents[sz];
+        return `<tr style="background:${selected?'#fff2cc':'white'}">
+          <th scope="row"><button type="button" data-eu="${sz}" aria-label="Select EU ${sz}" aria-pressed="${selected}" class="border rounded-lg min-w-[44px] min-h-[44px] ${selected?'bg-black text-white':'border-neutral-300 hover:border-black'}">${sz}</button></th>
+          ${values.map(v=>'<td>'+v+'</td>').join('')}</tr>`;
       }).join('');
       eeOpen('Size guide', `
         <strong>${shoe.name}</strong>
         <p class="mt-2">${sizes.length ? 'Tap an available EU size to select it for this pair.' : 'This pair is currently sold out.'}</p>
-        <div class="grid grid-cols-3 gap-2 my-4">${options}</div>
+        ${sizes.length ? `<table aria-label="Approximate size equivalents">
+          <thead><tr><th scope="col">EU</th><th scope="col">UK</th><th scope="col">US Men</th><th scope="col">US Women</th></tr></thead>
+          <tbody>${options}</tbody></table>
+          <p class="text-xs text-neutral-600 mb-4">Conversions are approximate. Fit varies by brand and style.</p>` : ''}
         <p class="font-semibold">How to check your fit</p>
         <p class="mt-1">Check the EU size inside a pair that fits you well. If you’re unsure, stand on paper and mark your heel and longest toe. Measure both feet and send us the longer length in centimetres.</p>
         <a class="block rounded-full bg-whatsapp py-3 mt-4 text-center font-semibold" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi, can you help me choose a size for '+shoe.name+'?')}">Ask about sizing</a>`);
