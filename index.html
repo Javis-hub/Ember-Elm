@@ -122,85 +122,45 @@
   </section>
 
 </main>
-<dialog id="party" aria-label="Happy New Year" style="position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#100913">
-  <div id="partyHost"></div>
-</dialog>
+<style>
+  #party {position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;overflow:auto}
+  #party::backdrop {background:rgba(255,250,247,.69)}
+</style>
+<dialog id="party" aria-label="Happy New Year"><div id="partyHost"></div></dialog>
 <template id="partyDesign">
 <style>
-*{box-sizing:border-box}
-:host{color-scheme:dark;--gold:#f4d49b;--ivory:#fff6e8}
-.scene{margin:0;background:#100913;color:var(--ivory);font:16px Arial,sans-serif}
-.scene:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#50212e55,transparent 62%),radial-gradient(ellipse at 0 110%,#742f385e,transparent 46%),radial-gradient(ellipse at 100% 0,#a1663636,transparent 45%),linear-gradient(125deg,#150b15,#100912 67%,#24101c);z-index:0}
-[hidden]{display:none!important}
-main{z-index:1;position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:max(28px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));overflow:hidden}
-canvas,#balloons,.aura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:hidden}
-.aura{z-index:-2;opacity:0;transition:opacity 1.4s;background:radial-gradient(ellipse at 50% 40%,#8d42253b,transparent 67%)}
-.live .aura{opacity:1}
-.brand,footer,.eyebrow,.label,.official{font-size:clamp(9px,1vw,11px);line-height:1.5;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
-.brand{display:flex;justify-content:center;align-items:center;gap:clamp(7px,1.4vw,20px);letter-spacing:.18em}
-.brand b{font:italic 20px Georgia;color:var(--gold)}
-footer{color:#d6b8aa;font-size:10px;font-weight:400}
-section{width:min(100%,1000px);margin:40px auto;position:relative}
-.eyebrow,.official{color:var(--gold)}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px}
-.eyebrow:before,.eyebrow:after{content:"";width:clamp(25px,5vw,70px);height:1px;background:linear-gradient(90deg,transparent,#efc382)}
-.eyebrow:after{transform:rotate(180deg)}
-h1,h2,p{margin:0}
-h1,h2,.year,.num{font-family:Georgia,"Times New Roman",serif;font-weight:400}
-h1{font-size:clamp(50px,9vw,124px);letter-spacing:-.055em;line-height:.98;margin:24px auto}
-.gold{color:var(--gold);background:linear-gradient(116deg,#bd8447,#ffe4a9 24%,#fff4d9 45%,#e0ac65 67%,#ffedc9 89%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-#countdown{transition:opacity .5s,transform .55s}
-.out{opacity:0;transform:scale(1.045)}
-.year{font-style:italic;font-size:1.22em;display:block;line-height:1.05;padding-right:.07em}
-.clock{display:grid;grid-template-columns:repeat(4,1fr);width:min(610px,95%);margin:34px auto 26px;padding:21px 0 24px;border-block:1px solid #efd09a40;background:linear-gradient(90deg,transparent,#ffd09208,transparent)}
-.unit{position:relative}
-.unit+.unit:before{content:"";position:absolute;left:0;height:60%;top:20%;width:1px;background:#f3d9af40}
-.num{display:block;font-size:clamp(35px,6.5vw,72px);font-variant-numeric:tabular-nums;line-height:1.1}
-.label{display:block;color:#dec5af;font-size:clamp(8px,1.4vw,10px);letter-spacing:.15em;margin-top:8px}
-time{font-size:clamp(12px,2vw,15px);color:#e9d6c6;letter-spacing:.035em}
-#reveal{margin:30px auto;text-shadow:0 2px 18px #130811}
-#reveal h1{font-size:clamp(55px,9vw,126px);line-height:.95;margin:18px auto 26px}
-#reveal h1 i{display:block;padding:0 .1em .07em}
-#reveal h2{font-size:clamp(27px,4.3vw,54px);letter-spacing:-.035em;line-height:1.1}
-#reveal h2 i{font-size:.72em;color:var(--gold);display:inline-block;margin:0 .35em}
-.welcome{margin-bottom:12px}
-.official{margin:32px auto 14px;font-size:10px}
-#siteLink{display:inline-flex;align-items:center;gap:24px;border-radius:50px;background:linear-gradient(110deg,#edc17e,#fff0c9,#e9ba77);color:#29151b;padding:17px 26px;font-size:14px;font-weight:700;text-decoration:none;text-shadow:none;box-shadow:0 6px 32px #da91402b;transition:transform .2s}
-#siteLink:hover{transform:translateY(-3px)}
-#siteLink:focus-visible{outline:3px solid white;outline-offset:5px}
-@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-#reveal .intro{animation:arrive 1s ease-out both}
-#reveal .names{animation:arrive .95s .95s ease-out both}
-#reveal .action{animation:arrive .8s 2s ease-out both}
-.balloon{position:absolute;top:105%;width:clamp(53px,8vw,128px);aspect-ratio:.82;border-radius:49% 51% 50% 50% / 43% 43% 57% 57%;background:radial-gradient(ellipse 13% 21% at 26% 25%,#fff9,transparent),radial-gradient(ellipse at 36% 32%,var(--light),var(--mid) 45%,var(--dark) 78%,var(--mid));box-shadow:inset 1px 1px 5px #ffebb077,inset -4px -4px 8px #0003;animation:rise var(--duration) linear var(--delay) infinite}
-.balloon:before{content:"";position:absolute;top:99%;left:47%;border:5px solid transparent;border-bottom:8px solid var(--mid);transform:translateY(-5px)}
-.balloon:after{content:"";position:absolute;top:calc(100% + 6px);left:50%;width:16%;height:115%;border-left:1px solid #efd09a90;border-radius:50%;transform:rotate(-6deg)}
-@keyframes rise{0%{transform:translate(0,0) rotate(-8deg)}35%{transform:translate(12%,-54vh) rotate(7deg)}70%{transform:translate(-10%,-109vh) rotate(-5deg)}100%{transform:translate(4%,-160vh) rotate(5deg)}}
-@media(max-width:680px){
- .brand{font-size:9px;letter-spacing:.12em}
- #reveal h2 i{display:block;line-height:1.2}
- #reveal h1{font-size:clamp(52px,15vw,82px)}
- .balloon{opacity:.8}
- .clock{width:100%}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#balloons{display:none}}
-
-.scene {display:block;min-height:100%;text-shadow:none}
+  :host{display:block;font-family:Poppins,system-ui,sans-serif;color:#120f13;text-shadow:none;text-align:center}
+  .scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
+  .message{padding:32px 10px}
+  h1,p{margin:0}
+  h1{font-size:clamp(28px,8vw,72px);font-weight:800;line-height:1.14;letter-spacing:-.055em}
+  .welcome{margin:28px 0 5px;font-size:clamp(13px,2vw,17px)}
+  .brand{font-size:clamp(20px,5.6vw,38px);letter-spacing:-.04em;font-weight:600;line-height:1.32}
+  .cross{font-weight:400;font-size:18px;margin:3px 0}
+  .official{font-size:13px;margin:32px 0 10px}
+  a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#fff;background:#000;font-size:13px;font-weight:500;min-height:44px;padding:0 19px;border-radius:30px}
+  a:focus-visible{outline:3px solid white;outline-offset:3px}
+  .message>*{animation:fade .65s ease both;animation-delay:calc(var(--i)*.68s)}
+  @keyframes fade{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+  #decor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .balloon{position:absolute;top:105%;width:clamp(43px,8vw,105px);animation:floatUp var(--speed) linear var(--offset) infinite}
+  @keyframes floatUp{0%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(10%,-78vh) rotate(6deg)}100%{transform:translate(0,-156vh) rotate(-5deg)}}
+  .piece{position:absolute;top:-16px;width:5px;height:11px;animation:fall var(--speed) linear var(--offset) infinite}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(16px,54vh) rotate(225deg)}100%{transform:translate(0,110vh) rotate(540deg)}}
+  @media(prefers-reduced-motion:reduce){.message>*{animation:none}#decor{display:none}}
 </style>
-<div class="scene live"><main>
-<div class="aura"></div>
-<div id="balloons" aria-hidden="true"></div>
-<canvas id="sky" aria-hidden="true"></canvas>
-<header class="brand">Ellaheart Empire <b>×</b> Ember &amp; Elm</header>
-
-<section id="reveal" aria-live="polite">
-<div class="intro"><p class="eyebrow">2027</p><h1>Happy <i class="gold">New Year!</i></h1></div>
-<div class="names"><p class="eyebrow welcome">Welcome to</p><h2>Ellaheart Empire <i>×</i> Ember &amp; Elm</h2></div>
-<div class="action"><p class="official">Our official page</p>
-<a id="siteLink" href="shoe.html">Shop the shoes <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-</section>
-<footer>Lagos &nbsp; ✦ &nbsp; Nigeria</footer>
-</main></div>
+<div class="scene">
+  <div id="decor" aria-hidden="true"></div>
+  <div class="message">
+    <h1 style="--i:0">Happy New Year!</h1>
+    <p class="welcome" style="--i:1">Welcome to</p>
+    <p class="brand" style="--i:2">Ellaheart Empire</p>
+    <p class="cross" style="--i:3">×</p>
+    <p class="brand" style="--i:4">Ember &amp; Elm</p>
+    <p class="official" style="--i:5">Our official page</p>
+    <div style="--i:6"><a id="siteLink" href="shoe.html">Shop the shoes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+</div>
 </template>
 <script>
   const TARGET = new Date("2026-12-26T00:00:00+01:00");
@@ -245,56 +205,24 @@ time{font-size:clamp(12px,2vw,15px);color:#e9d6c6;letter-spacing:.035em}
     document.title="Happy New Year! | Ellaheart Empire × Ember & Elm";
     const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(still)return;
-    const foil=[['#ffeabc','#d9a353','#603411'],['#ffa5ac','#b14061','#430e2c'],['#fbebff','#b586a8','#49233e']];
-    for(let i=0;i<10;i++){
+    const colors=['#95488b','#e3a327','#d36180','#f8d76e','#682b65'];
+    const decor=el('decor');
+    for(let i=0;i<8;i++){
       const b=document.createElement('div');
       b.className='balloon';
-      const [light,mid,dark]=foil[i%3];
-      const edge=i%2?'right':'left';
-      const offset=innerWidth<680 ? -29+(i%3)*9 : 1+(i*5%13);
-      b.style.cssText=edge+':'+offset+(innerWidth<680?'px':'%')+';--light:'+light+';--mid:'+mid+';--dark:'+dark+';--duration:'+(13+i%4)+'s;--delay:'+(-i*2.65)+'s';
-      el('balloons').append(b);
+      const side=i%2?'right':'left';
+      b.style.cssText=side+':'+(innerWidth<620 ? '-1.8%' : (i*5%13+2)+'%')+';color:'+colors[i%5]+';--speed:16s;--offset:-'+(i*2+0.5)+'s';
+      b.innerHTML='<svg viewBox="0 0 80 188" fill="none"><path d="M40 94C65 123 13 139 40 182" stroke="#462839" stroke-width="1.2"/><path fill="currentColor" d="M40 94C25 94 3 68 3 39a37 37 0 0 1 74 0C77 68 55 94 40 94L45 101H35Z"/><path d="M16 33Q18 23 26 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+      decor.append(b);
     }
-const sky=el('sky'),ctx=sky.getContext('2d');
-let w,h,last=0;
-const colors=['#ffda85','#fff1d4','#ef7696','#cda1ef','#efaf48'];
-const sparks=Array.from({length:150},(_,i)=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.35,phase:i*3.7}));
-const pieces=Array.from({length:118},(_,i)=>({x:Math.random(),y:Math.random(),speed:0.08+Math.random()*.16,color:colors[i%5],a:Math.random()*6}));
-function resize(){
-  w=innerWidth;h=innerHeight;
-  const ratio=Math.min(devicePixelRatio||1,2);
-  sky.width=w*ratio;sky.height=h*ratio;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-  if(still)draw(0);
-}
-function draw(ms){
-  const t=ms/1000,dt=Math.min(.06,t-last);
-  if(!still)requestAnimationFrame(draw);
-  if(!still&&dt<.03)return;
-  last=t;
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle='#fcd496';
-  sparks.forEach((p,i)=>{
-    const x=p.x*w,y=p.y*h;
-    ctx.globalAlpha=(.48+.32*Math.sin(t*1.6+p.phase))*(Math.abs(p.x-.5)<.31?.38:1);
-    ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill();
-    if(i%10===0){ctx.fillRect(x-.5,y-5,1,10);ctx.fillRect(x-4,y-.5,8,1)}
-  });
-  if(!document.body.classList.contains('live'))return;
-  for(const p of pieces){
-    p.y=(p.y+dt*p.speed)%1;
-    const x=p.x*w+Math.sin(t*2+p.a)*22,y=p.y*(h+30)-15;
-    ctx.save();
-    ctx.globalAlpha=Math.abs(x-w/2)<w*.33?.23:.82;
-    ctx.fillStyle=p.color;
-    ctx.translate(x,y);ctx.rotate(t*1.6+p.a);
-    ctx.fillRect(-2,-5,4*Math.cos(p.a+t*4),10);
-    ctx.restore();
-  }
-}
-resize();window.addEventListener('resize',resize);
-if(!still)requestAnimationFrame(draw);
-
+    for(let i=0;i<76;i++){
+      const bit=document.createElement('span');
+      bit.className='piece';
+      const x=Math.random()*100;
+      bit.style.cssText='left:'+x+'%;background:'+colors[i%5]+';opacity:'+(x>16 && x<84 ? .34 : .85)+';--speed:'+(6+Math.random()*7)+'s;--offset:-'+(Math.random()*13)+'s';
+      if(i%3===0){bit.style.height='5px';bit.style.borderRadius='50%'}
+      decor.append(bit);
+    }
   }
 </script>
 </body></html>
