@@ -1307,15 +1307,24 @@
     }
     function eeGuide() {
       const shoe = sneakers[activeModalIndex];
-      const rows = [[38,5,6,7.5],[39,6,7,8.5],[40,6.5,7.5,9],[41,7.5,8.5,10],[42,8,9,10.5],[43,9,10,'—'],[44,9.5,10.5,'—'],[45,10.5,11.5,'—'],[46,11,12,'—']];
+      const sizes = shoe.inStock === false ? [] : ALL_SIZES.filter(sz => sneakerHasSize(shoe.sizes, sz));
+      const options = sizes.map(sz => {
+        const selected = selectedModalSize === sz;
+        return '<button type="button" data-eu="'+sz+'" aria-pressed="'+selected+'" class="rounded-lg border py-3 font-semibold '+(selected?'bg-black text-white border-black':'border-neutral-300 hover:border-black')+'">EU '+sz+'</button>';
+      }).join('');
       eeOpen('Size guide', `
-        <strong>${shoe.name} · EU ${shoe.sizes}</strong>
-        <p class="mt-2">Compare the EU size on a pair that fits you. These conversions use PUMA sizing as a reference. Other brands may differ.</p>
-        <table><thead><tr><th>EU</th><th>UK</th><th>US Men</th><th>US Women</th></tr></thead>
-        <tbody>${rows.filter(r=>sneakerHasSize(shoe.sizes,r[0])).map(r=>'<tr'+(selectedModalSize===r[0]?' style="background:#fff2cc;font-weight:700"':'')+'>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table>
-        <p class="text-xs text-neutral-600">— means no conversion listed in the <a class="underline" target="_blank" rel="noopener" href="https://ng.puma.com/ng/en/size-charts.html">PUMA chart</a>.</p>
-        <p class="mt-3">Unsure? Measure both feet from heel to longest toe while standing. Send us the longer measurement in centimetres to confirm the fit.</p>
+        <strong>${shoe.name}</strong>
+        <p class="mt-2">${sizes.length ? 'Tap an available EU size to select it for this pair.' : 'This pair is currently sold out.'}</p>
+        <div class="grid grid-cols-3 gap-2 my-4">${options}</div>
+        <p class="font-semibold">How to check your fit</p>
+        <p class="mt-1">Check the EU size inside a pair that fits you well. If you’re unsure, stand on paper and mark your heel and longest toe. Measure both feet and send us the longer length in centimetres.</p>
         <a class="block rounded-full bg-whatsapp py-3 mt-4 text-center font-semibold" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hi, can you help me choose a size for '+shoe.name+'?')}">Ask about sizing</a>`);
+      eePanel.querySelectorAll('[data-eu]').forEach(button => {
+        button.onclick = () => {
+          selectModalSize(Number(button.dataset.eu));
+          eeDialog.close();
+        };
+      });
     }
     function eeReview(shoe) {
       eeOpen('Write a review', `<form id="eeForm">
