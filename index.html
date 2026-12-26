@@ -1,18 +1,138 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#100913">
-<title>Ellaheart Empire × Ember &amp; Elm | New Year 2027</title>
-<meta name="description" content="Join Ellaheart Empire and Ember & Elm for our New Year launch at midnight in Lagos, 1 January 2027.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Birthday countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+  :root { --bg: #8E4585; --card:#000000; --text:#180e11; --muted:#ece3d9; --accent:#ffc30b; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
+  ::selection {
+    background: #8E4585;
+    color: #ffffff;
+  }
+  ::-moz-selection {
+    background: #8E4585;
+    color: #ffffff;
+  }
+
+  body {
+    min-height:100vh; background:var(--bg); 
+    color:var(--text);
+    font-family: Poppins, system-ui, sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  main { width:100%; max-width:640px; }
+  h1 { font-size: clamp(1.5rem, 6vw, 2.8rem); margin-bottom: 8px; color: var(--muted); }
+  .brand-titles { display:flex; align-items:center; justify-content:center; gap: 8px; margin-bottom: 8px; text-transform:lowercase; font-weight:700; }
+  .brand-titles h2 { font-size: clamp(1.6rem, 5vw, 1.8rem); color: var(--muted) }
+  .brand-titles span { font-size: 1.6rem; color: #ffc30b; }
+  .sub { color:var(--muted); margin-bottom: 32px; font-size: 1.05rem; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .unit { background:var(--card); border-radius:16px; padding:20px 8px; }
+  .num { font-size: clamp(1.8rem, 7vw, 2.8rem); font-weight:700; color:var(--accent); font-variant-numeric: tabular-nums; }
+  .label { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-top:4px; }
+  .when { margin-top: 24px; color:var(--muted); font-size:.95rem; }
+  .reveal { display:none; }
+  .reveal.show { display:block; }
+  .btn {
+    display:inline-block; margin-top:24px; padding:14px 28px; border-radius:999px;
+    background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
+  }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .countdown.hide { display:none; }
+
+  .typed::after { content: "|"; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .bounce-off { animation: bounceOff 1.2s cubic-bezier(.36,.07,.19,.97) forwards; }
+  @keyframes bounceOff {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-30px); }
+    50%  { transform: translateY(0); }
+    70%  { transform: translateY(-12px); }
+    100% { transform: translateY(-120vh); opacity: 0; }
+  }
+
+.slide-in { opacity: 0; transform: translateX(80px);
+  transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+.slide-in.in { opacity: 1; transform: none; }
+  @media (max-width: 420px) { .grid { gap:8px; } .unit { padding:16px 4px; } }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /*Moving brand background: black base with gold and plum blobs*/
+  body { background:#000; }
+  .swim { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .blob { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.8; }
+  .b1 { background:#d4a52a; width:45vmax; height:45vmax; top:-15vmax; left:-10vmax; opacity:.9; animation: drift1 22s ease-in-out infinite alternate; }
+  .b2 { background:#8E4585; width:70vmax; height:70vmax; top:20vh; right:-25vmax; opacity:1; animation: drift2 26s ease-in-out infinite alternate; }
+  .b3 { background:#000000; width:45vmax; height:45vmax; bottom:-15vmax; left:10vw; opacity:.9; animation: drift3 30s ease-in-out infinite alternate; }
+  .b4 { background:#ffc30b; width:30vmax; height:30vmax; top:40vh; left:30vw; opacity:.7; animation: drift4 18s ease-in-out infinite alternate; } 
+  @keyframes drift1 { to { transform: translate(55vw, 35vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-60vw, 30vh) scale(.9); } }
+  @keyframes drift3 { to { transform: translate(40vw, -55vh) scale(1.2); } }
+  @keyframes drift4 { to { transform: translate(-45vw, -25vh) scale(1.3); } }
+  main { position:relative; z-index:1; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+  @media (prefers-reduced-motion: reduce) { .blob { animation:none !important; } }
+
+  /*Countdown heading and brand row on smaller screens*/
+  .countdown h1 { font-size: clamp(1.1rem, 4.5vw, 2rem); }
+  .brand-titles { flex-wrap: nowrap; white-space: nowrap; }
+  .brand-titles h2 { font-size: clamp(0.9rem, 4vw, 1.8rem); white-space: nowrap; }
+  .brand-titles span { font-size: clamp(0.9rem, 4vw, 1.6rem); }
+
+  /* Making the font smaller on smaller screens to avoid wrapping and maintain a clean layout. */
+  .countdown h1 { white-space: nowrap; font-size: clamp(0.5rem, 5.4vw, 2rem); }
+  .brand-titles h2 { font-size: clamp(0.45rem, 4.8vw, 1.8rem); white-space: nowrap; }
+  .brand-titles span { font-size: clamp(0.45rem, 4.8vw, 1.6rem); }
+  .sub { white-space: nowrap; font-size: clamp(0.5rem, 4.6vw, 1.05rem); }
+  #reveal h1, #reveal .sub, #reveal .btn { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="swim" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
+<main>
+  <section class="countdown" id="countdown" aria-live="off">
+    <h1>Something special is coming</h1>
+    <div class="brand-titles"><h2>Ember & Elm </h2> <span>x</span> <h2>Ellaheart Empire</h2></div> 
+    <p class="sub">anticipating something wonderful</p>
+    <div class="grid">
+      <div class="unit"><div class="num" id="d">--</div><div class="label">Days</div></div>
+      <div class="unit"><div class="num" id="h">--</div><div class="label">Hours</div></div>
+      <div class="unit"><div class="num" id="m">--</div><div class="label">Minutes</div></div>
+      <div class="unit"><div class="num" id="s">--</div><div class="label">Seconds</div></div>
+    </div>
+    <p class="when" id="when"></p>
+    <noscript><p class="when">Please turn on JavaScript to see the countdown.</p></noscript>
+  </section>
+
+</main>
+<dialog id="party" aria-label="Happy New Year" style="position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#100913">
+  <div id="partyHost"></div>
+</dialog>
+<template id="partyDesign">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--gold:#f4d49b;--ivory:#fff6e8}
-body{margin:0;background:#100913;color:var(--ivory);font:16px Arial,sans-serif}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#50212e55,transparent 62%),radial-gradient(ellipse at 0 110%,#742f385e,transparent 46%),radial-gradient(ellipse at 100% 0,#a1663636,transparent 45%),linear-gradient(125deg,#150b15,#100912 67%,#24101c);z-index:-3}
+:host{color-scheme:dark;--gold:#f4d49b;--ivory:#fff6e8}
+.scene{margin:0;background:#100913;color:var(--ivory);font:16px Arial,sans-serif}
+.scene:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#50212e55,transparent 62%),radial-gradient(ellipse at 0 110%,#742f385e,transparent 46%),radial-gradient(ellipse at 100% 0,#a1663636,transparent 45%),linear-gradient(125deg,#150b15,#100912 67%,#24101c);z-index:0}
 [hidden]{display:none!important}
-main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:max(28px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));overflow:hidden}
+main{z-index:1;position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:max(28px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));overflow:hidden}
 canvas,#balloons,.aura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:hidden}
 .aura{z-index:-2;opacity:0;transition:opacity 1.4s;background:radial-gradient(ellipse at 50% 40%,#8d42253b,transparent 67%)}
 .live .aura{opacity:1}
@@ -64,51 +184,66 @@ time{font-size:clamp(12px,2vw,15px);color:#e9d6c6;letter-spacing:.035em}
  .clock{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#balloons{display:none}}
+
+.scene {display:block;min-height:100%;text-shadow:none}
 </style>
-</head>
-<body>
-<main>
+<div class="scene live"><main>
 <div class="aura"></div>
 <div id="balloons" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <header class="brand">Ellaheart Empire <b>×</b> Ember &amp; Elm</header>
-<section id="countdown">
-<p class="eyebrow">The midnight launch</p>
-<h1>See you in <span class="year gold">2027</span></h1>
-<div class="clock" role="timer" aria-label="Time until launch">
-<div class="unit"><span class="num" id="d">--</span><span class="label">Days</span></div>
-<div class="unit"><span class="num" id="h">--</span><span class="label">Hours</span></div>
-<div class="unit"><span class="num" id="m">--</span><span class="label">Minutes</span></div>
-<div class="unit"><span class="num" id="s">--</span><span class="label">Seconds</span></div>
-</div>
-<time datetime="2027-01-01T00:00:00+01:00">1 January 2027 &nbsp; · &nbsp; Midnight in Lagos</time>
-<noscript><p>Please enable JavaScript to see the launch.</p></noscript>
-</section>
-<section id="reveal" hidden aria-live="polite">
+
+<section id="reveal" aria-live="polite">
 <div class="intro"><p class="eyebrow">2027</p><h1>Happy <i class="gold">New Year!</i></h1></div>
 <div class="names"><p class="eyebrow welcome">Welcome to</p><h2>Ellaheart Empire <i>×</i> Ember &amp; Elm</h2></div>
 <div class="action"><p class="official">Our official page</p>
 <a id="siteLink" href="shoe.html">Shop the shoes <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
 </section>
 <footer>Lagos &nbsp; ✦ &nbsp; Nigeria</footer>
-</main>
+</main></div>
+</template>
 <script>
-const TARGET = Date.parse('2027-01-01T00:00:00+01:00');
-// An explicit rehearsal link runs a three-second countdown in this tab only.
-const rehearsal = location.hash === '#rehearsal-2027' && Date.now() < TARGET;
-const deadline = rehearsal ? Date.now()+3000 : TARGET;
-const el = id => document.getElementById(id);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer, launched=false;
-function celebrate(){
-  if(launched)return;
-  launched=true;
-  clearTimeout(timer);
-  function reveal(){
-    el('countdown').hidden=true;
-    el('reveal').hidden=false;
-    document.body.classList.add('live');
-    document.title='Happy New Year! | Ellaheart Empire × Ember & Elm';
+  const TARGET = new Date("2027-01-01T00:00:00+01:00");
+  const SITE_URL = "shoe.html";
+
+  const $ = id => document.getElementById(id);
+  $("when").textContent = "Opens " + TARGET.toLocaleString("en-GB", {
+    weekday:"long", day:"numeric", month:"long", year:"numeric",
+    hour:"2-digit", minute:"2-digit", timeZone:"Africa/Lagos"
+  }) + " (West Africa Time)";
+  const deadline = location.hash === '#rehearsal-2027' && Date.now()<TARGET ? Date.now()+3000 : +TARGET;
+  let timer;
+
+  function pad(n){ return String(n).padStart(2, "0"); }
+
+  function tick(){
+    const diff = deadline - Date.now();
+    if (diff <= 0) {
+      $("countdown").classList.add("hide");
+      if ($("party").open) return;
+      startReveal();
+      clearInterval(timer);
+      return;
+    }
+    const secs = Math.ceil(diff / 1000);
+    $("d").textContent = Math.floor(secs / 86400);
+    $("h").textContent = pad(Math.floor((secs % 86400) / 3600));
+    $("m").textContent = pad(Math.floor((secs % 3600) / 60));
+    $("s").textContent = pad(secs % 60);
+  }
+
+  timer = setInterval(tick, 1000);
+  tick();
+  document.addEventListener("visibilitychange",tick);
+  function startReveal(){
+    const root=$("partyHost").attachShadow({mode:"open"});
+    root.append($("partyDesign").content.cloneNode(true));
+    const el=id=>root.getElementById(id);
+    el("siteLink").href=SITE_URL;
+    $("party").oncancel=e=>e.preventDefault();
+    $("party").showModal();
+    document.title="Happy New Year! | Ellaheart Empire × Ember & Elm";
+    const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(still)return;
     const foil=[['#ffeabc','#d9a353','#603411'],['#ffa5ac','#b14061','#430e2c'],['#fbebff','#b586a8','#49233e']];
     for(let i=0;i<10;i++){
@@ -120,25 +255,6 @@ function celebrate(){
       b.style.cssText=edge+':'+offset+(innerWidth<680?'px':'%')+';--light:'+light+';--mid:'+mid+';--dark:'+dark+';--duration:'+(13+i%4)+'s;--delay:'+(-i*2.65)+'s';
       el('balloons').append(b);
     }
-  }
-  if(still||el('d').textContent==='--')reveal();
-  else {el('countdown').classList.add('out');setTimeout(reveal,500)}
-}
-function tick(){
-  clearTimeout(timer);
-  if(launched)return;
-  const left=deadline-Date.now();
-  if(left<=0){celebrate();return}
-  const secs=Math.ceil(left/1000);
-  const values=[Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60];
-  ['d','h','m','s'].forEach((key,i)=>el(key).textContent=String(values[i]).padStart(2,'0'));
-  timer=setTimeout(tick,left%1000||1000);
-}
-tick();
-window.addEventListener('pageshow',tick);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-</script>
-<script>
 const sky=el('sky'),ctx=sky.getContext('2d');
 let w,h,last=0;
 const colors=['#ffda85','#fff1d4','#ef7696','#cda1ef','#efaf48'];
@@ -178,5 +294,7 @@ function draw(ms){
 }
 resize();window.addEventListener('resize',resize);
 if(!still)requestAnimationFrame(draw);
+
+  }
 </script>
 </body></html>
