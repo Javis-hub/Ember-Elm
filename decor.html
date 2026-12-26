@@ -1,687 +1,937 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ember &amp; Elm</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          plum: '#8E4585',
-          pop: '#ef8ae3'
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember &amp; Elm | Home Decor &amp; Fragrance</title>
+
+  <!-- Google Fonts: Syne (Display) & DM Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            stone: {50:'#FAF3F9',100:'#F3E5F0',200:'#E8D2E3',300:'#D3B1CC',400:'#B889AE',500:'#825276',600:'#704064',700:'#603457',800:'#512849',900:'#46203E',950:'#32162D'},
+            whatsapp: '#78436F',
+            'whatsapp-hover': '#67365E',
+            gold: '#E5CDE1',
+            honeycomb: '#A86A9E',
+            cream: '#F8EFF6',
+          },
         },
-        fontFamily: {
-          sans: ['Poppins', 'system-ui', 'sans-serif'],
-          display: ['Poppins', 'system-ui', 'sans-serif']
-        }
-      }
+      },
+    };
+  </script>
+
+  <style>
+    ::selection { background-color: #512849; color: #ffffff; }
+    ::-moz-selection { background-color: #512849; color: #ffffff; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .announce-viewport { height: 36px; overflow: hidden; position: relative; }
+    .announce-track { display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .announce-item { height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    details[open] summary svg { transform: rotate(180deg); }
+    details summary::-webkit-details-marker { display: none; }
+
+    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .typing-cursor { display: inline-block; width: 3px; height: 0.9em; background-color: #512849; margin-left: 4px; vertical-align: middle; animation: blinkCursor 0.8s infinite; }
+
+    .zoom-active { transform: scale(2); cursor: zoom-out; }
+
+    @keyframes floatBlob1 { 0%, 100% { transform: translate(0px, 0px) scale(1); } 50% { transform: translate(40px, -30px) scale(1.12); } }
+    @keyframes floatBlob2 { 0%, 100% { transform: translate(0px, 0px) scale(1.05); } 50% { transform: translate(-35px, 35px) scale(0.95); } }
+    @keyframes floatBlob3 { 0%, 100% { transform: translate(0px, 0px) scale(0.95); } 50% { transform: translate(25px, 30px) scale(1.1); } }
+    .blob-1 { animation: floatBlob1 6s ease-in-out infinite; }
+    .blob-2 { animation: floatBlob2 7s ease-in-out infinite; }
+    .blob-3 { animation: floatBlob3 5.5s ease-in-out infinite; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Smooth slider track for autoplay & color-search slide-in (mobile zoom fix) */
+    .card-slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-  };
-</script>
-<style>
-  :root { --ease: cubic-bezier(.16,1,.3,1); }
-  body { background:#8E4585; color:#ffffff; -webkit-font-smoothing:antialiased; font-family: Poppins, system-ui, sans-serif; }
-  button, input, select, textarea { font-family: inherit; }
-  ::selection { background:#ffffff; color:#8E4585; }
-
-  /* Apple-style motion: soft rise, blur clears as the item enters */
-  .reveal { opacity:0; transform: translateY(44px); filter: blur(10px);
-    transition: opacity .2s var(--ease), transform .2s var(--ease), filter .2s var(--ease); }
-  .reveal.in { opacity:1; transform:none; filter:none; }
-  .hero-in { animation: rise .5s var(--ease) both; animation-delay: var(--d, 0ms); }
-  @keyframes rise { from { opacity:0; transform: translateY(28px); filter: blur(12px); } to { opacity:1; transform:none; filter:none; } }
-
-  /* Buttons: gentle lift on hover, slight press on tap */
-  .btn { transition: transform .2s var(--ease), background-color .2s, color .2s, box-shadow .2s var(--ease); }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -16px rgba(0,0,0,.45); }
-  .btn:active { transform: scale(.97); }
-
-  /* Cards: lift on hover once they are on screen */
-  .card.in { transition: transform .2s var(--ease), box-shadow .2s var(--ease), opacity .2s var(--ease), filter .2s var(--ease); }
-  .card.in:hover { transform: translateY(-8px); box-shadow: 0 40px 70px -35px rgba(40,0,40,.7); }
-  .track { scroll-snap-type:x mandatory; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .track::-webkit-scrollbar { display:none; }
-  .track > * { flex:0 0 100%; min-width:0; scroll-snap-align:start; }
-  .track img { transition: transform .2s var(--ease); }
-  .card:hover .track img { transform: scale(1.04); }
-  .dot { transition: width .2s var(--ease), background-color .2s; }
-
-  .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .no-scrollbar { scrollbar-width:none; -ms-overflow-style:none; }
-  .no-scrollbar::-webkit-scrollbar { display:none; }
-  section[id] { scroll-margin-top: 90px; }
-
-  .spin { width:28px; height:28px; border:3px solid rgba(255,255,255,.3); border-top-color:#ffffff; border-radius:9999px; animation: spin .9s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .bar { animation: loadbar 1.2s ease-in-out infinite; }
-  @keyframes loadbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
-
-  /* Popup: pink, square corners, same layout as the shoe page */
-  #modalBox { background:#ef8ae3; color:#000; }
-  #modalBox * { color:#000; border-color:#000; }
-  #modalBox, #modalBox * { font-weight:700 !important; }
-  #modalBox .modal-size.is-on { background:#ffffff; color:#8E4585; }
-  #modalBox #modalAdd { background:#8E4585; color:#ffffff; }
-  #modalBox #modalAdd:hover { background:#7a3a71; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
-    .reveal { opacity:1; transform:none; filter:none; }
-  }
+    .card-slide {
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+      height: 100%;
+      flex: 0 0 100%;
+      overflow: hidden;
+    }
+    .card-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  body.bg-cream { background:#8E4585; color:white; }
+#top h1,#top p,#collection > div:first-child h2,#collection > div:first-child p,#noResults { color:white; }
+#top a[data-switch] {color:white;border-color:#E8D2E3;}
+#about,#faq,#contact,footer {background:#8E4585;color:white;}
+#about h2,#about p,#about a,#faq h2,#faq summary,#faq p,#faq span,#contact h2,#contact p,footer p,footer a {color:white;}
+#faq .tiktok-embed {min-width:0!important;}
+#collection article {color:#46203E;}
 </style>
 </head>
-<body class="antialiased">
+<body class="bg-cream text-stone-900 font-sans antialiased">
 
-<!-- Header -->
-<header class="fixed inset-x-0 top-0 z-50 nav-blur bg-plum/80 border-b border-white/15 transition-colors duration-200" id="header">
-  <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
-    <a href="decor.html" class="font-bold text-lg tracking-[.2em] uppercase" id="logo">Ember &amp; Elm</a>
-    <nav class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest">
-      <a href="shoe.html" class="hover:opacity-70 transition-opacity duration-200">Shoes</a>
-      <a href="decor.html" class="hover:opacity-70 transition-opacity duration-200">Home Decor</a>
-      <a href="#about" class="hover:opacity-70 transition-opacity duration-200">About</a>
-      <a href="#contact" class="hover:opacity-70 transition-opacity duration-200">Contact</a>
+  <!-- Full-Screen Floating Blob Loader -->
+  <div
+    id="pageLoader"
+    class="fixed inset-0 z-[100] bg-stone-950 flex items-center justify-center overflow-hidden transition-opacity duration-200"
+  >
+    <div class="blob-1 absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gold/65 blur-3xl"></div>
+    <div class="blob-2 absolute -bottom-20 -right-12 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-honeycomb/60 blur-3xl"></div>
+    <div class="blob-3 absolute top-1/3 left-1/3 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-stone-900/90 blur-2xl"></div>
+
+    <div class="relative z-10 text-center px-6">
+      <p id="loaderTitle" class="font-display font-extrabold text-3xl sm:text-5xl tracking-wider uppercase text-white drop-shadow-lg">
+        ember &amp; elm
+      </p>
+      <p id="loaderSubtitle" class="text-gold text-xs sm:text-sm uppercase tracking-[0.25em] mt-2 font-semibold">
+        Home Decor &amp; Candles
+      </p>
+      <div class="mt-5 flex items-center justify-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-gold animate-bounce"></span>
+        <span class="w-2 h-2 rounded-full bg-honeycomb animate-bounce [animation-delay:150ms]"></span>
+        <span class="w-2 h-2 rounded-full bg-white animate-bounce [animation-delay:300ms]"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sliding-Up Announcement Bar -->
+  <div class="bg-stone-900 text-stone-100 text-xs sm:text-sm font-medium border-b border-stone-800">
+    <div class="announce-viewport max-w-7xl mx-auto px-4">
+      <div id="announceTrack" class="announce-track">
+        <div class="announce-item tracking-wide">
+          <span class="text-gold mr-2">●</span> Hand-poured scented candles &amp; luxury reed diffusers
+        </div>
+        <div class="announce-item tracking-wide">
+          <span class="text-gold mr-2">●</span> Gift sets available — message us on WhatsApp to customize
+        </div>
+        <div class="announce-item tracking-wide">
+          <span class="text-gold mr-2">●</span> Need fresh kicks? Switch to our Sneakers Catalogue
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display font-extrabold text-sm sm:text-base tracking-wider uppercase text-stone-900">
+        Ember &amp; Elm
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-stone-700">
+          <a href="#collection" class="hover:text-stone-900 transition-colors">Collection</a>
+          <a href="#about" class="hover:text-stone-900 transition-colors">About</a>
+          <a href="#faq" class="hover:text-stone-900 transition-colors">FAQ</a>
+          <a href="#contact" class="hover:text-stone-900 transition-colors">Contact</a>
+          <button type="button" onclick="openPaymentModal()" class="hover:text-stone-900 transition-colors">
+            Payment Info
+          </button>
+          <a
+            href="shoe.html"
+            data-switch="Sneakers"
+            class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition-colors"
+          >
+            Sneakers
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </nav>
+
+        <a
+          href="https://wa.me/2347056696231"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm px-4 py-2 rounded-full transition-colors"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/>
+          </svg>
+          WhatsApp
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden w-10 h-10 rounded-full border border-stone-300 flex items-center justify-center text-stone-900 hover:bg-stone-100"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-cream px-4 py-4 flex-col gap-3">
+      <a href="shoe.html" data-switch="Sneakers" class="inline-flex items-center justify-center gap-1.5 bg-stone-900 text-white font-semibold text-sm px-4 py-2.5 rounded-full">
+        Switch to Sneakers Catalogue
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
+      <a href="#collection" class="mobile-nav-link block py-2 text-sm font-semibold text-stone-900">Collection</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-sm font-semibold text-stone-900">About</a>
+      <a href="#faq" class="mobile-nav-link block py-2 text-sm font-semibold text-stone-900">FAQ</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-sm font-semibold text-stone-900">Contact</a>
+      <button type="button" onclick="openPaymentModal(); toggleMobileMenu(true);" class="text-left block py-2 text-sm font-semibold text-stone-900">Payment Info</button>
+      <a href="https://wa.me/2347056696231" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm px-4 py-2.5 rounded-full">Chat on WhatsApp</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a id="waHeader" href="#" target="_blank" rel="noopener" class="btn hidden sm:inline-block rounded-full border border-white/70 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white hover:text-plum">WhatsApp</a>
-      <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="md:hidden rounded-full border border-white/70 px-4 py-2 text-xs uppercase tracking-widest">Menu</button>
-    </div>
-  </div>
-  <div id="mobileNav" class="md:hidden hidden border-t border-white/15 bg-plum">
-    <div class="flex flex-col px-5 py-4 gap-4 text-sm uppercase tracking-widest">
-      <a href="shoe.html" class="mobile-link">Shoes</a>
-      <a href="decor.html" class="mobile-link">Home Decor</a>
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#contact" class="mobile-link">Contact</a>
-    </div>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-  <!-- Hero -->
-  <section class="relative min-h-screen flex items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,.14),transparent_60%)]"></div>
-    <div class="relative max-w-3xl">
-      <p class="hero-in text-xs tracking-[.4em] uppercase mb-6" style="--d:0ms">Home Decor</p>
-      <h1 class="hero-in font-bold text-5xl sm:text-7xl leading-tight" style="--d:60ms" id="heroTitle">Ember &amp; Elm</h1>
-      <p class="hero-in mt-6 text-white/90 text-base sm:text-lg max-w-xl mx-auto leading-relaxed" style="--d:120ms" id="heroText">Browse the pieces, check the price and size, then order on WhatsApp in one tap.</p>
-      <div class="hero-in mt-10 flex flex-col sm:flex-row gap-4 justify-center" style="--d:180ms">
-        <a href="#collection" class="btn rounded-full bg-white text-plum px-8 py-4 font-semibold uppercase tracking-widest text-sm">Explore Collection</a>
-        <a id="waHero" href="#" target="_blank" rel="noopener" class="btn rounded-full border border-white/70 px-8 py-4 font-semibold uppercase tracking-widest text-sm hover:bg-white hover:text-plum">Chat on WhatsApp</a>
+  <!-- Hero Section -->
+  <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-20 sm:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+      <div class="text-center lg:text-left reveal">
+        <span class="inline-block border border-gold/60 bg-gold/10 text-stone-800 text-xs font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-5">
+          Home Decor &amp; Fragrance
+        </span>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase text-stone-900 leading-[1.08] min-h-[1.2em]">
+          <span id="typingText"></span><span class="typing-cursor" aria-hidden="true"></span>
+        </h1>
+
+        <p class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto lg:mx-0 mt-5 leading-relaxed">
+          Elevate your space with scented soy candles, long-lasting reed diffusers, room sprays, ceramic vases, and minimalist decor pieces—delivered right to your door.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <a href="#collection" class="px-6 py-3 rounded-full bg-stone-900 text-white font-semibold text-sm hover:bg-stone-800 transition-colors">
+            Explore Collection
+          </a>
+          <a
+            href="shoe.html"
+            data-switch="Sneakers"
+            class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-stone-300 text-stone-900 font-semibold text-sm hover:border-stone-900 transition-colors"
+          >
+            Shop Sneakers
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <p class="text-xs sm:text-sm text-stone-500 font-medium mt-6">
+          Candles, Diffusers, Room Sprays, Vases &amp; Trays — starting from ₦6,500.
+        </p>
+      </div>
+
+      <!-- Right: 4-Image Grid from decor-hero/ folder -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal" style="transition-delay: 120ms;">
+        <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
+          <img src="decor-hero/1.jpg" alt="Ember &amp; Elm scented candle 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
+          <img src="decor-hero/2.jpg" alt="Ember &amp; Elm reed diffuser 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
+          <img src="decor-hero/3.jpg" alt="Ember &amp; Elm home decor 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
+          <img src="decor-hero/4.jpg" alt="Ember &amp; Elm ceramic vase 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Collection -->
-  <section id="collection" class="mx-auto max-w-6xl px-5 py-20">
-    <div class="reveal text-center mb-12">
-      <p class="text-xs tracking-[.4em] uppercase mb-3">Shop</p>
-      <h2 class="text-4xl sm:text-5xl font-bold" id="collectionTitle">Our pieces</h2>
-      <p class="mt-4 text-sm text-white/85">Swipe a card for more photos. Tap a piece to see its details.</p>
-    </div>
-    <div class="reveal max-w-md mx-auto mb-6">
-      <label for="search" class="sr-only">Search pieces by name, category or brand</label>
-      <input id="search" type="search" placeholder="Search by name"
-        class="w-full rounded-full bg-transparent border border-white/70 px-6 py-3 text-white placeholder-white/70 outline-none focus:border-white focus:ring-2 focus:ring-white/40 transition-all duration-200">
-      <p id="resultCount" class="mt-3 text-center text-sm text-white/85"></p>
-    </div>
-    <div id="tabs" class="reveal flex justify-center gap-3 overflow-x-auto pb-2 mb-12 no-scrollbar"></div>
-    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-    <p id="noResults" class="hidden text-center text-white/85 mt-12">No pieces match your search.</p>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="mx-auto max-w-3xl px-5 py-20 text-center">
-    <div class="reveal">
-      <p class="text-xs tracking-[.4em] uppercase mb-3">About</p>
-      <h2 class="text-4xl font-bold mb-6">Her story</h2>
-      <p class="text-white/90 leading-relaxed" id="aboutText">This is placeholder text. Replace it with her story, what she makes and why.</p>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="mx-auto max-w-3xl px-5 py-20 text-center">
-    <div class="reveal rounded-3xl border border-white/30 bg-white/10 p-10">
-      <p class="text-xs tracking-[.4em] uppercase mb-3">Contact</p>
-      <h2 class="text-3xl font-bold mb-4">Order or ask a question</h2>
-      <p class="text-white/90 mb-2">Message on WhatsApp or call:</p>
-      <p class="font-semibold tracking-wider mb-8" id="phoneText">+234 705 669 6231</p>
-      <a id="waContact" href="#" target="_blank" rel="noopener" class="btn inline-block rounded-full bg-white text-plum px-8 py-4 font-semibold uppercase tracking-widest text-sm">Chat on WhatsApp</a>
-    </div>
-  </section>
-</main>
-
-<footer class="border-t border-white/15 py-10 text-center text-xs tracking-widest text-white/85">
-  <p>&copy; 2026 <span id="footerName">Ember &amp; Elm</span></p>
-  <a href="#top" class="inline-block mt-3 hover:opacity-70 transition-opacity duration-200">Back to top</a>
-</footer>
-
-<!-- Page loader: shows when moving between the shoes and decor pages -->
-<div id="pageLoader" class="fixed inset-0 z-[110] flex flex-col items-center justify-center gap-6 bg-black px-6 text-center transition-opacity duration-200 opacity-100 pointer-events-none">
-  <p class="font-bold text-2xl sm:text-3xl tracking-[.25em] text-white">EMBER &amp; ELM x ELLAHEART EMPIRE</p>
-  <div class="w-40 h-px bg-white/25 overflow-hidden"><div class="bar h-full w-1/2 bg-white"></div></div>
-</div>
-
-<!-- Floating cart button -->
-<button id="floatCart" type="button" aria-label="Open your cart" class="fixed bottom-24 right-5 z-[85] flex items-center gap-2 rounded-full bg-white text-plum px-5 py-3 font-bold uppercase tracking-widest text-xs shadow-[0_18px_40px_-12px_rgba(0,0,0,.45)] hover:bg-pop hover:text-black transition-all duration-200">
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-  Cart <span id="cartBadge" class="rounded-full bg-plum text-white px-2 py-0.5 text-[10px]">0</span>
-</button>
-
-<!-- Toast: confirms each add to cart -->
-<div id="toast" class="fixed left-1/2 bottom-24 z-[95] -translate-x-1/2 max-w-[90vw] rounded-full bg-white text-plum px-5 py-3 text-xs font-semibold tracking-wider opacity-0 translate-y-3 pointer-events-none transition-all duration-200"></div>
-
-<!-- Piece popup: photos, zoom, details, option, number of items and add to cart -->
-<div id="productModal" class="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Piece details">
-  <div id="modalBox" class="relative w-full sm:max-w-5xl max-h-[92vh] overflow-y-auto border border-black/30 translate-y-full sm:translate-y-6 sm:opacity-0 transition-all duration-200 ease-out" style="transition-timing-function: var(--ease)">
-    <div class="sticky top-0 z-10 h-0">
-      <button id="modalClose" type="button" aria-label="Close" class="absolute top-8 right-4 z-10 rounded-full border border-black bg-white w-10 h-10 text-black text-xl hover:bg-plum hover:text-white transition-colors duration-200">&times;</button>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 [&>*]:min-w-0">
-      <div>
-        <div class="relative aspect-[4/5] overflow-hidden bg-black">
-          <img id="modalBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 pointer-events-none">
-          <img id="modalImg" src="" alt="" class="relative w-full h-full object-contain cursor-zoom-in">
-          <button id="modalPrev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-white hover:text-plum transition-colors duration-200">&lsaquo;</button>
-          <button id="modalNext" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-white hover:text-plum transition-colors duration-200">&rsaquo;</button>
-          <span id="modalCount" class="absolute bottom-3 left-3 rounded-full bg-black/70 text-white px-2.5 py-1 text-xs font-bold">1 / 1</span>
+  <!-- Main Catalogue Section -->
+  <main id="collection" class="max-w-7xl mx-auto px-3 sm:px-6 py-12 border-t border-stone-200">
+    <div class="flex flex-col gap-4 mb-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900">Our collection</h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            Images autoplay automatically. Tap, swipe, or search a color or scent to jump straight to it.
+          </p>
         </div>
-        <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar mt-2"></div>
-        <p class="mt-2 text-center text-[11px]">Tap the photo to zoom</p>
+
+        <div class="relative w-full sm:w-72">
+          <svg class="w-4 h-4 text-stone-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search candles, scents, color..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-stone-300 bg-white text-stone-900 placeholder-stone-500 text-sm focus:outline-none focus:border-stone-900 transition-colors" />
+        </div>
       </div>
-      <div class="p-6 sm:p-8">
-        <p id="modalBrand" class="text-[10px] tracking-[.3em] uppercase"></p>
-        <h3 id="modalName" class="text-4xl font-bold mt-1"></h3>
-        <p id="modalPrice" class="text-2xl font-bold mt-2 pb-4 border-b border-dashed border-black/30"></p>
-        <div class="mt-4 pb-4 border-b border-dashed border-black/30">
-          <p class="text-xs uppercase tracking-widest mb-3">Option</p>
-          <div id="modalOpts" class="flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar"></div>
-        </div>
-        <div class="mt-4 pb-4 border-b border-dashed border-black/30 flex items-center justify-between">
-          <p class="text-xs uppercase tracking-widest">Number of items</p>
-          <div class="flex items-center gap-3">
-            <button id="modalMinus" type="button" aria-label="Fewer" class="w-9 h-9 rounded-full border border-black text-lg hover:bg-black hover:text-pop transition-colors duration-200">&minus;</button>
-            <span id="modalQty" class="w-6 text-center font-bold">1</span>
-            <button id="modalPlus" type="button" aria-label="More" class="w-9 h-9 rounded-full border border-black text-lg hover:bg-black hover:text-pop transition-colors duration-200">+</button>
+
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <p id="resultsCount" class="text-xs font-medium text-stone-500">Showing all 12 items</p>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+    <p id="noResults" class="hidden text-center text-stone-500 py-16 text-sm">No items match your current filters.</p>
+  </main>
+
+  <!-- About Section -->
+  <section id="about" class="border-t border-stone-200 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900">About Ember &amp; Elm</h2>
+      <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-5">
+        Ember &amp; Elm is our home fragrance and decor collection—curated to make your bedroom, living room, or workspace smell calm and feel intentional.
+      </p>
+      <p class="text-stone-600 text-sm sm:text-base leading-relaxed mt-4">
+        Every candle, diffuser, and decor piece can be ordered individually or bundled as a gift box. Looking for footwear? Visit our
+        <a href="shoe.html" data-switch="Sneakers" class="font-semibold text-stone-900 underline underline-offset-4 hover:text-gold transition-colors">Sneaker Catalogue</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ & TikTok Section -->
+  <section id="faq" class="border-t border-stone-200 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-stone-500">Got Questions?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900 mt-1 mb-6">Frequently Asked Questions</h2>
+          <div class="divide-y divide-stone-200 border-t border-b border-stone-200">
+            <details class="group py-4" open>
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
+                <span>How long do the scented candles burn?</span>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Our standard soy-wax jar candles burn cleanly for 35–45 hours. Trim the wick to 0.5cm before each lighting for the best scent throw.</p>
+            </details>
+            <details class="group py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
+                <span>Can I order a custom gift box?</span>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Yes! Add the items you want to your cart and add a gift note at checkout, or message us directly on WhatsApp.</p>
+            </details>
+            <details class="group py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
+                <span>How long do reed diffusers last?</span>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Typically 8–12 weeks depending on room airflow. Flip the reeds once a week for a fresh burst of fragrance.</p>
+            </details>
+            <details class="group py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
+                <span>Do you offer nationwide delivery?</span>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Yes, we pack fragile glass and ceramic items securely and dispatch nationwide.</p>
+            </details>
           </div>
         </div>
-        <div class="sticky bottom-0 sm:static bg-pop pt-3 pb-4 sm:pt-0 sm:pb-0 mt-4 sm:mt-6">
-          <button id="modalAdd" type="button" class="btn w-full rounded-full py-3 font-bold uppercase tracking-widest text-xs">Add to cart</button>
-          <a id="modalWa" href="#" target="_blank" rel="noopener" class="btn mt-3 w-full inline-flex items-center justify-center gap-2 rounded-full bg-green-500 py-3 font-bold uppercase tracking-widest text-xs hover:bg-green-400"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.8 2.8 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg><span>Order on WhatsApp</span></a>
+
+        <div class="w-full">
+          <span class="text-xs font-semibold uppercase tracking-widest text-stone-500">Watch Us</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900 mt-1 mb-6">On TikTok</h2>
+          <div class="w-full rounded-2xl bg-white border border-stone-200 p-3 sm:p-4 overflow-hidden">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ember_elm.ng" data-unique-id="ember_elm.ng" data-embed-type="creator" style="max-width: 780px; min-width: 288px; margin: 0 auto;">
+              <section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@ember_elm.ng?refer=creator_embed">@ember_elm.ng</a></section>
+            </blockquote>
+            <script async src="https://www.tiktok.com/embed.js"></script>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- Cart page: opens from the floating cart button -->
-<section id="cartView" aria-label="Your cart" class="fixed inset-0 z-[88] bg-plum text-white flex flex-col translate-y-full transition-transform duration-200 ease-out">
-  <div class="flex items-center justify-between px-5 h-16 border-b border-white/20">
-    <h2 class="text-2xl font-bold">Your cart</h2>
-    <button id="cartClose" type="button" class="rounded-full border border-white/70 px-4 py-2 text-xs uppercase tracking-widest hover:bg-white hover:text-plum transition-colors duration-200">Back to shop</button>
-  </div>
-  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3 w-full max-w-2xl mx-auto"></div>
-  <div class="border-t border-white/20 p-5 w-full max-w-2xl mx-auto">
-    <div class="flex justify-between text-sm"><span>Total items</span><span id="cartTotalItems">0</span></div>
-    <div class="flex justify-between text-xl font-bold mt-2"><span>Total amount</span><span id="cartTotal">₦0</span></div>
-    <button id="cartClear" type="button" class="mt-3 w-full rounded-full border border-white/70 py-3 font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-plum transition-colors duration-200">Clear all</button>
-    <button id="cartSend" type="button" class="btn mt-5 w-full rounded-full bg-green-500 text-black py-3 font-bold uppercase tracking-widest text-xs hover:bg-green-400 disabled:opacity-40">Send order on WhatsApp</button>
-  </div>
-</section>
-
-<!-- Lightbox -->
-<div id="lightbox" class="fixed inset-0 z-[90] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <img id="lbImg" src="" alt="" class="max-h-[85vh] max-w-full object-contain scale-95 transition-transform duration-200 ease-out">
-  <button id="lbClose" aria-label="Close photo" class="absolute top-5 right-5 rounded-full border border-white/70 w-11 h-11 text-white text-xl hover:bg-white hover:text-plum transition-colors duration-200">&times;</button>
-</div>
-
-<script>
-  // ============ EDIT THESE ============
-  const CONFIG = {
-    brandName: "Ember & Elm",
-    collectionTitle: "Our pieces",
-    heroText: "Browse the pieces, check the price and size, then order on WhatsApp in one tap.",
-    whatsapp: "2347056696231",
-    phone: "+234 705 669 6231",
-    about: "This is placeholder text. Replace it with her story, what she makes and why."
-  };
-
-  // Each piece: name, category, brand, price, options (sizes), and a list of photo links.
-  // Categories must match the names in CATEGORIES below.
-  const art = label => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E4585"/><stop offset=".55" stop-color="#ef8ae3"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><text x="50%" y="50%" text-anchor="middle" font-family="Georgia,serif" font-size="60" fill="#0a0a0a" opacity=".8">${label}</text></svg>`
-  );
-
-  const PRODUCTS = [
-    { name: "Vase One",     category: "Home Decor", brand: "EMBER & ELM", price: "₦00,000", sizes: ["Small","Large"], photos: [art("Piece 1"), art("Piece 2")] },
-    { name: "Throw Pillow", category: "Home Decor", brand: "EMBER & ELM", price: "₦00,000", sizes: ["Standard","Large"], photos: [art("Piece 3"), art("Piece 4"), art("Piece 5")] },
-    { name: "Candle Set",   category: "Candles",    brand: "EMBER & ELM", price: "₦00,000", sizes: ["Set of 2","Set of 3"], photos: [art("Piece 6"), art("Piece 7")] },
-    { name: "Wall Art",     category: "Home Decor", brand: "EMBER & ELM", price: "₦00,000", sizes: ["Small","Large"], photos: [art("Piece 8"), art("Piece 9")] },
-    { name: "Table Lamp",   category: "Home Decor", brand: "EMBER & ELM", price: "₦00,000", sizes: ["Standard"], photos: [art("Piece 10"), art("Piece 11")] },
-    { name: "Area Rug",     category: "Home Decor", brand: "EMBER & ELM", price: "₦00,000", sizes: ["Small","Large"], photos: [art("Piece 12"), art("Piece 13")] }
-  ];
-
-  // Tabs. "All" shows everything. Add a product with category "Diffusers" to fill that tab.
-  const CATEGORIES = ["All", "Home Decor", "Candles", "Diffusers"];
-
-  // ============ HELPERS ============
-  const $  = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const pad = n => String(n).padStart(2, "0");
-  const waLink = text => `https://wa.me/${CONFIG.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
-  const priceValue = p => Number(p.price.replace(/\D/g, "")) || 0;
-  const money = n => "₦" + n.toLocaleString("en-US");
-  // Full web address of a photo, for the WhatsApp message. Placeholder art (data: links) is skipped.
-  const photoLine = src => (src.startsWith("data:") ? "" : "\n" + new URL(src, location.href).href);
-  const photoPart = src => (src.startsWith("data:") ? "" : ` (photo: ${new URL(src, location.href).href})`);
-
-  // ============ TEXT & LINKS FROM CONFIG ============
-  $("#logo").textContent = CONFIG.brandName;
-  $("#heroTitle").textContent = CONFIG.brandName;
-  $("#heroText").textContent = CONFIG.heroText;
-  $("#collectionTitle").textContent = CONFIG.collectionTitle;
-  $("#footerName").textContent = CONFIG.brandName;
-  $("#aboutText").textContent = CONFIG.about;
-  $("#phoneText").textContent = CONFIG.phone;
-  ["#waHeader", "#waHero", "#waContact"].forEach(id => $(id).href = waLink("Hi, I'd like to know more about your home decor."));
-
-  // ============ PRODUCT GRID ============
-  const grid = $("#grid");
-  grid.innerHTML = PRODUCTS.map((p, i) => `
-    <article data-i="${i}" class="card reveal rounded-3xl border border-white/30 bg-white/10 overflow-hidden">
-      <div class="relative group">
-        <div class="track flex aspect-[4/5] bg-black" data-track>
-          ${p.photos.map((src, j) => `<img src="${src}" alt="${p.name} photo ${j + 1}" class="w-full h-full object-cover cursor-pointer" loading="lazy">`).join("")}
-        </div>
-        ${p.photos.length > 1 ? `
-        <button class="prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200" aria-label="Previous photo">&lsaquo;</button>
-        <button class="next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200" aria-label="Next photo">&rsaquo;</button>
-        <div class="absolute bottom-3 inset-x-0 flex justify-center gap-2">
-          ${p.photos.map((_, j) => `<span class="dot h-2 rounded-full ${j === 0 ? "w-6 bg-white" : "w-2 bg-white/40"}"></span>`).join("")}
-        </div>` : ""}
+  <!-- Contact Section -->
+  <section id="contact" class="border-t border-stone-200 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-stone-900">Contact</h2>
+      <p class="text-stone-600 text-sm sm:text-base mt-4">Ready to order, or want scent recommendations? Message us on WhatsApp.</p>
+      <p id="contactPhoneText" class="font-display font-bold text-xl sm:text-2xl text-stone-900 mt-4 tracking-wide">+234 705 669 6231</p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="https://wa.me/2347056696231" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm px-6 py-3 rounded-full transition-colors">Chat on WhatsApp</a>
+        <button type="button" onclick="openPaymentModal()" class="inline-flex items-center gap-2 border border-stone-300 hover:border-stone-900 text-stone-900 font-semibold text-sm px-6 py-3 rounded-full transition-colors bg-white">Payment &amp; Delivery Info</button>
       </div>
-      <div class="p-6">
-        <p class="text-[10px] tracking-[.3em] uppercase text-white/85">${p.brand}</p>
-        <h3 class="text-2xl font-bold mt-1">${p.name}</h3>
-        <div class="flex items-center justify-between mt-3 text-sm">
-          <span class="font-semibold">${p.price}</span>
-          <span class="text-white/85">${p.sizes.join(" · ")}</span>
-        </div>
-        <button type="button" class="view-btn btn mt-5 w-full rounded-full bg-white text-plum py-3 font-semibold text-sm">View Details</button>
-        <a href="${waLink(`Hi, I'd like to order the ${p.name} (${p.price}).${photoLine(p.photos[0])}`)}" target="_blank" rel="noopener"
-           class="btn mt-3 block text-center rounded-full bg-green-500 text-black py-3 font-semibold uppercase tracking-widest text-xs hover:bg-green-400">Order on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-cream pb-20 sm:pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-600 reveal">
+      <p>© 2026 Ember &amp; Elm</p>
+      <div class="flex items-center gap-6">
+        <a href="shoe.html" data-switch="Sneakers" class="inline-flex items-center gap-1 font-semibold text-stone-900 hover:underline">
+          Sneakers
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+        <a href="#top" class="font-semibold text-stone-900 hover:underline">Back to top ↑</a>
       </div>
-    </article>
-  `).join("");
+    </div>
+  </footer>
 
-  // ============ CAROUSELS & LIGHTBOX ============
-  const lb = $("#lightbox"), lbImg = $("#lbImg");
+  <!-- Floating Cart Button -->
+  <button id="floatingCartBtn" type="button" aria-label="Open shopping cart" class="fixed bottom-20 right-5 z-40 inline-flex items-center gap-2.5 bg-stone-900 text-white px-5 py-3.5 rounded-full shadow-xl hover:bg-stone-800 transition-transform active:scale-95">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+    <span class="font-semibold text-sm">Cart</span>
+    <span id="cartBadge" class="bg-gold text-stone-950 text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+  </button>
 
-  function openLightbox(src, alt) {
-    lbImg.src = src; lbImg.alt = alt;
-    lb.classList.remove("opacity-0", "pointer-events-none");
-    lb.classList.add("opacity-100");
-    requestAnimationFrame(() => lbImg.classList.replace("scale-95", "scale-100"));
-    document.body.style.overflow = "hidden";
-  }
-  function closeLightbox() {
-    lb.classList.add("opacity-0", "pointer-events-none");
-    lb.classList.remove("opacity-100");
-    lbImg.classList.replace("scale-100", "scale-95");
-    document.body.style.overflow = "";
-  }
+  <!-- Cart Overlay -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-cream text-stone-900 flex-col" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="border-b border-stone-200 px-4 sm:px-6 h-16 flex items-center justify-between max-w-4xl w-full mx-auto shrink-0">
+      <h2 class="font-display font-bold text-xl sm:text-2xl text-stone-900">Your Cart (<span id="cartHeaderCount">0</span>)</h2>
+      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-10 h-10 rounded-full border border-stone-300 flex items-center justify-center hover:bg-stone-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-6 max-w-4xl w-full mx-auto">
+      <div id="cartItemsContainer"></div>
+      <div id="deliveryFormWrapper" class="mt-8 pt-6 border-t border-stone-200 hidden">
+        <h3 class="font-display font-bold text-lg text-stone-900 mb-1">Delivery Details</h3>
+        <p class="text-xs text-stone-500 mb-4">Fill these in so your WhatsApp order is ready to process immediately.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="custName" type="text" placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          <input id="custPhone" type="tel" placeholder="Phone Number" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          <input id="custAddress" type="text" placeholder="City &amp; Delivery Address" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          <textarea id="custNote" rows="2" placeholder="Gift message or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900 resize-none"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-stone-200 bg-white px-4 sm:px-6 py-4 shrink-0">
+      <div class="max-w-4xl mx-auto flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-stone-600">Total</span>
+          <span id="cartTotal" class="font-display font-extrabold text-2xl text-stone-900">₦0</span>
+        </div>
+        <button id="checkoutWhatsappBtn" type="button" class="w-full py-3.5 px-6 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+          Order Cart on WhatsApp
+        </button>
+        <p class="text-xs text-stone-500 mt-1">item name auto-populates from your selection</p>
+      </div>
+    </div>
+  </div>
 
-  $$("#grid article").forEach(card => {
-    const track = $("[data-track]", card);
-    const dots = $$(".dot", card);
-    const total = track.children.length;
-    if (total < 2) return;
-
-    const step = dir => track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
-    $(".prev", card).addEventListener("click", () => step(-1));
-    $(".next", card).addEventListener("click", () => step(1));
-    dots.forEach((d, i) => d.addEventListener("click", () =>
-      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" })));
-
-    track.addEventListener("scroll", () => {
-      const active = Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth));
-      dots.forEach((d, i) => {
-        const on = i === active;
-        d.classList.toggle("w-6", on);
-        d.classList.toggle("bg-white", on);
-        d.classList.toggle("w-2", !on);
-        d.classList.toggle("bg-white/40", !on);
-      });
-    }, { passive: true });
-  });
-
-  $("#lbClose").addEventListener("click", closeLightbox);
-  lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
-
-  // ============ TABS & SEARCH ============
-  let activeCategory = "All";
-  const tabsEl = $("#tabs");
-
-  function renderTabs() {
-    tabsEl.innerHTML = CATEGORIES.map(c => {
-      const count = c === "All" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c).length;
-      const on = c === activeCategory;
-      return `<button class="tab btn shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-xs font-bold uppercase tracking-widest ${on ? "bg-white text-plum border-white" : "border-white/70 text-white hover:bg-white/15"}" data-cat="${c}">${c} <span class="opacity-70">${count}</span></button>`;
-    }).join("");
-    $$(".tab", tabsEl).forEach(b => b.addEventListener("click", () => {
-      activeCategory = b.dataset.cat;
-      renderTabs();
-      applyFilters();
-    }));
-  }
-
-  function applyFilters() {
-    // Each word must match the piece name, category or brand
-    const words = $("#search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    $$("#grid > article").forEach((card, i) => {
-      const p = PRODUCTS[i];
-      const catOk = activeCategory === "All" || p.category === activeCategory;
-      const fields = [p.name, p.category, p.brand].map(t => t.toLowerCase());
-      const match = catOk && words.every(w => fields.some(t => t.includes(w)));
-      card.classList.toggle("hidden", !match);
-      if (match) shown++;
-    });
-    $("#noResults").classList.toggle("hidden", shown > 0);
-    $("#resultCount").textContent = `Displaying ${shown} ${activeCategory === "All" ? "" : activeCategory + " "}pieces`;
-  }
-
-  $("#search").addEventListener("input", applyFilters);
-  renderTabs();
-  applyFilters();
-
-  // ============ MOBILE MENU ============
-  const menuBtn = $("#menuBtn"), mobileNav = $("#mobileNav");
-  menuBtn.addEventListener("click", () => {
-    const open = mobileNav.classList.toggle("hidden") === false;
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
-  $$(".mobile-link").forEach(a => a.addEventListener("click", () => {
-    mobileNav.classList.add("hidden");
-    menuBtn.setAttribute("aria-expanded", "false");
-  }));
-
-  // ============ HEADER SHADOW ON SCROLL ============
-  const header = $("#header");
-  const onScroll = () => header.classList.toggle("shadow-[0_10px_30px_-15px_rgba(0,0,0,.45)]", window.scrollY > 40);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // ============ REVEAL ON SCROLL ============
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach(el => io.observe(el));
-
-  // ============ CART ============
-  // Own storage keys, so the decor cart and the shoe cart stay separate
-  const CART_KEY = "decorCart", VIEW_KEY = "decorView";
-  let cart = [];   // each item: { i: product index, opt, qty }
-  try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { cart = []; }
-
-  function saveView(v) { try { localStorage.setItem(VIEW_KEY, JSON.stringify(v)); } catch (e) {} }
-
-  function showToast(msg) {
-    const t = $("#toast");
-    t.textContent = msg;
-    t.classList.remove("opacity-0", "translate-y-3");
-    t.classList.add("opacity-100", "translate-y-0");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => {
-      t.classList.remove("opacity-100", "translate-y-0");
-      t.classList.add("opacity-0", "translate-y-3");
-    }, 2600);
-  }
-
-  function addToCart(i, opt, qty) {
-    const found = cart.find(c => c.i === i && c.opt === opt);
-    if (found) found.qty += qty;
-    else cart.push({ i, opt, qty });
-    renderCart();
-    showToast(found
-      ? `+${qty} ${PRODUCTS[i].name}, ${opt} added to cart`
-      : `${qty} ${PRODUCTS[i].name}, ${opt} has been added to cart`);
-  }
-
-  function cartLines() {
-    return cart.map(c => {
-      const p = PRODUCTS[c.i];
-      const unit = priceValue(p);
-      return { ...c, name: p.name, photo: p.photos[0], unit, line: unit * c.qty };
-    });
-  }
-
-  function renderCart() {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
-    const lines = cartLines();
-    const items = lines.reduce((n, l) => n + l.qty, 0);
-    const total = lines.reduce((n, l) => n + l.line, 0);
-    $("#cartBadge").textContent = items;
-    $("#cartTotalItems").textContent = items;
-    $("#cartTotal").textContent = money(total);
-    $("#cartSend").disabled = lines.length === 0;
-    $("#cartItems").innerHTML = lines.length ? lines.map((l, idx) => `
-      <div class="flex items-center justify-between gap-4 rounded-2xl border border-white/30 bg-white/10 p-4">
-        <div class="flex items-center gap-4">
-          <div class="relative shrink-0">
-            <img src="${l.photo}" alt="${l.name}" class="w-16 h-16 rounded-xl object-cover border border-white/50">
-            <span class="absolute -top-2 -right-2 min-w-[1.5rem] rounded-full bg-white px-1.5 text-center text-xs font-bold text-plum">${l.qty}</span>
-          </div>
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white text-stone-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 relative">
+      <button type="button" onclick="closePaymentModal()" aria-label="Close payment info" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-stone-300 flex items-center justify-center hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <h3 class="font-display font-bold text-xl">Payment &amp; Delivery</h3>
+      <p class="text-xs text-stone-500 mt-1">Confirm availability on WhatsApp before making a transfer.</p>
+      <div class="mt-5 p-4 rounded-xl bg-cream border border-stone-200 space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-stone-500">Bank</span><span id="bankNameText" class="font-semibold"></span></div>
+        <div class="flex justify-between"><span class="text-stone-500">Account Name</span><span id="bankAcctNameText" class="font-semibold"></span></div>
+        <div class="flex items-center justify-between pt-2 border-t border-stone-200">
           <div>
-            <p class="text-lg font-bold">${l.name}</p>
-            <p class="text-sm mt-1">${l.opt} · ${money(l.unit)} each</p>
-            <div class="mt-2 flex items-center gap-3">
-              <button type="button" data-dec="${idx}" class="w-8 h-8 rounded-full border border-white/70 text-lg" aria-label="Fewer">&minus;</button>
-              <span class="w-6 text-center font-bold">${l.qty}</span>
-              <button type="button" data-inc="${idx}" class="w-8 h-8 rounded-full border border-white/70 text-lg" aria-label="More">+</button>
+            <p class="text-[11px] text-stone-500">Account Number</p>
+            <p id="bankAcctNumber" class="font-display font-bold text-lg tracking-wider"></p>
+          </div>
+          <button type="button" onclick="copyBankDetails()" class="px-3.5 py-1.5 rounded-full bg-stone-900 text-white text-xs font-semibold">Copy</button>
+        </div>
+      </div>
+      <p id="deliveryNoteText" class="text-xs text-stone-600 mt-4 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-white text-stone-900 rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-stone-200 relative">
+      <button id="closeModalBtn" type="button" aria-label="Close details" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 border border-stone-300 flex items-center justify-center hover:bg-stone-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <div class="p-4 sm:p-5 bg-cream flex flex-col gap-3">
+          <div id="modalImageContainer" class="relative aspect-square w-full rounded-xl bg-stone-100 border border-stone-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
+            <div id="modalZoomContent" class="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
+            <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 bg-stone-900/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
+            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 bg-white/90 text-stone-900 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-stone-300 pointer-events-none">Tap to zoom</span>
+          </div>
+          <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <span id="modalCategory" class="text-xs font-semibold uppercase tracking-widest text-stone-500"></span>
+            <span id="modalStockBadge" class="hidden text-[10px] font-bold uppercase tracking-wider bg-stone-900 text-white px-2.5 py-0.5 rounded-full">Sold Out</span>
+          </div>
+          <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-stone-900 mt-1 leading-tight"></h3>
+          <p id="modalPrice" class="font-bold text-xl text-stone-900 mt-2"></p>
+          <p id="modalDesc" class="text-xs text-stone-600 mt-2 leading-relaxed"></p>
+          <p id="modalColors" class="text-xs text-stone-600 mt-2 hidden"></p>
+          <p id="modalViewingColor" class="text-xs text-stone-600 mt-1 hidden"></p>
+          <div class="mt-4 pt-4 border-t border-stone-200">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold text-stone-900 uppercase tracking-wide">Option / Scent</p>
+              <span id="selectedVariantLabel" class="text-xs font-medium text-stone-500">Select one</span>
+            </div>
+            <div id="variantSelector" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <p class="text-xs font-semibold text-stone-900 uppercase tracking-wide">Quantity</p>
+            <div class="inline-flex items-center gap-3 border border-stone-300 rounded-full px-3 py-1">
+              <button id="modalQtyMinus" type="button" class="w-6 h-6 flex items-center justify-center font-bold">−</button>
+              <span id="modalQtyValue" class="text-sm font-bold min-w-[18px] text-center">1</span>
+              <button id="modalQtyPlus" type="button" class="w-6 h-6 flex items-center justify-center font-bold">+</button>
             </div>
           </div>
+          <div class="mt-auto pt-5 flex flex-col gap-2.5">
+            <button id="modalAddToCartBtn" type="button" disabled class="w-full py-2.5 px-4 rounded-full bg-stone-900 text-white font-semibold text-sm hover:bg-stone-800 disabled:opacity-35 disabled:cursor-not-allowed">Add to Cart</button>
+            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2">Order on WhatsApp</a>
+          </div>
         </div>
-        <div class="text-right">
-          <p class="font-bold">${money(l.line)}</p>
-          <button type="button" data-remove="${idx}" class="mt-1 text-[11px] uppercase tracking-widest hover:opacity-70">Remove</button>
-        </div>
-      </div>`).join("")
-      : `<p class="text-sm">Your cart is empty. Add a piece to get started.</p>`;
-  }
+      </div>
+    </div>
+  </div>
 
-  function openCartView() {
-    saveView("cart");
-    $("#cartView").classList.remove("translate-y-full");
-    $("#floatCart").classList.add("opacity-0", "pointer-events-none");
-    document.body.style.overflow = "hidden";
-  }
-  function closeCartView() {
-    saveView(null);
-    $("#cartView").classList.add("translate-y-full");
-    $("#floatCart").classList.remove("opacity-0", "pointer-events-none");
-    document.body.style.overflow = "";
-  }
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-stone-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
-  $("#floatCart").addEventListener("click", openCartView);
-  $("#cartClose").addEventListener("click", closeCartView);
-  $("#cartClear").addEventListener("click", () => {
-    if (!cart.length) return;
-    if (confirm("Clear all items from your cart?")) { cart = []; renderCart(); }
-  });
-  $("#cartItems").addEventListener("click", e => {
-    const step = e.target.closest("[data-inc], [data-dec]");
-    if (step) {
-      const item = cart[Number(step.dataset.inc ?? step.dataset.dec)];
-      if (step.hasAttribute("data-inc")) item.qty = Math.min(99, item.qty + 1);
-      else item.qty = Math.max(1, item.qty - 1);
-      renderCart();
-      return;
+  <script>
+    const FULL_NAME = 'Ember & Elm';
+    const CONFIG = {
+      whatsappNumber: '2347056696231',
+      displayPhone: '+234 705 669 6231',
+      bankName: 'OPay',
+      accountName: 'Emmanuella Mnenna Avembeh',
+      accountNumber: '7056696231',
+      deliveryNote: 'Fragile items are bubble-wrapped and packed securely. Delivery fee is confirmed on WhatsApp.'
+    };
+
+    document.getElementById('bankNameText').textContent = CONFIG.bankName;
+    document.getElementById('bankAcctNameText').textContent = CONFIG.accountName;
+    document.getElementById('bankAcctNumber').textContent = CONFIG.accountNumber;
+    document.getElementById('deliveryNoteText').innerHTML = `<strong>Delivery:</strong> ${CONFIG.deliveryNote}`;
+    document.getElementById('contactPhoneText').textContent = CONFIG.displayPhone;
+
+    const CART_STORAGE_KEY = 'ember_elm_cart';
+
+    // Snappy Page Loader
+    const pageLoader = document.getElementById('pageLoader');
+    const loaderSubtitle = document.getElementById('loaderSubtitle');
+
+    function hideLoader() {
+      pageLoader.classList.add('opacity-0', 'pointer-events-none');
+      observeReveals();
     }
-    const btn = e.target.closest("[data-remove]");
-    if (!btn) return;
-    cart.splice(Number(btn.dataset.remove), 1);
-    renderCart();
-  });
-  $("#cartSend").addEventListener("click", () => {
-    const lines = cartLines();
-    if (!lines.length) return;
-    const items = lines.reduce((n, l) => n + l.qty, 0);
-    const total = lines.reduce((n, l) => n + l.line, 0);
-    const parts = lines.map(l => `${l.qty} of this ${l.name} (${l.opt}) at ${money(l.unit)} each${photoPart(l.photo)}`);
-    const text = `I need ${parts.join(" and ")}.\nTotal items: ${items}\nTotal amount: ${money(total)}`;
-    window.open(waLink(text), "_blank", "noopener");
-  });
 
-  // ============ POPUP (PIECE DETAILS) ============
-  const modal = $("#productModal"), modalBox = $("#modalBox");
-  let modalIdx = 0, modalProduct = null, modalOpt = null, modalQty = 1, modalPhoto = 0;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 150));
+    } else {
+      setTimeout(hideLoader, 150);
+    }
 
-  function renderModalOpts() {
-    $("#modalOpts").innerHTML = modalProduct.sizes.map(s =>
-      `<button type="button" data-opt="${s}" class="modal-size shrink-0 rounded-sm border px-3 py-2 text-xs font-bold transition-colors duration-200 ${s === modalOpt ? "is-on" : "opacity-70"}">${s}</button>`
-    ).join("");
-  }
+    setTimeout(hideLoader, 1200);
+    window.addEventListener('pageshow', (e) => { if (e.persisted) hideLoader(); });
 
-  function updateModalWa() {
-    $("#modalWa").href = waLink(`Hi, I'd like to order the ${modalProduct.name} (${modalOpt}, ${modalProduct.price}).${photoLine(modalProduct.photos[modalPhoto])}`);
-  }
-
-  function showModalPhoto(n) {
-    const list = modalProduct.photos;
-    modalPhoto = (n + list.length) % list.length;
-    const src = list[modalPhoto];
-    $("#modalImg").src = src;
-    $("#modalBg").src = src;
-    $("#modalImg").alt = `${modalProduct.name} photo ${modalPhoto + 1}`;
-    $("#modalCount").textContent = `${modalPhoto + 1} / ${list.length}`;
-    $("#modalThumbs").innerHTML = list.map((s, j) =>
-      `<button type="button" data-thumb="${j}" class="shrink-0 w-16 h-16 border-2 border-black overflow-hidden ${j === modalPhoto ? "" : "opacity-60"}"><img src="${s}" alt="" class="w-full h-full object-cover"></button>`
-    ).join("");
-    const many = list.length > 1;
-    $("#modalPrev").classList.toggle("hidden", !many);
-    $("#modalNext").classList.toggle("hidden", !many);
-    $("#modalThumbs").classList.toggle("hidden", !many);
-    updateModalWa();
-  }
-
-  function openModal(i) {
-    saveView({ modal: i });
-    modalIdx = i;
-    modalProduct = PRODUCTS[i];
-    modalOpt = modalProduct.sizes[0];
-    modalQty = 1;
-    $("#modalBrand").textContent = modalProduct.brand;
-    $("#modalName").textContent = modalProduct.name;
-    $("#modalPrice").textContent = modalProduct.price;
-    $("#modalQty").textContent = modalQty;
-    renderModalOpts();
-    showModalPhoto(0);
-    modal.classList.remove("opacity-0", "pointer-events-none");
-    modal.classList.add("opacity-100");
-    requestAnimationFrame(() => modalBox.classList.remove("translate-y-full", "sm:translate-y-6", "sm:opacity-0"));
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    saveView(null);
-    modalBox.classList.add("translate-y-full", "sm:translate-y-6", "sm:opacity-0");
-    modal.classList.add("opacity-0", "pointer-events-none");
-    modal.classList.remove("opacity-100");
-    document.body.style.overflow = "";
-  }
-
-  $("#modalPrev").addEventListener("click", () => showModalPhoto(modalPhoto - 1));
-  $("#modalNext").addEventListener("click", () => showModalPhoto(modalPhoto + 1));
-  $("#modalThumbs").addEventListener("click", e => {
-    const b = e.target.closest("[data-thumb]");
-    if (b) showModalPhoto(Number(b.dataset.thumb));
-  });
-  $("#modalImg").addEventListener("click", () => openLightbox($("#modalImg").src, $("#modalImg").alt));
-  $("#modalOpts").addEventListener("click", e => {
-    const chip = e.target.closest(".modal-size");
-    if (!chip) return;
-    modalOpt = chip.dataset.opt;
-    renderModalOpts();
-    updateModalWa();
-  });
-  $("#modalMinus").addEventListener("click", () => { modalQty = Math.max(1, modalQty - 1); $("#modalQty").textContent = modalQty; });
-  $("#modalPlus").addEventListener("click", () => { modalQty = Math.min(20, modalQty + 1); $("#modalQty").textContent = modalQty; });
-  $("#modalClose").addEventListener("click", closeModal);
-  modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-  $("#modalAdd").addEventListener("click", () => {
-    if (!modalQty) { showToast("Choose how many to add first"); return; }
-    addToCart(modalIdx, modalOpt, modalQty);
-  });
-
-  // ============ CARD CLICKS ============
-  const cardIndex = el => Number(el.closest("article").dataset.i);
-  grid.addEventListener("click", e => {
-    const viewBtn = e.target.closest(".view-btn");
-    if (viewBtn) { openModal(cardIndex(viewBtn)); return; }
-    const track = e.target.closest("[data-track]");
-    if (track) { openModal(cardIndex(track)); return; }
-    const link = e.target.closest('a[href^="https://wa.me"]');
-    if (link) showMiniLoader(link.closest("article"));
-  });
-
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { closeModal(); closeCartView(); closeLightbox(); }
-  });
-
-  renderCart();
-
-  // Reopen the cart or the piece the customer was on before a reload
-  try {
-    const view = JSON.parse(localStorage.getItem(VIEW_KEY) || "null");
-    if (view === "cart") openCartView();
-    else if (view && typeof view.modal === "number" && PRODUCTS[view.modal]) openModal(view.modal);
-  } catch (e) {}
-
-  // ============ LOADING SCREENS ============
-  const pageLoader = $("#pageLoader");
-  const LOADER_TEXT = "Ember & Elm x Ellaheart Empire";
-
-  function showPageLoader() { pageLoader.classList.remove("opacity-0"); pageLoader.classList.add("opacity-100"); }
-  function hidePageLoader() { pageLoader.classList.remove("opacity-100"); pageLoader.classList.add("opacity-0"); }
-  // Hide once the page structure is ready, without waiting for photos
-  document.addEventListener("DOMContentLoaded", () => setTimeout(hidePageLoader, 1200));
-  // Safety net: hide the loader even if something never finishes loading
-  setTimeout(hidePageLoader, 2500);
-  window.addEventListener("pageshow", hidePageLoader);
-
-  // Moving between pages: show the full loader, then go to the page
-  $$('header a[href$=".html"], #mobileNav a[href$=".html"]').forEach(a => {
-    a.addEventListener("click", e => {
-      e.preventDefault();
-      const href = a.getAttribute("href");
-      showPageLoader();
-      setTimeout(() => { location.href = href; }, 300);
+    document.querySelectorAll('a[data-switch]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href'); if (!href) return;
+        e.preventDefault();
+        if (loaderSubtitle) loaderSubtitle.textContent = link.dataset.switch;
+        pageLoader.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => { window.location.href = href; }, 120);
+      });
     });
-  });
 
-  // Tapping a piece's Order on WhatsApp button: show a small loader on that card
-  function showMiniLoader(card) {
-    card.style.position = "relative";
-    let m = card.querySelector(".mini-loader");
-    if (!m) {
-      m = document.createElement("div");
-      m.className = "mini-loader absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/90 transition-opacity duration-200 opacity-0 pointer-events-none";
-      m.innerHTML = '<span class="spin"></span><p class="text-[10px] tracking-[.3em] uppercase px-4">' + LOADER_TEXT + '</p>';
-      card.appendChild(m);
+    // Sliding Announcement Bar
+    const announceTrack = document.getElementById('announceTrack');
+    if (announceTrack) {
+      let slideIdx = 0;
+      setInterval(() => { slideIdx = (slideIdx + 1) % announceTrack.children.length; announceTrack.style.transform = `translateY(-${slideIdx * 36}px)`; }, 3500);
     }
-    requestAnimationFrame(() => { m.classList.remove("opacity-0"); m.classList.add("opacity-100"); });
-    clearTimeout(m._t);
-    m._t = setTimeout(() => { m.classList.remove("opacity-100"); m.classList.add("opacity-0"); }, 1500);
-  }
-</script>
+
+    function attachSwipe(el, onLeft, onRight) {
+      let sx = 0, sy = 0;
+      el.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+      el.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? onLeft() : onRight(); }, { passive: true });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); revealObserver.unobserve(en.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    const observeReveals = (scope = document) => scope.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
+
+    // Typing Effect
+    const typingPhrases = ['EMBER & ELM', 'SCENT YOUR SPACE', 'CALM. WARM. LUXE.'];
+    const typingTextEl = document.getElementById('typingText');
+    let pIdx = 0, cIdx = 0, isDel = false;
+    function runTyping() {
+      const cur = typingPhrases[pIdx];
+      if (!isDel) { typingTextEl.textContent = cur.slice(0, ++cIdx); if (cIdx === cur.length) { isDel = true; setTimeout(runTyping, 1600); return; } }
+      else { typingTextEl.textContent = cur.slice(0, --cIdx); if (cIdx === 0) { isDel = false; pIdx = (pIdx + 1) % typingPhrases.length; } }
+      setTimeout(runTyping, isDel ? 55 : 95);
+    }
+    runTyping();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    function toggleMobileMenu(fc = false) {
+      const open = fc ? false : mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !open); mobileMenu.classList.toggle('flex', open);
+      menuIconOpen.classList.toggle('hidden', open); menuIconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => toggleMobileMenu(true)));
+
+    // Home Decor Catalogue Data
+    const items = [
+      { id: 101, name: 'Vanilla Bean Soy Candle', category: 'Scented candles', price: 9500, colors: 'Cream, Amber, Matte Black', badge: 'Bestseller', inStock: true, desc: 'Warm Madagascar vanilla blended with natural soy wax for a 40-hour clean burn.', variants: ['Vanilla', 'Warm Amber', 'Coconut'], totalPhotos: 2, currentPhoto: 0, images: ['decor/vanilla-bean-candle/1.jpg', 'decor/vanilla-bean-candle/2.jpg'], imageColors: ['cream', 'amber'] },
+      { id: 102, name: 'Oud & Sandalwood Reed Diffuser', category: 'Diffusers', price: 14000, colors: 'Amber Glass, Clear Glass', badge: 'New Drop', inStock: true, desc: 'Rich woody aroma that gently fragrances bedrooms and living spaces for up to 12 weeks.', variants: ['100ml', '200ml'], totalPhotos: 2, currentPhoto: 0, images: ['decor/oud-sandalwood-diffuser/1.jpg', 'decor/oud-sandalwood-diffuser/2.jpg'], imageColors: ['amber', 'clear'] },
+      { id: 103, name: 'Sculptural Bubble Candle', category: 'Scented candles', price: 6500, colors: 'Cream, Blush, Charcoal', badge: '', inStock: true, desc: 'Minimalist cube bubble candle perfect for coffee tables, shelves, and gifting.', variants: ['Cream', 'Blush', 'Charcoal'], totalPhotos: 2, currentPhoto: 0, images: ['decor/bubble-candle/1.jpg', 'decor/bubble-candle/2.jpg'], imageColors: ['cream', 'blush'] },
+      { id: 104, name: 'White Linen Room & Pillow Spray', category: 'Room spray', price: 8000, colors: 'Clear Bottle', badge: '', inStock: true, desc: 'Crisp freshly-laundered scent for curtains, bedsheets, and living spaces.', variants: ['100ml', '250ml'], totalPhotos: 2, currentPhoto: 0, images: ['decor/white-linen-spray/1.jpg', 'decor/white-linen-spray/2.jpg'], imageColors: ['clear', 'white'] },
+      { id: 105, name: 'Matte Ceramic Donut Vase', category: 'Home decor', price: 16500, colors: 'Sand, Ivory, Terracotta', badge: 'Limited', inStock: true, desc: 'Modern hollow ceramic vase styled effortlessly with dried pampas or solo.', variants: ['Sand', 'Ivory'], totalPhotos: 2, currentPhoto: 0, images: ['decor/ceramic-donut-vase/1.jpg', 'decor/ceramic-donut-vase/2.jpg'], imageColors: ['sand', 'ivory'] },
+      { id: 106, name: 'Lavender & Eucalyptus Candle', category: 'Scented candles', price: 10000, colors: 'White, Sage Green', badge: '', inStock: true, desc: 'Spa-inspired blend designed for evening wind-down and calm focus.', variants: ['Single Wick', 'Double Wick'], totalPhotos: 2, currentPhoto: 0, images: ['decor/lavender-eucalyptus-candle/1.jpg', 'decor/lavender-eucalyptus-candle/2.jpg'], imageColors: ['white', 'sage green'] },
+      { id: 107, name: 'Ocean Breeze Reed Diffuser', category: 'Diffusers', price: 13500, colors: 'Clear Glass, Frosted', badge: 'Bestseller', inStock: true, desc: 'Fresh coastal notes with crisp bergamot and sea salt.', variants: ['100ml', '200ml'], totalPhotos: 2, currentPhoto: 0, images: ['decor/ocean-breeze-diffuser/1.jpg', 'decor/ocean-breeze-diffuser/2.jpg'], imageColors: ['clear', 'frosted'] },
+      { id: 108, name: 'Minimalist Jesmonite Oval Tray', category: 'Home decor', price: 11000, colors: 'Terrazzo, Off-White, Beige', badge: '', inStock: true, desc: 'Hand-cast trinket tray made to stage candles, diffusers, or perfumes.', variants: ['Terrazzo', 'Off-White'], totalPhotos: 2, currentPhoto: 0, images: ['decor/jesmonite-oval-tray/1.jpg', 'decor/jesmonite-oval-tray/2.jpg'], imageColors: ['terrazzo', 'off-white'] },
+      { id: 109, name: 'Ceramic Oil Burner Set', category: 'Home decor', price: 12000, colors: 'White, Matte Black', badge: '', inStock: true, desc: 'Matte ceramic warmer with tea-light slot for essential oils and wax melts.', variants: ['White', 'Matte Black'], totalPhotos: 2, currentPhoto: 0, images: ['decor/ceramic-oil-burner/1.jpg', 'decor/ceramic-oil-burner/2.jpg'], imageColors: ['white', 'black'] },
+      { id: 110, name: 'Dried Pampas Grass Bundle', category: 'Home decor', price: 9000, colors: 'Natural Tan, Cream', badge: '', inStock: true, desc: 'Fluffy natural dried pampas stems that last for years with zero maintenance.', variants: ['10 Stems', '20 Stems'], totalPhotos: 2, currentPhoto: 0, images: ['decor/dried-pampas-bundle/1.jpg', 'decor/dried-pampas-bundle/2.jpg'], imageColors: ['tan', 'cream'] },
+      { id: 111, name: 'Warm Musk Room Spray', category: 'Room spray', price: 8500, colors: 'Amber Bottle', badge: 'New Drop', inStock: true, desc: 'Cozy cashmere musk with hints of sandalwood for an inviting home.', variants: ['100ml', '250ml'], totalPhotos: 2, currentPhoto: 0, images: ['decor/warm-musk-spray/1.jpg', 'decor/warm-musk-spray/2.jpg'], imageColors: ['amber', 'brown'] },
+      { id: 112, name: 'Ember & Elm Luxury Gift Box', category: 'Home decor', price: 28000, colors: 'Vanilla Set, Oud Set', badge: 'Limited', inStock: true, desc: 'Curated set with 1 scented candle, 1 reed diffuser, and a ceramic tray.', variants: ['Vanilla Set', 'Oud Set'], totalPhotos: 2, currentPhoto: 0, images: ['decor/luxury-gift-box/1.jpg', 'decor/luxury-gift-box/2.jpg'], imageColors: ['vanilla', 'oud'] }
+    ];
+
+    const categories = ['All', 'Home decor', 'Diffusers', 'Scented candles', 'Room spray'];
+    let activeCategory = 'All';
+
+    const loadJSON = (k, f) => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : f; } catch { return f; } };
+    const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    let cart = loadJSON(CART_STORAGE_KEY, []);
+    let activeModalIndex = 0, selectedVariant = null, modalQty = 1, isZoomed = false;
+    let autoplayTimer = null;
+    const hoveredCards = new Set();
+
+    const categoryFiltersEl = document.getElementById('categoryFilters');
+    const productGridEl = document.getElementById('productGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const noResultsEl = document.getElementById('noResults');
+    const toastEl = document.getElementById('toast');
+
+    const whatsappIcon = `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>`;
+    const formatNaira = (a) => `₦${a.toLocaleString('en-NG')}`;
+    const showToast = (msg) => { toastEl.textContent = msg; toastEl.classList.replace('opacity-0', 'opacity-100'); clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.replace('opacity-100', 'opacity-0'), 2200); };
+    const photosOf = (p) => Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+    const photoUrl = (src) => src ? new URL(src, location.href).href : '';
+
+    function getCurrentColor(item) {
+      const raw = (item.imageColors && item.imageColors[item.currentPhoto]) || '';
+      return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
+    }
+
+    const orderCardText = (p, variantText = '', qty = 1) => {
+      const fp = photosOf(p)[p.currentPhoto] || photosOf(p)[0];
+      const color = getCurrentColor(p);
+      const nameWithColor = color ? `${p.name} (${color})` : p.name;
+      return `Hello ${FULL_NAME}, I am interested in buying ${nameWithColor}${qty > 1 ? ` (x${qty})` : ''}, price ${formatNaira(p.price * qty)}${variantText ? ` (${variantText})` : ''}. Please, is this available?${fp ? `\n${photoUrl(fp)}` : ''}`;
+    };
+    const waOrderUrl = (p, v = '', q = 1) => `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(orderCardText(p, v, q))}`;
+
+    function findMatchingPhotoIndex(p, query) {
+      if (!query) return -1;
+      const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const imgs = p.images || [];
+      const labels = p.imageColors || [];
+      for (let i = 0; i < imgs.length; i++) {
+        const label = (labels[i] || '').toLowerCase();
+        const path = (imgs[i] || '').toLowerCase();
+        if (tokens.some((tok) => (label && label.includes(tok)) || path.includes(tok))) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    function setCardImage(index, photoIdx) {
+      const p = items[index];
+      if (!p || !p.images.length) return;
+      p.currentPhoto = ((photoIdx % p.totalPhotos) + p.totalPhotos) % p.totalPhotos;
+      const track = document.getElementById(`track-${index}`);
+      const counter = document.getElementById(`counter-${index}`);
+      if (track) track.style.transform = `translateX(-${p.currentPhoto * 100}%)`;
+      if (counter) counter.textContent = `${p.currentPhoto + 1}/${p.totalPhotos}`;
+      const link = track?.closest("article")?.querySelector("a[href*=\"wa.me\"]"); if(link) link.href = waOrderUrl(p);
+    }
+
+    function stepCardImage(index, delta) {
+      const p = items[index];
+      setCardImage(index, p.currentPhoto + delta);
+    }
+    function nextCardImage(index, e) { if (e) e.stopPropagation(); stepCardImage(index, 1); }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        if (searchInputEl.value.trim().length > 0) return;
+        productGridEl.querySelectorAll('[data-card-index]').forEach((box) => {
+          const idx = parseInt(box.dataset.cardIndex, 10);
+          if (hoveredCards.has(idx) || !detailsModal.classList.contains('hidden')) return;
+          if (items[idx] && items[idx].totalPhotos > 1) {
+            stepCardImage(idx, 1);
+          }
+        });
+      }, 3000);
+    }
+    function stopAutoplay() {
+      if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; }
+    }
+
+    const paymentModal = document.getElementById('paymentModal');
+    function openPaymentModal() { paymentModal.classList.remove('hidden'); paymentModal.classList.add('flex'); document.body.classList.add('overflow-hidden'); }
+    function closePaymentModal() { paymentModal.classList.add('hidden'); paymentModal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
+    paymentModal.addEventListener('click', (e) => { if (e.target === paymentModal) closePaymentModal(); });
+    function copyBankDetails() { navigator.clipboard?.writeText(CONFIG.accountNumber); showToast('Account number copied!'); }
+
+    function renderFilters() {
+      categoryFiltersEl.innerHTML = categories.map((cat) => {
+        const count = cat === 'All' ? items.length : items.filter((p) => p.category === cat).length;
+        const cls = cat === activeCategory ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-900 border-stone-300 hover:border-stone-900';
+        return `<button type="button" data-cat="${cat}" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border ${cls}">${cat} <span class="opacity-70 ml-1">${count}</span></button>`;
+      }).join('');
+      document.querySelectorAll('.filter-pill').forEach((btn) => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderFilters(); renderProducts(); }));
+    }
+
+    function renderProducts() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      const filtered = items.filter((p) => {
+        const mc = activeCategory === 'All' ? true : p.category === activeCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.colors || '').toLowerCase().includes(q) ||
+          (p.imageColors || []).some((c) => c.toLowerCase().includes(q)) ||
+          p.variants.some((v) => v.toLowerCase().includes(q));
+        return mc && matchesSearch;
+      });
+
+      filtered.forEach((p) => {
+        if (q) {
+          const matchIdx = findMatchingPhotoIndex(p, q);
+          if (matchIdx !== -1) p.currentPhoto = matchIdx;
+        }
+      });
+
+      resultsCountEl.textContent = filtered.length === items.length ? `Showing all ${items.length} items` : `Showing ${filtered.length} of ${items.length} items`;
+      noResultsEl.classList.toggle('hidden', filtered.length > 0);
+
+      productGridEl.innerHTML = filtered.map((p, i) => {
+        const index = items.indexOf(p);
+        const isSoldOut = p.inStock === false;
+        const badgeHtml = isSoldOut ? `<span class="absolute top-2 left-2 z-10 bg-stone-900 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Sold Out</span>` : p.badge ? `<span class="absolute top-2 left-2 z-10 bg-stone-900 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${p.badge}</span>` : '';
+        const waBtn = isSoldOut ? `<span class="w-full py-2 px-3 rounded-full bg-stone-200 text-stone-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center cursor-not-allowed">Sold Out</span>` : `<a href="${waOrderUrl(p)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors">${whatsappIcon}<span class="truncate">Order on WhatsApp</span></a>`;
+        const slidesHtml = p.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${p.name}" loading="lazy" /></div>`).join('');
+
+        return `
+          <article class="reveal bg-white border border-stone-200 rounded-2xl p-2.5 sm:p-4 flex flex-col" style="transition-delay: ${(i % 6) * 50}ms;">
+            <div data-card-index="${index}" onclick="nextCardImage(${index}, event)" class="relative aspect-square w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-200 mb-3 sm:mb-4 cursor-pointer select-none ${isSoldOut ? 'opacity-60' : ''}">
+              <div id="track-${index}" class="card-slider-track" style="transform: translateX(-${p.currentPhoto * 100}%);">
+                ${slidesHtml}
+              </div>
+              ${badgeHtml}
+              <span id="counter-${index}" class="absolute top-2 right-2 z-10 bg-stone-900/75 text-white text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full">${p.currentPhoto + 1}/${p.totalPhotos}</span>
+            </div>
+            <div class="flex flex-col flex-1">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-stone-500">${p.category}</p>
+              <h3 class="font-display font-bold text-sm sm:text-lg text-stone-900 leading-snug line-clamp-2 mt-0.5">${p.name}</h3>
+              <p class="font-bold text-sm sm:text-lg text-stone-900 mt-1">${formatNaira(p.price)}</p>
+              <p class="text-[11px] text-stone-500 mt-1.5 mb-3.5">
+                ${p.colors ? `Available in <span class="font-semibold text-stone-900">${p.colors}</span>` : p.variants.join(' · ')}
+              </p>
+              <div class="mt-auto flex flex-col gap-2">
+                <button type="button" onclick="openModal(${index})" class="w-full py-2 px-3 rounded-full border border-stone-300 text-stone-900 font-semibold text-xs sm:text-sm hover:bg-stone-100">View Details</button>
+                ${waBtn}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      observeReveals(productGridEl);
+      productGridEl.querySelectorAll('[data-card-index]').forEach((box) => {
+        const idx = parseInt(box.dataset.cardIndex, 10);
+        attachSwipe(box, () => stepCardImage(idx, 1), () => stepCardImage(idx, -1));
+        box.addEventListener('mouseenter', () => hoveredCards.add(idx));
+        box.addEventListener('mouseleave', () => hoveredCards.delete(idx));
+      });
+    }
+
+    // Cart
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartBadge = document.getElementById('cartBadge');
+    const cartHeaderCount = document.getElementById('cartHeaderCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const deliveryFormWrapper = document.getElementById('deliveryFormWrapper');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const checkoutWhatsappBtn = document.getElementById('checkoutWhatsappBtn');
+
+    function addToCart(index, variant, qty = 1) {
+      const p = items[index]; if (p.inStock === false) return;
+      const color = getCurrentColor(p);
+      const displayName = color ? `${p.name} (${color})` : p.name;
+      const ex = cart.find((it) => it.id === p.id && it.variant === variant && (it.color || '') === color);
+      if (ex) ex.qty += qty;
+      else cart.push({
+        id: p.id,
+        name: displayName,
+        color,
+        category: p.category,
+        price: p.price,
+        image: photosOf(p)[p.currentPhoto] || photosOf(p)[0] || '',
+        variant,
+        qty
+      });
+      saveJSON(CART_STORAGE_KEY, cart);
+      updateCartUI();
+      showToast(`Added ${qty}× ${displayName} (${variant}) to cart`);
+    }
+    function changeQty(i, d) { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); saveJSON(CART_STORAGE_KEY, cart); updateCartUI(); }
+    function removeCartItem(i) { cart.splice(i, 1); saveJSON(CART_STORAGE_KEY, cart); updateCartUI(); }
+
+    function updateCartUI() {
+      const count = cart.reduce((a, b) => a + b.qty, 0);
+      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+      cartBadge.textContent = count; cartHeaderCount.textContent = count; cartTotalEl.textContent = formatNaira(total);
+      checkoutWhatsappBtn.disabled = cart.length === 0;
+      deliveryFormWrapper.classList.toggle('hidden', cart.length === 0);
+      if (cart.length === 0) { cartItemsContainer.innerHTML = `<div class="text-center py-20"><p class="font-display font-bold text-xl">Your cart is empty</p><p class="text-sm text-stone-500 mt-2">Tap View Details on any item to add it here.</p></div>`; return; }
+      cartItemsContainer.innerHTML = cart.map((it, i) => `
+        <div class="flex items-center justify-between gap-3 py-4 border-b border-stone-200">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-16 h-16 rounded-xl bg-stone-100 border border-stone-200 shrink-0 overflow-hidden"><img src="${it.image}" alt="${it.name}" class="w-full h-full object-cover" /></div>
+            <div class="min-w-0"><p class="text-[10px] font-semibold uppercase text-stone-500">${it.category}</p><h4 class="font-display font-bold text-sm truncate">${it.name}</h4><p class="text-xs text-stone-600 mt-0.5">${it.variant} · ${formatNaira(it.price)}</p></div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5"><button type="button" onclick="changeQty(${i}, -1)" class="w-7 h-7 rounded-full border border-stone-300 font-bold">−</button><span class="w-6 text-center text-sm font-bold">${it.qty}</span><button type="button" onclick="changeQty(${i}, 1)" class="w-7 h-7 rounded-full border border-stone-300 font-bold">+</button></div>
+            <button type="button" onclick="removeCartItem(${i})" class="text-xs font-semibold text-stone-500 hover:text-stone-900 underline">Remove</button>
+          </div>
+        </div>`).join('');
+    }
+    document.getElementById('floatingCartBtn').addEventListener('click', () => { cartOverlay.classList.remove('hidden'); cartOverlay.classList.add('flex'); document.body.classList.add('overflow-hidden'); });
+    document.getElementById('closeCartBtn').addEventListener('click', () => { cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); });
+
+    checkoutWhatsappBtn.addEventListener('click', () => {
+      if (!cart.length) return;
+      const lines = cart.map((it) => {
+        const prod = items.find((p) => p.id === it.id);
+        const fp = it.image || (prod ? photosOf(prod)[0] : '');
+        return `- ${it.name} (${it.variant}) x${it.qty}: ${formatNaira(it.price * it.qty)}${fp ? `\n${photoUrl(fp)}` : ''}`;
+      });
+      const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+      const name = document.getElementById('custName').value.trim(), phone = document.getElementById('custPhone').value.trim(), address = document.getElementById('custAddress').value.trim(), note = document.getElementById('custNote').value.trim();
+      let db = ''; if (name || phone || address || note) db = `\n\nDelivery Details:${name ? `\nName: ${name}` : ''}${phone ? `\nPhone: ${phone}` : ''}${address ? `\nAddress: ${address}` : ''}${note ? `\nNote: ${note}` : ''}`;
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello ${FULL_NAME}, I am interested in buying:\n\n${lines.join('\n\n')}\n\nTotal: ${formatNaira(total)}${db}`)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // Modal
+    const detailsModal = document.getElementById('detailsModal');
+    const modalImageContainer = document.getElementById('modalImageContainer');
+    const modalZoomContent = document.getElementById('modalZoomContent');
+    const modalZoomHint = document.getElementById('modalZoomHint');
+    const modalPhotosBadge = document.getElementById('modalPhotosBadge');
+    const modalThumbnails = document.getElementById('modalThumbnails');
+    const modalStockBadge = document.getElementById('modalStockBadge');
+    const selectedVariantLabel = document.getElementById('selectedVariantLabel');
+    const modalQtyValue = document.getElementById('modalQtyValue');
+    const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
+    const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
+
+    function resetZoom() { isZoomed = false; modalZoomContent.classList.remove('zoom-active'); modalZoomContent.style.transformOrigin = 'center center'; modalImageContainer.classList.replace('cursor-zoom-out', 'cursor-zoom-in'); modalZoomHint.textContent = 'Tap to zoom'; }
+    function renderModalImageAndThumbs() {
+      const p = items[activeModalIndex];
+      modalPhotosBadge.textContent = `${p.currentPhoto + 1}/${p.totalPhotos}`;
+      modalZoomContent.innerHTML = `<img src="${p.images[p.currentPhoto]}" alt="${p.name}" class="w-full h-full object-cover" draggable="false" />`;
+      modalThumbnails.innerHTML = p.images.map((u, i) => `<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-stone-100 border shrink-0 overflow-hidden ${i === p.currentPhoto ? 'border-stone-900 ring-2 ring-stone-900/15' : 'border-stone-300 opacity-70'}"><img src="${u}" alt="${p.name} ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
+
+      const viewingEl = document.getElementById('modalViewingColor');
+      const currentColor = getCurrentColor(p);
+      if (viewingEl) {
+        if (currentColor) {
+          viewingEl.innerHTML = `Currently viewing: <span class="font-semibold text-stone-900">${currentColor}</span>`;
+          viewingEl.classList.remove('hidden');
+        } else {
+          viewingEl.classList.add('hidden');
+        }
+      }
+
+      resetZoom();
+    }
+    function selectModalPhoto(idx) { setCardImage(activeModalIndex, idx); renderModalImageAndThumbs(); updateModalActions(); }
+    attachSwipe(modalImageContainer, () => { if (!isZoomed) { const p = items[activeModalIndex]; selectModalPhoto((p.currentPhoto + 1) % p.totalPhotos); } }, () => { if (!isZoomed) { const p = items[activeModalIndex]; selectModalPhoto((p.currentPhoto - 1 + p.totalPhotos) % p.totalPhotos); } });
+    modalImageContainer.addEventListener('click', (e) => {
+      if (!isZoomed) { const r = modalImageContainer.getBoundingClientRect(); modalZoomContent.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; modalZoomContent.classList.add('zoom-active'); modalImageContainer.classList.replace('cursor-zoom-in', 'cursor-zoom-out'); modalZoomHint.textContent = 'Tap to reset'; isZoomed = true; }
+      else resetZoom();
+    });
+    modalImageContainer.addEventListener('mousemove', (e) => { if (!isZoomed) return; const r = modalImageContainer.getBoundingClientRect(); modalZoomContent.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; });
+
+    function updateModalActions() {
+      const p = items[activeModalIndex];
+      const isSoldOut = p.inStock === false;
+      modalStockBadge.classList.toggle('hidden', !isSoldOut);
+      if (isSoldOut) { modalAddToCartBtn.disabled = true; modalAddToCartBtn.textContent = 'Sold Out'; modalWhatsappBtn.classList.add('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Sold Out'; return; }
+      modalWhatsappBtn.classList.remove('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Order on WhatsApp';
+      modalAddToCartBtn.disabled = selectedVariant === null;
+      selectedVariantLabel.textContent = selectedVariant || 'Select one';
+      modalAddToCartBtn.textContent = selectedVariant ? `Add ${modalQty}× to Cart — ${formatNaira(p.price * modalQty)}` : 'Add to Cart';
+      modalWhatsappBtn.href = waOrderUrl(p, selectedVariant || '', modalQty);
+    }
+    function renderVariantButtons() {
+      const p = items[activeModalIndex];
+      document.getElementById('variantSelector').innerHTML = p.variants.map((v) => `<button type="button" onclick="selectVariant('${v.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold ${v === selectedVariant ? 'bg-stone-900 text-white border-stone-900' : 'bg-white text-stone-900 border-stone-300 hover:border-stone-900'}">${v}</button>`).join('');
+      updateModalActions();
+    }
+    function selectVariant(v) { selectedVariant = v; renderVariantButtons(); }
+    document.getElementById('modalQtyMinus').addEventListener('click', () => { if (modalQty > 1) { modalQty--; modalQtyValue.textContent = modalQty; updateModalActions(); } });
+    document.getElementById('modalQtyPlus').addEventListener('click', () => { modalQty++; modalQtyValue.textContent = modalQty; updateModalActions(); });
+
+    function openModal(index) {
+      activeModalIndex = index; selectedVariant = null; modalQty = 1; modalQtyValue.textContent = 1;
+      const p = items[index];
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalPrice').textContent = formatNaira(p.price);
+      document.getElementById('modalDesc').textContent = p.desc;
+      const modalColorsEl = document.getElementById('modalColors');
+      if (p.colors) {
+        modalColorsEl.innerHTML = `Available in: <span class="font-semibold text-stone-900">${p.colors}</span>`;
+        modalColorsEl.classList.remove('hidden');
+      } else {
+        modalColorsEl.classList.add('hidden');
+      }
+      renderModalImageAndThumbs(); renderVariantButtons();
+      detailsModal.classList.remove('hidden'); detailsModal.classList.add('flex'); document.body.classList.add('overflow-hidden');
+    }
+    function closeModal() { resetZoom(); detailsModal.classList.add('hidden'); detailsModal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
+    modalAddToCartBtn.addEventListener('click', () => { if (!selectedVariant) return; addToCart(activeModalIndex, selectedVariant, modalQty); selectedVariant = null; modalQty = 1; modalQtyValue.textContent = 1; renderVariantButtons(); });
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
+    searchInputEl.addEventListener('input', () => {
+      if (!searchInputEl.value.trim()) {
+        items.forEach((p) => { p.currentPhoto = 0; });
+      }
+      renderProducts();
+    });
+
+    renderFilters(); renderProducts(); updateCartUI(); startAutoplay();
+  </script>
 </body>
 </html>
