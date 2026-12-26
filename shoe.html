@@ -683,7 +683,7 @@
         brand: 'Adidas',
         price: 32000,
         sizes: '38–45',
-        colors: 'White, Purple',
+        colors: 'Standard, Purple',
         badge: 'New Drop',
         inStock: true,
         totalPhotos: 6,
@@ -696,7 +696,7 @@
           'products/adidas-campus-purple/3.jpg',
           'products/adidas-campus-purple/4.jpg'
         ],
-        imageColors: ['white', 'white', 'purple', 'purple', 'purple', 'purple']
+        imageColors: ['standard', 'standard', 'purple', 'purple', 'purple', 'purple']
       },
       {
         id: 4,
@@ -787,7 +787,7 @@
         brand: 'Nike',
         price: 35000,
         sizes: '39–46',
-        colors: 'Black, White',
+        colors: 'Standard',
         badge: 'Bestseller',
         inStock: true,
         totalPhotos: 3,
@@ -797,7 +797,7 @@
           'products/nike-panda/2.jpg',
           'products/nike-panda/3.jpg'
         ],
-        imageColors: ['black', 'black', 'black']
+        imageColors: ['standard', 'standard', 'standard']
       },
       {
         id: 9,
@@ -860,7 +860,7 @@
         brand: 'Corporate Shoes',
         price: 35000,
         sizes: '38–45',
-        colors: 'Brown, Black',
+        colors: 'Standard, Black',
         badge: '',
         inStock: true,
         totalPhotos: 7,
@@ -874,7 +874,7 @@
           'products/penny-loafers-black/2.jpg',
           'products/penny-loafers-black/3.jpg'
         ],
-        imageColors: ['brown', 'brown', 'brown', 'brown', 'black', 'black', 'black']
+        imageColors: ['standard', 'standard', 'standard', 'standard', 'black', 'black', 'black']
       }
     ];
 
@@ -946,6 +946,8 @@
       s.currentPhoto = ((photoIdx % s.totalPhotos) + s.totalPhotos) % s.totalPhotos;
       const track = document.getElementById(`track-${index}`);
       const counter = document.getElementById(`counter-${index}`);
+      const orderLink = track?.closest('article')?.querySelector('a[href*="wa.me"]');
+      if (orderLink) orderLink.href = waOrderUrl(s);
       if (track) track.style.transform = `translateX(-${s.currentPhoto * 100}%)`;
       if (counter) counter.textContent = `${s.currentPhoto + 1}/${s.totalPhotos}`;
     }
@@ -959,7 +961,7 @@
     function startAutoplay() {
       stopAutoplay();
       autoplayTimer = setInterval(() => {
-        if (searchInputEl.value.trim().length > 0) return;
+        if (!detailsModal.classList.contains('hidden') || searchInputEl.value.trim().length > 0) return;
         productGridEl.querySelectorAll('[data-card-index]').forEach((box) => {
           const idx = parseInt(box.dataset.cardIndex, 10);
           if (hoveredCards.has(idx)) return;
