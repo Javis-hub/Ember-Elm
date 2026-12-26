@@ -6,7 +6,7 @@
 <title>Birthday countdown</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
   html, body {
   height: 100%;
@@ -27,7 +27,7 @@
   body {
     min-height:100vh; background:var(--bg); 
     color:var(--text);
-    font-family: Poppins, system-ui, sans-serif;
+    font-family: "DM Sans", system-ui, sans-serif;
     display:flex; align-items:center; justify-content:center;
     padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
     text-align: center;
@@ -97,6 +97,16 @@
   .brand-titles span { font-size: clamp(0.45rem, 4.8vw, 1.6rem); }
   .sub { white-space: nowrap; font-size: clamp(0.5rem, 4.6vw, 1.05rem); }
   #reveal h1, #reveal .sub, #reveal .btn { white-space: nowrap; }
+  #countdown {container-type:inline-size}
+  #countdown h1, #countdown .brand-titles, #countdown .num {font-family:Syne,sans-serif;font-weight:700}
+  #countdown h1 {font-size:min(6cqw,38px);letter-spacing:-.055em;line-height:1.14}
+  #countdown .brand-titles {font-size:min(5.55cqw,35px);letter-spacing:-.035em;line-height:1.4;text-transform:none;gap:.22em}
+  #countdown .brand-titles h2 {font:inherit}
+  #countdown .brand-titles span {font-size:1.48em;font-weight:900;line-height:.7}
+  #countdown .num {font-size:min(8cqw,45px);letter-spacing:-.035em}
+  #countdown .sub {font-size:min(5.2cqw,18px);line-height:1.5}
+  #countdown .label {font-size:min(3cqw,13px);font-weight:500;letter-spacing:.065em}
+  #countdown .when {font-size:clamp(14px,4cqw,16px);line-height:1.5}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Syne:wght@700;800&display=swap">
 </head>
@@ -110,7 +120,7 @@
 <main>
   <section class="countdown" id="countdown" aria-live="off">
     <h1>Something special is coming</h1>
-    <div class="brand-titles"><h2>Ember & Elm </h2> <span>x</span> <h2>Ellaheart Empire</h2></div> 
+    <div class="brand-titles"><h2>Ember & Elm </h2> <span>×</span> <h2>Ellaheart Empire</h2></div> 
     <p class="sub">anticipating something wonderful</p>
     <div class="grid">
       <div class="unit"><div class="num" id="d">--</div><div class="label">Days</div></div>
@@ -125,12 +135,12 @@
 </main>
 <style>
   #party {position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;overflow:auto}
-  #party::backdrop {background:rgba(255,250,247,.51)}
+  #party::backdrop {background:rgba(16,6,19,.46)}
 </style>
 <dialog id="party" aria-label="Happy New Year"><div id="partyHost"></div></dialog>
 <template id="partyDesign">
 <style>
-  :host{display:block;font-family:"DM Sans",system-ui,sans-serif;color:#120f13;text-shadow:none;text-align:center}
+  :host{display:block;font-family:"DM Sans",system-ui,sans-serif;color:#fffaf7;text-shadow:0 1px 5px #160a194d;text-align:center}
   .scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden}
   .message{position:relative;width:100%;min-width:0;padding:32px 0}
   #greeting{position:absolute;inset:0;display:grid;place-content:center;white-space:nowrap}
@@ -157,7 +167,7 @@
   .welcome{margin:0 0 10px;font-size:clamp(13px,2vw,17px)}
   .story,.official{font-size:clamp(13px,1.6vw,16px);line-height:1.65;width:min(82%,470px);margin:18px auto 0;text-wrap:balance}
   .official{font-weight:500;margin:14px auto 22px}
-  a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#fff;background:#000;font-size:13px;font-weight:500;min-height:44px;padding:0 19px;border-radius:30px}
+  a{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#fff;background:#000;box-shadow:0 0 0 1px #ffffff45;font-size:13px;font-weight:500;min-height:44px;padding:0 19px;border-radius:30px}
   a:focus-visible{outline:3px solid white;outline-offset:3px}
   @keyframes fade{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
   #decor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
