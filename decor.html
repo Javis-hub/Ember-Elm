@@ -96,6 +96,13 @@
     @keyframes eeLine {from{transform:scaleX(0)}to{transform:scaleX(1)}}
     @media(prefers-reduced-motion:reduce){#pageLoader{display:none}}
 
+    #eeDialog {margin:auto;padding:24px;border-radius:20px;width:min(94vw,430px);max-height:90dvh;overflow:auto;color:#46203E;background:#fff}
+    #eeDialog::backdrop {background:#0008;backdrop-filter:blur(4px)}
+    #eeDialog input,#eeDialog textarea {display:block;width:100%;font-size:16px;border:1px solid #ccc;padding:10px;border-radius:12px;margin:6px 0 14px}
+    #eeStars {display:flex;margin:4px 0 12px}
+    #eeStars button {font-size:30px;width:44px;height:44px;color:#aaa}
+    #eeStars button.lit {color:#FFE58A;-webkit-text-stroke:.7px #8A6624}
+
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -389,6 +396,18 @@
     </div>
   </section>
 
+  <section id="reviews" class="border-t border-stone-200 text-center px-4 py-12 text-white">
+    <h2 class="font-display text-2xl font-bold">Customer reviews</h2>
+    <p class="text-sm mt-3">How was your experience? Send us a private review on WhatsApp.</p>
+    <button type="button" class="mt-5 bg-stone-900 text-white rounded-full px-6 py-3 text-sm font-semibold" onclick="eeReview()">Write a review</button>
+  </section>
+  <dialog id="eeDialog" aria-labelledby="eeTitle">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="eeTitle" class="font-display text-xl font-bold"></h2>
+      <button type="button" aria-label="Close" class="w-10 h-10 border rounded-full text-xl" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div id="eePanel" class="text-sm mt-3"></div>
+  </dialog>
   <!-- Contact Section -->
   <section id="contact" class="border-t border-stone-200 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center reveal">
@@ -508,6 +527,7 @@
           <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-stone-900 mt-1 leading-tight"></h3>
           <p id="modalPrice" class="font-bold text-xl text-stone-900 mt-2"></p>
           <p id="modalDesc" class="text-xs text-stone-600 mt-2 leading-relaxed"></p>
+          <button type="button" onclick="eeReview(items[activeModalIndex])" class="self-start text-stone-900 text-xs font-semibold underline underline-offset-4 mt-3 py-1">Write a review</button>
           <p id="modalColors" class="text-xs text-stone-600 mt-2 hidden"></p>
           <p id="modalViewingColor" class="text-xs text-stone-600 mt-1 hidden"></p>
           <div class="mt-4 pt-4 border-t border-stone-200">
@@ -968,13 +988,58 @@
     modalAddToCartBtn.addEventListener('click', () => { if (!selectedVariant) return; addToCart(activeModalIndex, selectedVariant, modalQty); selectedVariant = null; modalQty = 1; modalQtyValue.textContent = 1; renderVariantButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open) { closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
     searchInputEl.addEventListener('input', () => {
       if (!searchInputEl.value.trim()) {
         items.forEach((p) => { p.currentPhoto = 0; });
       }
       renderProducts();
     });
+
+    const eeDialog = document.getElementById('eeDialog');
+    const eePanel = document.getElementById('eePanel');
+    function eeOpen(title, html) {
+      document.getElementById('eeTitle').textContent = title;
+      eePanel.innerHTML = html;
+      eeDialog.showModal();
+      eeDialog.scrollTop = 0;
+    }
+    function eeReview(item) {
+      eeOpen('Write a review', `<form id="eeForm">
+        <label>Product<input id="eeProduct" list="eeOptions" maxlength="80" placeholder="Product or shopping experience" required></label>
+        <datalist id="eeOptions"><option value="Shopping experience"></option></datalist>
+        <p>Rating <span id="eeScore" aria-live="polite"></span></p>
+        <div id="eeStars">${[1,2,3,4,5].map(n=>'<button type="button" aria-label="'+n+' out of 5" aria-pressed="false">★</button>').join('')}</div>
+        <label>Your review<textarea id="eeText" required maxlength="600" rows="4" placeholder="Tell us about the fragrance, quality or delivery"></textarea></label>
+        <p class="text-xs text-stone-600">Only the store receives your feedback. Tap Send in WhatsApp to finish.</p>
+        <p id="eeError" role="alert" class="text-stone-800 mt-2"></p>
+        <button class="w-full bg-whatsapp text-white font-semibold py-3 rounded-full mt-2">Continue to WhatsApp</button></form>`);
+      items.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.name;
+        document.getElementById('eeOptions').append(option);
+      });
+      if (item) document.getElementById('eeProduct').value = [item.name,getCurrentColor(item)].filter(Boolean).join(' · ');
+      let rating = 0;
+      const stars = eePanel.querySelectorAll('#eeStars button');
+      stars.forEach((btn,i)=>btn.onclick=()=>{
+        rating=i+1;
+        stars.forEach((b,j)=>{b.classList.toggle('lit',j<rating);b.setAttribute('aria-pressed',String(j===i));});
+        document.getElementById('eeScore').textContent=rating+' / 5';
+        document.getElementById('eeError').textContent='';
+      });
+      document.getElementById('eeForm').onsubmit=e=>{
+        e.preventDefault();
+        const product=document.getElementById('eeProduct').value.trim();
+        const review=document.getElementById('eeText').value.trim();
+        if (!product || !review || !rating) {
+          document.getElementById('eeError').textContent='Please add a product, rating and review.';
+          return;
+        }
+        const text=['Ember & Elm | Customer review',product,'Rating: '+rating+'/5',review].join('\n');
+        window.open('https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+      };
+    }
 
     renderFilters(); renderProducts(); updateCartUI(); startAutoplay();
   </script>
