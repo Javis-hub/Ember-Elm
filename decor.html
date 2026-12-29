@@ -473,11 +473,12 @@
               <option value="Others">Others (Tell us on WhatsApp)</option>
             </select>
           </label>
-          <label id="custAreaWrapper" class="text-xs font-semibold text-stone-600">Delivery area *
+          <label id="custAreaWrapper" class="min-w-0 text-xs font-semibold text-stone-600">Delivery area *
             <select id="custArea" required disabled class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 text-sm focus:outline-none focus:border-stone-900 mt-1 disabled:opacity-60">
               <option value="">Select your state first</option>
             </select>
           </label>
+          <p class="text-xs text-stone-600 sm:col-span-2 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
           <p id="custLocationHint" class="hidden text-xs text-stone-600 sm:col-span-2" aria-live="polite"></p>
           <label class="text-xs font-semibold text-stone-600 sm:col-span-2">Address (optional)
             <input id="custAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="e.g. 12 Market Road" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
@@ -535,11 +536,12 @@
               <option value="Others">Others (Tell us on WhatsApp)</option>
             </select>
           </label>
-          <label id="directAreaWrapper" class="text-xs font-semibold text-stone-600">Delivery area *
+          <label id="directAreaWrapper" class="min-w-0 text-xs font-semibold text-stone-600">Delivery area *
             <select id="directArea" required disabled class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 text-sm focus:outline-none focus:border-stone-900 mt-1 disabled:opacity-60">
               <option value="">Select your state first</option>
             </select>
           </label>
+          <p class="text-xs text-stone-600 sm:col-span-2 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
           <p id="directLocationHint" class="hidden text-xs text-stone-600 sm:col-span-2" aria-live="polite"></p>
           <label class="text-xs font-semibold text-stone-600 sm:col-span-2">Address (optional)
             <input id="directAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="e.g. 12 Market Road" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
@@ -549,9 +551,10 @@
         <button id="directPaymentBtn" type="button" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm">Make payment</button>
       </div>
       <div id="paymentContent">
+      <p class="text-xs text-stone-600 mt-3 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
       <p id="paymentAvailability" class="text-xs text-stone-500 mt-1">Confirm availability and delivery fee on WhatsApp before transferring.</p>
       <div id="deliveryQuote" class="hidden mt-3 p-3 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <p>Please confirm your delivery fee and final total with us before transferring.</p>
+        <p id="deliveryQuoteText">Please confirm your delivery fee and final total with us before transferring.</p>
         <a id="deliveryQuoteLink" target="_blank" rel="noopener noreferrer" class="mt-2 block font-semibold underline">Ask about delivery on WhatsApp</a>
       </div>
       <div class="mt-5 p-4 rounded-xl bg-cream border border-stone-200 space-y-2 text-sm">
@@ -573,7 +576,7 @@
           <li>Transfer the confirmed amount to the account above.</li>
           <li>Once you've paid, tap the button below and attach your payment receipt or screenshot to the WhatsApp message.</li>
         </ol>
-        <p class="mt-3 text-xs text-stone-600">Your order is confirmed after the store verifies your payment.</p>
+        <p class="mt-3 text-xs text-stone-600">Your order is confirmed after the store verifies your payment. If we agreed on a different delivery fee, update the amount in your WhatsApp message to match your transfer.</p>
         <a id="paymentWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white text-center font-semibold text-sm block">I've paid — send proof on WhatsApp</a>
       </div>
       </div>
@@ -780,160 +783,149 @@
       return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
     }
 
-    // Delivery rates in naira. null means a quote is required, never free delivery.
+    // Standard delivery rates in naira, with popular locations grouped into delivery zones.
     const DELIVERY_RATES = {
       "Lagos": {
-        "Ikeja": null,
-        "Yaba": null,
-        "Surulere": null,
-        "Victoria Island": null,
-        "Lekki": null,
-        "Ajah": null,
-        "Ikorodu": null
+        "Mainland": 4500,
+        "Island": 4500
       },
       "Edo": {
-        "Benin Main": null,
-        "Ekpoma": null,
-        "Auchi": null
+        "Benin Main": 4000,
+        "Ekpoma": 4000,
+        "Auchi": 4000
       },
       "Delta": {
-        "Asaba": null,
-        "Warri": null,
-        "Sapele": null,
-        "Ughelli": null
+        "Asaba": 4000,
+        "Warri": 4000,
+        "Sapele": 4000,
+        "Ughelli": 4000
       },
       "Enugu": {
-        "Enugu Main": null,
-        "Nsukka": null,
-        "Agbani": null
+        "Enugu Main": 4500,
+        "Nsukka": 4500,
+        "Agbani": 4500
       },
       "Abuja": {
-        "City Centre": null,
-        "Gwarinpa": null,
-        "Kubwa": null,
-        "Lugbe": null,
-        "Gwagwalada": null
+        "City Centre": 4500,
+        "Outer Districts": 4500,
+        "Satellite Towns": 4500
       }
     };
     const ADDRESS_EXAMPLES = {
       "Lagos": {
-        "Ikeja": [
-          "Allen Avenue",
-          "Opebi Road",
-          "near Computer Village"
+        "Mainland": [
+          "Ikeja",
+          "Yaba",
+          "Surulere",
+          "Oshodi",
+          "Agege",
+          "Gbagada",
+          "Ikorodu",
+          "Festac"
         ],
-        "Yaba": [
-          "Herbert Macaulay Way",
-          "near UNILAG",
-          "near Tejuosho Market"
-        ],
-        "Surulere": [
-          "Bode Thomas Street",
-          "Adeniran Ogunsanya Street",
-          "near National Stadium"
-        ],
-        "Victoria Island": [
-          "Ahmadu Bello Way",
-          "Adeola Odeku Street",
-          "near Eko Hotel"
-        ],
-        "Lekki": [
-          "Admiralty Way",
-          "Lekki Phase 1",
-          "near Lekki Toll Gate"
-        ],
-        "Ajah": [
-          "Abraham Adesanya",
-          "near Ajah market",
-          "near Ajah bus stop"
-        ],
-        "Ikorodu": [
-          "near Ikorodu garage",
-          "near Igbogbo junction",
-          "along Lagos–Ikorodu Road"
+        "Island": [
+          "Victoria Island",
+          "Ikoyi",
+          "Lekki",
+          "Ajah",
+          "Lagos Island",
+          "VGC",
+          "Sangotedo"
         ]
       },
       "Edo": {
         "Benin Main": [
           "Sapele Road",
           "Airport Road",
+          "Ugbowo",
+          "GRA",
+          "Uselu",
+          "Ring Road",
           "Akpakpava Road"
         ],
         "Ekpoma": [
-          "near AAU main gate",
-          "near Ekpoma market",
-          "along Benin–Auchi Road"
+          "AAU area",
+          "Benin–Auchi Road",
+          "Emuado",
+          "Ihumudumu"
         ],
         "Auchi": [
-          "near Auchi Polytechnic",
-          "Jattu Road",
-          "near Auchi market"
+          "Auchi Polytechnic area",
+          "Jattu",
+          "Akpekpe",
+          "Iyekhei",
+          "South Ibie"
         ]
       },
       "Delta": {
         "Asaba": [
+          "Okpanam",
+          "Ibusa",
           "Nnebisi Road",
-          "Okpanam Road",
-          "near Asaba airport"
+          "Okpanam Road"
         ],
         "Warri": [
-          "Airport Road",
-          "Effurun Roundabout",
-          "near Warri market"
+          "Effurun",
+          "Enerhen",
+          "Ekpan",
+          "Edjeba",
+          "Bendel Estate"
         ],
         "Sapele": [
-          "near Sapele market",
-          "along Warri–Sapele Road",
-          "near Sapele town centre"
+          "Amukpe",
+          "Gana",
+          "Ogorode",
+          "Shell Road"
         ],
         "Ughelli": [
-          "near Ughelli market",
-          "near Ughelli town centre",
-          "along East–West Road"
+          "Afiesere",
+          "Oteri",
+          "Isoko Road",
+          "Otovwodo"
         ]
       },
       "Enugu": {
         "Enugu Main": [
           "Independence Layout",
           "New Haven",
-          "Ogui Road"
+          "GRA",
+          "Ogui",
+          "Abakpa",
+          "Trans-Ekulu",
+          "Emene"
         ],
         "Nsukka": [
-          "near UNN main gate",
-          "near Ogige Market",
+          "UNN area",
+          "Ogige Market",
           "University Road"
         ],
         "Agbani": [
-          "near ESUT campus",
-          "near Agbani market",
-          "near Agbani town centre"
+          "ESUT area",
+          "Agbani town centre",
+          "Uwani Amakpu"
         ]
       },
       "Abuja": {
         "City Centre": [
-          "Central Business District",
-          "Wuse 2",
-          "Garki"
+          "Wuse",
+          "Garki",
+          "Maitama",
+          "Asokoro",
+          "Central Business District"
         ],
-        "Gwarinpa": [
-          "1st Avenue",
-          "3rd Avenue",
-          "near Gwarinpa market"
+        "Outer Districts": [
+          "Gwarinpa",
+          "Jabi",
+          "Utako",
+          "Life Camp",
+          "Lokogoma"
         ],
-        "Kubwa": [
-          "Phase 4",
-          "near Kubwa market",
-          "Arab Road"
-        ],
-        "Lugbe": [
-          "Federal Housing",
-          "Airport Road",
-          "near Lugbe junction"
-        ],
-        "Gwagwalada": [
-          "near University of Abuja",
-          "near Gwagwalada market",
-          "along Abuja–Lokoja Road"
+        "Satellite Towns": [
+          "Kubwa",
+          "Lugbe",
+          "Gwagwalada",
+          "Kuje",
+          "Nyanya"
         ]
       }
     };
@@ -964,7 +956,7 @@
       const other = state === 'Others';
       const areas = Object.hasOwn(DELIVERY_RATES, state) ? Object.keys(DELIVERY_RATES[state]) : [];
       area.replaceChildren(new Option(state ? 'Select delivery area' : 'Select your state first', ''));
-      areas.forEach(name => area.add(new Option(name, name)));
+      areas.forEach(name => area.add(new Option(name + ' (' + ADDRESS_EXAMPLES[state][name].slice(0, 3).join(', ') + (ADDRESS_EXAMPLES[state][name].length > 3 ? ', …' : '') + ')', name)));
       area.disabled = !areas.length;
       area.required = !other;
       document.getElementById(prefix + 'AreaWrapper').classList.toggle('hidden', other);
@@ -977,7 +969,7 @@
       const manual = state === 'Others';
       hint.classList.toggle('hidden', !(manual || area));
       hint.textContent = manual ? 'Tell us your state and city on WhatsApp. You can also add them in the optional address field.' :
-        fee === null ? 'Delivery fee will be confirmed on WhatsApp before payment.' : 'Delivery fee: ' + formatNaira(fee);
+        !area ? '' : 'Popular locations: ' + (ADDRESS_EXAMPLES[state]?.[area] || []).join(', ') + (fee === null ? '. Confirm delivery fee on WhatsApp.' : '. Standard delivery fee: ' + formatNaira(fee) + '.');
       updateAddressPlaceholder(prefix);
     }
     function updateDeliveryAmounts(prefix, subtotal, delivery) {
@@ -1054,7 +1046,10 @@
       return 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
     }
     function paidOrderUrl(order, delivery) {
-      let message = `Hello ${FULL_NAME}, I have made payment${order ? ' for the order below' : ''}. Please could you confirm that you have received my transfer?`;
+      const payable = order && delivery && delivery.fee !== null ? formatNaira(order.total + delivery.fee) : '';
+      let message = payable
+        ? `Hello ${FULL_NAME}, I have made payment of ${payable} for my order, including delivery. Please confirm that you have received the full amount of ${payable} and that my order is ready to be processed.`
+        : `Hello ${FULL_NAME}, I have made payment${order ? ' for the order below' : ''}. Please confirm that you have received the full amount we agreed on and that my order is ready to be processed.`;
       if (order && delivery) {
         message += orderDeliveryText(order, delivery);
       }
@@ -1139,11 +1134,12 @@
       const quoted = !!(order && delivery && delivery.fee !== null);
       const quote = document.getElementById('deliveryQuote');
       const link = document.getElementById('deliveryQuoteLink');
-      quote.classList.toggle('hidden', !manual);
-      if (manual) link.href = deliveryQuoteUrl(order, delivery);
+      quote.classList.toggle('hidden', !(manual || quoted));
+      document.getElementById('deliveryQuoteText').textContent = manual ? 'Please confirm your delivery fee and final total with us before transferring.' : 'Need to confirm a delivery adjustment? Contact us before paying.';
+      if (manual || quoted) link.href = deliveryQuoteUrl(order, delivery);
       else link.removeAttribute('href');
       if (order && delivery) updateDeliveryAmounts('checkout', order.total, delivery);
-      document.getElementById('paymentAvailability').textContent = quoted ? 'Confirm item availability before transferring the total shown above.' : 'Confirm availability and delivery fee on WhatsApp before transferring.';
+      document.getElementById('paymentAvailability').textContent = quoted ? 'Confirm availability and any delivery fee changes before transferring the total.' : 'Confirm availability and delivery fee on WhatsApp before transferring.';
       document.getElementById('paymentStepOne').textContent = quoted ? 'Confirm item availability before paying.' : "If you haven't already, confirm availability and the final amount, including delivery, with us on WhatsApp before paying.";
       document.getElementById('deliveryNoteText').textContent = quoted ? CONFIG.deliveryNote.replace(' Delivery fee is confirmed on WhatsApp.', '') : CONFIG.deliveryNote;
     }
