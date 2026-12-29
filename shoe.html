@@ -160,6 +160,9 @@
     #modalZoomLens img { position: absolute; top: 0; left: 0; max-width: none; display: block; pointer-events: none; will-change: transform; }
     #modalZoomLens::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #fff3, inset 0 3px 8px #fff5; pointer-events: none; }
     @media (max-width: 767px) { #modalZoomLens { width: 94px; } }
+    #modalImageContainer.touch-explore #modalZoomContent, #modalImageContainer.touch-explore #modalZoomLens { transition: none !important; }
+    #modalImageContainer.touch-explore #modalZoomLens { box-shadow: 0 3px 10px #0005; contain: paint; }
+    #modalImageContainer.touch-explore #modalLensPhoto { transform-origin: 0 0; }
     @media (prefers-reduced-motion: reduce) { #modalZoomLens { transition: none; } }
     #modalPhotosBadge, #modalZoomHint { z-index: 20; }
     #modalPhotoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; }
@@ -1943,55 +1946,67 @@
     }
     let photoScale=1,photoX=0,photoY=0,photoBase=null,nativeGesture=null,wheelTimer;
     const zoomLens=document.getElementById('modalZoomLens'),lensPhoto=document.getElementById('modalLensPhoto');
-    let lensPoint=null,lensTouch=false;
+    let lensPoint=null,lensTouch=false,touchFrame=0,touchMetrics=null;
+    // Cache layout before gestures; render only transforms in the touch hot path.
+    function readTouchMetrics(){const r=modalImageContainer.getBoundingClientRect();const w=modalImageContainer.clientWidth,h=modalImageContainer.clientHeight,ratio=mainShot.naturalWidth/mainShot.naturalHeight||1;return {left:r.left+modalImageContainer.clientLeft,top:r.top+modalImageContainer.clientTop,w,h,fitW:Math.min(w,h*ratio),fitH:Math.min(h,w/ratio),d:zoomLens.offsetWidth,inner:zoomLens.clientWidth};}
+    function touchPaint(){if(!touchFrame)touchFrame=requestAnimationFrame(()=>{touchFrame=0;paintZoom(touchMetrics||readTouchMetrics());});}
+    function flushTouchPaint(){if(touchFrame)cancelAnimationFrame(touchFrame);touchFrame=0;paintZoom(touchMetrics||readTouchMetrics());}
+    function cancelTouchPaint(){if(touchFrame)cancelAnimationFrame(touchFrame);touchFrame=0;touchMetrics=null;}
     function hideLens(){zoomLens.classList.remove('active');}
-    function updateLens(){
+    function updateLens(metrics){
       if(photoScale<=1.001||!lensPoint){hideLens();return;}
       const img=modalZoomContent.querySelector('img');
       if(!img?.naturalWidth||!img.naturalHeight){hideLens();return;}
-      const w=modalImageContainer.clientWidth,h=modalImageContainer.clientHeight,ratio=img.naturalWidth/img.naturalHeight;
-      const iw=Math.min(w,h*ratio)*photoScale,ih=Math.min(h,w/ratio)*photoScale;
+      const w=metrics?metrics.w:modalImageContainer.clientWidth,h=metrics?metrics.h:modalImageContainer.clientHeight,ratio=img.naturalWidth/img.naturalHeight;
+      const iw=(metrics?metrics.fitW:Math.min(w,h*ratio))*photoScale,ih=(metrics?metrics.fitH:Math.min(h,w/ratio))*photoScale;
       const left=(w-iw)/2+photoX,top=(h-ih)/2+photoY;
       const {x,y}=lensPoint;
       // Do not magnify the decorative blur outside the actual photograph.
       if(x<left||x>left+iw||y<top||y>top+ih){hideLens();return;}
-      const d=zoomLens.offsetWidth,inner=zoomLens.clientWidth;
+      const d=metrics?metrics.d:zoomLens.offsetWidth,inner=metrics?metrics.inner:zoomLens.clientWidth;
       if(!d||!inner){hideLens();return;}
       const extra=1.55,scaledW=iw*extra,scaledH=ih*extra;
       let bx=clampPhoto(x-d/2,4,Math.max(4,w-d-4));
       let by=clampPhoto(y-d/2,4,Math.max(4,h-d-4));
       if(lensTouch){
         // Raise the lens clear of the fingertip, flipping below near the top edge.
-        by=clampPhoto(y-d-16>=4?y-d-16:y+18,4,Math.max(4,h-d-4));
+        by=clampPhoto(y-d-12,4,Math.max(4,h-d-4));
       }
       const tx=clampPhoto(inner/2-(x-left)*extra,Math.min(0,inner-scaledW),Math.max(0,(inner-scaledW)/2));
       const ty=clampPhoto(inner/2-(y-top)*extra,Math.min(0,inner-scaledH),Math.max(0,(inner-scaledH)/2));
       const source=img.currentSrc||img.src;
       if(lensPhoto.src!==source)lensPhoto.src=source;
-      lensPhoto.style.width=scaledW+'px';lensPhoto.style.height=scaledH+'px';
-      lensPhoto.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+      if(metrics){
+        const width=metrics.fitW+'px',height=metrics.fitH+'px';
+        if(lensPhoto.style.width!==width)lensPhoto.style.width=width;
+        if(lensPhoto.style.height!==height)lensPhoto.style.height=height;
+        lensPhoto.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+(photoScale*extra)+')';
+      }else{
+        lensPhoto.style.width=scaledW+'px';lensPhoto.style.height=scaledH+'px';
+        lensPhoto.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+      }
       zoomLens.style.transform='translate3d('+bx+'px,'+by+'px,0)';
       zoomLens.classList.add('active');
     }
     const photoPointers=new Map();
     const clampPhoto=(n,a,b)=>Math.max(a,Math.min(b,n));
-    function paintZoom(){
-      const w=modalImageContainer.clientWidth,h=modalImageContainer.clientHeight,img=modalZoomContent.querySelector('img');
-      const ratio=img?.naturalWidth/img?.naturalHeight||1;
-      const mx=Math.max(0,(Math.min(w,h*ratio)*photoScale-w)/2),my=Math.max(0,(Math.min(h,w/ratio)*photoScale-h)/2);
+    function paintZoom(metrics){
+      const w=metrics?metrics.w:modalImageContainer.clientWidth,h=metrics?metrics.h:modalImageContainer.clientHeight,img=mainShot;
+      const ratio=img.naturalWidth/img.naturalHeight||1;
+      const mx=Math.max(0,((metrics?metrics.fitW:Math.min(w,h*ratio))*photoScale-w)/2),my=Math.max(0,((metrics?metrics.fitH:Math.min(h,w/ratio))*photoScale-h)/2);
       photoX=clampPhoto(photoX,-mx,mx);photoY=clampPhoto(photoY,-my,my);
       modalZoomContent.style.transform='translate3d('+photoX+'px,'+photoY+'px,0) scale('+photoScale+')';
       const zoomed=photoScale>1.001;
       if(modalImageContainer.classList.contains('zoomed')!==zoomed){modalImageContainer.classList.toggle('zoomed',zoomed);modalImageContainer.setAttribute('aria-pressed',String(zoomed));}
       const hint=zoomed?'Move to explore · Tap to reset':'Tap to zoom';
       if(modalZoomHint.textContent!==hint)modalZoomHint.textContent=hint;
-      updateLens();
+      updateLens(metrics);
     }
-    function resetZoom(){lensPoint=null;hideLens();photoScale=1;photoX=photoY=0;photoPointers.clear();photoBase=null;nativeGesture=null;stopTouch();clearTimeout(wheelTimer);modalImageContainer.classList.remove('moving');paintZoom();}
+    function resetZoom(){cancelTouchPaint();modalImageContainer.classList.remove('touch-explore');lensTouch=false;lensPoint=null;hideLens();photoScale=1;photoX=photoY=0;photoPointers.clear();photoBase=null;nativeGesture=null;stopTouch();clearTimeout(wheelTimer);modalImageContainer.classList.remove('moving');paintZoom();}
     function photoPoint(e){const r=modalImageContainer.getBoundingClientRect();return {x:clampPhoto(e.clientX-r.left,0,r.width),y:clampPhoto(e.clientY-r.top,0,r.height)};}
     function zoomAt(next,x,y){lensPoint={x,y};const newScale=clampPhoto(next,1,5),k=newScale/photoScale,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;photoX=x-cx-(x-cx-photoX)*k;photoY=y-cy-(y-cy-photoY)*k;photoScale=newScale;paintZoom();}
     function followPointer(p){
-      lensPoint=p;lensTouch=false;
+      cancelTouchPaint();modalImageContainer.classList.remove('touch-explore');lensPoint=p;lensTouch=false;
       // Keep the selected point under the cursor; moving across the photo explores the corresponding area.
       photoX=(modalImageContainer.clientWidth/2-p.x)*(photoScale-1);
       photoY=(modalImageContainer.clientHeight/2-p.y)*(photoScale-1);
@@ -2001,7 +2016,7 @@
     function beginPhotoGesture(multi){photoBase={...photoGeometry(),scale:photoScale,x0:photoX,y0:photoY,multi};}
     modalImageContainer.addEventListener('pointerdown',e=>{
       if(e.pointerType==='touch'||e.button!==0||photoPointers.size>=2)return;
-      lensTouch=false;lensPoint=photoPoint(e);
+      cancelTouchPaint();modalImageContainer.classList.remove('touch-explore');lensTouch=false;lensPoint=photoPoint(e);
       modalImageContainer.setPointerCapture(e.pointerId);
       photoPointers.set(e.pointerId,photoPoint(e));modalImageContainer.classList.add('moving');beginPhotoGesture(photoPointers.size===2);
     });
@@ -2038,16 +2053,19 @@
     // Native touch handling avoids Safari cancelling a pinch as a page-scroll pointer gesture.
     let touchBase=null,touchIds=new Set();
     function activePhotoTouches(e){return Array.from(e.touches).filter(t=>touchIds.has(t.identifier)).slice(0,2);}
-    function touchGeometry(touches){const a=photoPoint(touches[0]),b=touches[1]?photoPoint(touches[1]):a;return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
+    function touchPoint(t){const m=touchMetrics||readTouchMetrics();return {x:clampPhoto(t.clientX-m.left,0,m.w),y:clampPhoto(t.clientY-m.top,0,m.h)};}
+    function touchGeometry(touches){const a=touchPoint(touches[0]),b=touches[1]?touchPoint(touches[1]):a;return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
     function beginTouch(touches,multi=false){touchBase={...touchGeometry(touches),scale:photoScale,x0:photoX,y0:photoY,multi,mode:touches.length>1?'pinch':photoScale>1.001?'pan':'pending',moved:false,time:Date.now()};}
     function stopTouch(){touchBase=null;touchIds.clear();modalImageContainer.classList.remove('moving');}
     modalImageContainer.addEventListener('touchstart',e=>{
       Array.from(e.changedTouches).forEach(t=>touchIds.add(t.identifier));
       const touches=activePhotoTouches(e);if(!touches.length)return;
+      if(touchFrame)flushTouchPaint();
+      touchMetrics=readTouchMetrics();modalImageContainer.classList.add('touch-explore');
       const multi=touches.length>1||!!touchBase?.multi;
       lensTouch=true;lensPoint=touchGeometry(touches);
       beginTouch(touches,multi);
-      if(photoScale>1.001)updateLens();
+      if(photoScale>1.001)touchPaint();
       if(touches.length>1||photoScale>1.001){if(e.cancelable)e.preventDefault();modalImageContainer.classList.add('moving');}
     },{passive:false});
     modalImageContainer.addEventListener('touchmove',e=>{
@@ -2060,8 +2078,8 @@
         if(b.mode!=='pinch'){beginTouch(touches,true);return;}
         modalImageContainer.classList.add('moving');b.moved=true;
         photoScale=clampPhoto(b.scale*p.d/Math.max(b.d,1),1,5);
-        const k=photoScale/b.scale,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;
-        photoX=p.x-cx-(b.x-cx-b.x0)*k;photoY=p.y-cy-(b.y-cy-b.y0)*k;paintZoom();return;
+        const k=photoScale/b.scale,cx=touchMetrics.w/2,cy=touchMetrics.h/2;
+        photoX=p.x-cx-(b.x-cx-b.x0)*k;photoY=p.y-cy-(b.y-cy-b.y0)*k;touchPaint();return;
       }
       const dx=p.x-b.x,dy=p.y-b.y;
       if(Math.hypot(dx,dy)>8)b.moved=true;
@@ -2069,7 +2087,11 @@
       if(b.mode==='scroll')return;
       if(b.mode==='pan'||b.mode==='swipe'||b.multi){
         if(e.cancelable)e.preventDefault();
-        if(photoScale>1.001){modalImageContainer.classList.add('moving');photoX=b.x0+dx;photoY=b.y0+dy;paintZoom();}
+        if(photoScale>1.001){
+          // Explore new details as the fingertip travels, rather than dragging the same detail along with it.
+          const gain=photoScale-1;
+          photoX=b.x0-dx*gain;photoY=b.y0-dy*gain;touchPaint();
+        }
       }
     },{passive:false});
     modalImageContainer.addEventListener('touchend',e=>{
@@ -2077,35 +2099,36 @@
       const ending=Array.from(e.changedTouches).find(t=>touchIds.has(t.identifier));
       Array.from(e.changedTouches).forEach(t=>touchIds.delete(t.identifier));
       const left=activePhotoTouches(e),b=touchBase;
-      if(left.length){if(e.cancelable)e.preventDefault();lensPoint=touchGeometry(left);beginTouch(left,true);updateLens();return;}
+      if(left.length){if(e.cancelable)e.preventDefault();flushTouchPaint();lensPoint=touchGeometry(left);beginTouch(left,true);touchPaint();return;}
       if(!ending){stopTouch();return;}
-      const p=photoPoint(ending),dx=p.x-b.x,dy=p.y-b.y;
+      const p=touchPoint(ending),dx=p.x-b.x,dy=p.y-b.y;
       lensPoint=p;lensTouch=true;
       if(b.mode!=='scroll'&&e.cancelable)e.preventDefault();
       stopTouch();
-      if(b.multi||b.mode==='scroll'){updateLens();return;}
+      if(b.multi||b.mode==='scroll'){flushTouchPaint();return;}
       if(photoScale<=1.001&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){selectModalPhoto(sneakers[activeModalIndex].currentPhoto+(dx<0?1:-1));return;}
       if(!b.moved&&Math.hypot(dx,dy)<12&&Date.now()-b.time<500){
-        if(photoScale>1.001)resetZoom();else zoomAt(2.5,p.x,p.y);
-      }
+        if(photoScale>1.001)resetZoom();else {photoScale=2.5;photoX=(touchMetrics.w/2-p.x)*1.5;photoY=(touchMetrics.h/2-p.y)*1.5;flushTouchPaint();}
+      }else if(photoScale>1.001){flushTouchPaint();}
     },{passive:false});
-    modalImageContainer.addEventListener('touchcancel',stopTouch,{passive:true});
+    modalImageContainer.addEventListener('touchcancel',()=>{stopTouch();cancelTouchPaint();},{passive:true});
     modalImageContainer.addEventListener('wheel',e=>{
       if(!e.ctrlKey&&!e.metaKey&&photoScale<=1.001)return;
-      e.preventDefault();const p=photoPoint(e);lensPoint=p;lensTouch=false;const f=e.deltaMode===1?16:e.deltaMode===2?modalImageContainer.clientHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;
+      e.preventDefault();cancelTouchPaint();modalImageContainer.classList.remove('touch-explore');const p=photoPoint(e);lensPoint=p;lensTouch=false;const f=e.deltaMode===1?16:e.deltaMode===2?modalImageContainer.clientHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;
       modalImageContainer.classList.add('moving');
       if(e.ctrlKey||e.metaKey||(!e.shiftKey&&Math.abs(dx)<1&&(Math.abs(dy)>=80||e.deltaMode!==0)))zoomAt(photoScale*Math.exp(-dy*.008),p.x,p.y);
       else {photoX-=e.shiftKey&&!dx?dy:dx;photoY-=e.shiftKey?0:dy;paintZoom();}
       clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{if(!photoPointers.size&&!touchBase)modalImageContainer.classList.remove('moving')},120);
     },{passive:false});
-    modalImageContainer.addEventListener('gesturestart',e=>{e.preventDefault();if(touchBase)return;lensTouch=false;nativeGesture=photoScale;modalImageContainer.classList.add('moving')},{passive:false});
+    modalImageContainer.addEventListener('gesturestart',e=>{e.preventDefault();if(touchBase)return;cancelTouchPaint();modalImageContainer.classList.remove('touch-explore');lensTouch=false;nativeGesture=photoScale;modalImageContainer.classList.add('moving')},{passive:false});
     modalImageContainer.addEventListener('gesturechange',e=>{e.preventDefault();if(touchBase||nativeGesture===null)return;const p=Number.isFinite(e.clientX)?photoPoint(e):{x:modalImageContainer.clientWidth/2,y:modalImageContainer.clientHeight/2};zoomAt(nativeGesture*e.scale,p.x,p.y)},{passive:false});
     modalImageContainer.addEventListener('gestureend',e=>{e.preventDefault();nativeGesture=null;if(!touchBase)modalImageContainer.classList.remove('moving')},{passive:false});
     modalImageContainer.addEventListener('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();if(photoScale>1.001)resetZoom();else zoomAt(2.5,modalImageContainer.clientWidth/2,modalImageContainer.clientHeight/2);}
       if(e.key==='Escape'&&photoScale>1.001){e.preventDefault();e.stopPropagation();resetZoom();}
     });
-    window.addEventListener('resize',()=>{if(!detailsModal.classList.contains('hidden'))paintZoom()});
+    window.addEventListener('resize',()=>{if(!detailsModal.classList.contains('hidden')){if(lensTouch){touchMetrics=readTouchMetrics();touchPaint();}else paintZoom();}});
+    mainShot.addEventListener('load',()=>{if(lensTouch&&photoScale>1.001){touchMetrics=readTouchMetrics();touchPaint();}});
     document.getElementById('modalPrevPhoto').addEventListener('click',()=>selectModalPhoto(sneakers[activeModalIndex].currentPhoto-1));
     document.getElementById('modalNextPhoto').addEventListener('click',()=>selectModalPhoto(sneakers[activeModalIndex].currentPhoto+1));
     function updateModalActions() {
