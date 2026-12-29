@@ -837,6 +837,45 @@
     // Sneaker & Corporate Shoe Catalogue Data
     const sneakers = [
       {
+        id: 17,
+        name: 'Hermès Flame Platform Sneakers',
+        brand: 'Hermès',
+        price: 35000,
+        sizes: '39–46',
+        colors: 'Red & White',
+        availabilityNote: 'Descriptive model name; exact model and authenticity have not been verified. Please confirm product details and size on WhatsApp before paying.',
+        cardNote: 'Model and authenticity not verified.',
+        badge: 'New Drop',
+        inStock: true,
+        totalPhotos: 1,
+        currentPhoto: 0,
+        images: [
+          'products/hermes/flame-platform/red-white/1.jpg'
+        ],
+        imageColors: ['red & white']
+      },
+      {
+        id: 16,
+        name: 'Air Jordan 4 Retro',
+        brand: 'Nike',
+        price: 34000,
+        sizes: '41–46',
+        colors: 'White Cement',
+        availabilityNote: 'Photos are White Cement colourway references. Please confirm the actual pair and size on WhatsApp before paying.',
+        cardNote: 'Reference photos — confirm actual pair before paying.',
+        badge: 'New Drop',
+        inStock: true,
+        totalPhotos: 4,
+        currentPhoto: 0,
+        images: [
+          'products/nike/air-jordan-4-retro/white-cement/1.jpg',
+          'products/nike/air-jordan-4-retro/white-cement/2.jpg',
+          'products/nike/air-jordan-4-retro/white-cement/3.jpg',
+          'products/nike/air-jordan-4-retro/white-cement/4.jpg'
+        ],
+        imageColors: ['white cement', 'white cement', 'white cement', 'white cement']
+      },
+      {
         id: 15,
         name: 'Timberland Motion 6 Mid',
         brand: 'Timberland',
@@ -1146,7 +1185,7 @@
     ];
 
     document.getElementById('catalogueStyleCount').textContent = sneakers.length;
-    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Timberland', 'Corporate Shoes', 'Half Shoes', 'Slides', 'Clarks'];
+    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Timberland', 'Hermès', 'Corporate Shoes', 'Half Shoes', 'Slides', 'Clarks'];
     let activeBrand = 'All', activeSizeFilter = 'All', activeSort = 'featured';
     const extraCategories = ['Half Shoes', 'Slides', 'Clarks'];
     function matchesCatalogueGroup(s, group) {
@@ -1364,7 +1403,7 @@
     }
 
     function normalizeSearch(value) {
-      return String(value || '').toLowerCase().replace(/\bair\s*force\b/g, 'air force').replace(/\baf1\b/g, 'air force 1').replace(/\bone\b/g, '1').replace(/[^a-z0-9]+/g, ' ').trim();
+      return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\bair\s*force\b/g, 'air force').replace(/\baf1\b/g, 'air force 1').replace(/\bone\b/g, '1').replace(/[^a-z0-9]+/g, ' ').trim();
     }
     function findMatchingPhotoIndex(s, query) {
       const labels = (s.imageColors || []).map(normalizeSearch);
@@ -1584,7 +1623,7 @@
               <div class="mt-2.5 mb-3.5">
                 <p class="text-[10px] sm:text-xs text-neutral-500 font-medium">Sizes</p>
                 <p class="text-xs sm:text-sm font-semibold text-black mt-0.5">${s.sizes}</p>
-                ${s.availabilityNote ? `<p class="text-[10px] sm:text-xs text-neutral-500 mt-1">Confirm size availability before paying.</p>` : ''}
+                ${s.availabilityNote ? `<p class="text-[10px] sm:text-xs text-neutral-500 mt-1">${s.cardNote || 'Confirm size availability before paying.'}</p>` : ''}
                 ${s.colors ? `<p class="text-[10px] sm:text-xs text-neutral-500 mt-1">Available in <span class="font-semibold text-black">${s.colors}</span></p>` : ''}
               </div>
               <div class="mt-auto flex flex-col gap-2">
