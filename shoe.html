@@ -155,6 +155,12 @@
     /* Wide product popup: preserve the entire photo and use its blurred backdrop. */
     #modalZoomContent { position: absolute; inset: 0; z-index: 10; }
     #modalZoomContent img { width: 100%; height: 100%; object-fit: contain; }
+    #modalZoomLens { position: absolute; top: 0; left: 0; z-index: 24; width: clamp(94px, 10vw, 132px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; border: 2px solid rgba(255,255,255,.93); background: #161616; box-shadow: 0 5px 20px #0006, 0 0 0 1px #0003, inset 0 0 0 1px #fff8; opacity: 0; visibility: hidden; pointer-events: none; will-change: transform; transition: opacity .12s ease; }
+    #modalZoomLens.active { opacity: 1; visibility: visible; }
+    #modalZoomLens img { position: absolute; top: 0; left: 0; max-width: none; display: block; pointer-events: none; will-change: transform; }
+    #modalZoomLens::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #fff3, inset 0 3px 8px #fff5; pointer-events: none; }
+    @media (max-width: 767px) { #modalZoomLens { width: 94px; } }
+    @media (prefers-reduced-motion: reduce) { #modalZoomLens { transition: none; } }
     #modalPhotosBadge, #modalZoomHint { z-index: 20; }
     #modalPhotoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; }
     #modalPhotoFrame #modalImageContainer { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
@@ -684,6 +690,7 @@
           <div id="modalImageContainer" tabindex="0" role="button" aria-label="Zoom product photo" aria-pressed="false" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
             <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
             <div id="modalZoomContent" class="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
+            <div id="modalZoomLens" aria-hidden="true"><img id="modalLensPhoto" alt="" draggable="false" /></div>
             <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 z-20 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
             <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to zoom</span>
           </div>
@@ -1935,6 +1942,37 @@
       updateModalActions();
     }
     let photoScale=1,photoX=0,photoY=0,photoBase=null,nativeGesture=null,wheelTimer;
+    const zoomLens=document.getElementById('modalZoomLens'),lensPhoto=document.getElementById('modalLensPhoto');
+    let lensPoint=null,lensTouch=false;
+    function hideLens(){zoomLens.classList.remove('active');}
+    function updateLens(){
+      if(photoScale<=1.001||!lensPoint){hideLens();return;}
+      const img=modalZoomContent.querySelector('img');
+      if(!img?.naturalWidth||!img.naturalHeight){hideLens();return;}
+      const w=modalImageContainer.clientWidth,h=modalImageContainer.clientHeight,ratio=img.naturalWidth/img.naturalHeight;
+      const iw=Math.min(w,h*ratio)*photoScale,ih=Math.min(h,w/ratio)*photoScale;
+      const left=(w-iw)/2+photoX,top=(h-ih)/2+photoY;
+      const {x,y}=lensPoint;
+      // Do not magnify the decorative blur outside the actual photograph.
+      if(x<left||x>left+iw||y<top||y>top+ih){hideLens();return;}
+      const d=zoomLens.offsetWidth,inner=zoomLens.clientWidth;
+      if(!d||!inner){hideLens();return;}
+      const extra=1.55,scaledW=iw*extra,scaledH=ih*extra;
+      let bx=clampPhoto(x-d/2,4,Math.max(4,w-d-4));
+      let by=clampPhoto(y-d/2,4,Math.max(4,h-d-4));
+      if(lensTouch){
+        // Raise the lens clear of the fingertip, flipping below near the top edge.
+        by=clampPhoto(y-d-16>=4?y-d-16:y+18,4,Math.max(4,h-d-4));
+      }
+      const tx=clampPhoto(inner/2-(x-left)*extra,Math.min(0,inner-scaledW),Math.max(0,(inner-scaledW)/2));
+      const ty=clampPhoto(inner/2-(y-top)*extra,Math.min(0,inner-scaledH),Math.max(0,(inner-scaledH)/2));
+      const source=img.currentSrc||img.src;
+      if(lensPhoto.src!==source)lensPhoto.src=source;
+      lensPhoto.style.width=scaledW+'px';lensPhoto.style.height=scaledH+'px';
+      lensPhoto.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+      zoomLens.style.transform='translate3d('+bx+'px,'+by+'px,0)';
+      zoomLens.classList.add('active');
+    }
     const photoPointers=new Map();
     const clampPhoto=(n,a,b)=>Math.max(a,Math.min(b,n));
     function paintZoom(){
@@ -1947,11 +1985,13 @@
       if(modalImageContainer.classList.contains('zoomed')!==zoomed){modalImageContainer.classList.toggle('zoomed',zoomed);modalImageContainer.setAttribute('aria-pressed',String(zoomed));}
       const hint=zoomed?'Move to explore · Tap to reset':'Tap to zoom';
       if(modalZoomHint.textContent!==hint)modalZoomHint.textContent=hint;
+      updateLens();
     }
-    function resetZoom(){photoScale=1;photoX=photoY=0;photoPointers.clear();photoBase=null;nativeGesture=null;stopTouch();clearTimeout(wheelTimer);modalImageContainer.classList.remove('moving');paintZoom();}
+    function resetZoom(){lensPoint=null;hideLens();photoScale=1;photoX=photoY=0;photoPointers.clear();photoBase=null;nativeGesture=null;stopTouch();clearTimeout(wheelTimer);modalImageContainer.classList.remove('moving');paintZoom();}
     function photoPoint(e){const r=modalImageContainer.getBoundingClientRect();return {x:clampPhoto(e.clientX-r.left,0,r.width),y:clampPhoto(e.clientY-r.top,0,r.height)};}
-    function zoomAt(next,x,y){const newScale=clampPhoto(next,1,5),k=newScale/photoScale,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;photoX=x-cx-(x-cx-photoX)*k;photoY=y-cy-(y-cy-photoY)*k;photoScale=newScale;paintZoom();}
+    function zoomAt(next,x,y){lensPoint={x,y};const newScale=clampPhoto(next,1,5),k=newScale/photoScale,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;photoX=x-cx-(x-cx-photoX)*k;photoY=y-cy-(y-cy-photoY)*k;photoScale=newScale;paintZoom();}
     function followPointer(p){
+      lensPoint=p;lensTouch=false;
       // Keep the selected point under the cursor; moving across the photo explores the corresponding area.
       photoX=(modalImageContainer.clientWidth/2-p.x)*(photoScale-1);
       photoY=(modalImageContainer.clientHeight/2-p.y)*(photoScale-1);
@@ -1961,6 +2001,7 @@
     function beginPhotoGesture(multi){photoBase={...photoGeometry(),scale:photoScale,x0:photoX,y0:photoY,multi};}
     modalImageContainer.addEventListener('pointerdown',e=>{
       if(e.pointerType==='touch'||e.button!==0||photoPointers.size>=2)return;
+      lensTouch=false;lensPoint=photoPoint(e);
       modalImageContainer.setPointerCapture(e.pointerId);
       photoPointers.set(e.pointerId,photoPoint(e));modalImageContainer.classList.add('moving');beginPhotoGesture(photoPointers.size===2);
     });
@@ -1993,7 +2034,7 @@
     function cancelPhotoPointer(e){if(e.pointerType!=='touch'&&photoPointers.has(e.pointerId)){photoPointers.clear();photoBase=null;modalImageContainer.classList.remove('moving');paintZoom();}}
     modalImageContainer.addEventListener('pointercancel',cancelPhotoPointer);
     modalImageContainer.addEventListener('lostpointercapture',cancelPhotoPointer);
-    modalImageContainer.addEventListener('pointerleave',()=>{if(!photoPointers.size&&!touchBase)modalImageContainer.classList.remove('moving');});
+    modalImageContainer.addEventListener('pointerleave',()=>{if(!photoPointers.size&&!touchBase){modalImageContainer.classList.remove('moving');if(!lensTouch){lensPoint=null;hideLens();}}});
     // Native touch handling avoids Safari cancelling a pinch as a page-scroll pointer gesture.
     let touchBase=null,touchIds=new Set();
     function activePhotoTouches(e){return Array.from(e.touches).filter(t=>touchIds.has(t.identifier)).slice(0,2);}
@@ -2004,13 +2045,16 @@
       Array.from(e.changedTouches).forEach(t=>touchIds.add(t.identifier));
       const touches=activePhotoTouches(e);if(!touches.length)return;
       const multi=touches.length>1||!!touchBase?.multi;
+      lensTouch=true;lensPoint=touchGeometry(touches);
       beginTouch(touches,multi);
+      if(photoScale>1.001)updateLens();
       if(touches.length>1||photoScale>1.001){if(e.cancelable)e.preventDefault();modalImageContainer.classList.add('moving');}
     },{passive:false});
     modalImageContainer.addEventListener('touchmove',e=>{
       if(!touchBase)return;
       const touches=activePhotoTouches(e);if(!touches.length)return;
       const p=touchGeometry(touches),b=touchBase;
+      lensTouch=true;lensPoint=p;
       if(touches.length>1){
         if(e.cancelable)e.preventDefault();
         if(b.mode!=='pinch'){beginTouch(touches,true);return;}
@@ -2033,12 +2077,13 @@
       const ending=Array.from(e.changedTouches).find(t=>touchIds.has(t.identifier));
       Array.from(e.changedTouches).forEach(t=>touchIds.delete(t.identifier));
       const left=activePhotoTouches(e),b=touchBase;
-      if(left.length){if(e.cancelable)e.preventDefault();beginTouch(left,true);return;}
+      if(left.length){if(e.cancelable)e.preventDefault();lensPoint=touchGeometry(left);beginTouch(left,true);updateLens();return;}
       if(!ending){stopTouch();return;}
       const p=photoPoint(ending),dx=p.x-b.x,dy=p.y-b.y;
+      lensPoint=p;lensTouch=true;
       if(b.mode!=='scroll'&&e.cancelable)e.preventDefault();
       stopTouch();
-      if(b.multi||b.mode==='scroll')return;
+      if(b.multi||b.mode==='scroll'){updateLens();return;}
       if(photoScale<=1.001&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){selectModalPhoto(sneakers[activeModalIndex].currentPhoto+(dx<0?1:-1));return;}
       if(!b.moved&&Math.hypot(dx,dy)<12&&Date.now()-b.time<500){
         if(photoScale>1.001)resetZoom();else zoomAt(2.5,p.x,p.y);
@@ -2047,13 +2092,13 @@
     modalImageContainer.addEventListener('touchcancel',stopTouch,{passive:true});
     modalImageContainer.addEventListener('wheel',e=>{
       if(!e.ctrlKey&&!e.metaKey&&photoScale<=1.001)return;
-      e.preventDefault();const p=photoPoint(e),f=e.deltaMode===1?16:e.deltaMode===2?modalImageContainer.clientHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;
+      e.preventDefault();const p=photoPoint(e);lensPoint=p;lensTouch=false;const f=e.deltaMode===1?16:e.deltaMode===2?modalImageContainer.clientHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;
       modalImageContainer.classList.add('moving');
       if(e.ctrlKey||e.metaKey||(!e.shiftKey&&Math.abs(dx)<1&&(Math.abs(dy)>=80||e.deltaMode!==0)))zoomAt(photoScale*Math.exp(-dy*.008),p.x,p.y);
       else {photoX-=e.shiftKey&&!dx?dy:dx;photoY-=e.shiftKey?0:dy;paintZoom();}
       clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{if(!photoPointers.size&&!touchBase)modalImageContainer.classList.remove('moving')},120);
     },{passive:false});
-    modalImageContainer.addEventListener('gesturestart',e=>{e.preventDefault();if(touchBase)return;nativeGesture=photoScale;modalImageContainer.classList.add('moving')},{passive:false});
+    modalImageContainer.addEventListener('gesturestart',e=>{e.preventDefault();if(touchBase)return;lensTouch=false;nativeGesture=photoScale;modalImageContainer.classList.add('moving')},{passive:false});
     modalImageContainer.addEventListener('gesturechange',e=>{e.preventDefault();if(touchBase||nativeGesture===null)return;const p=Number.isFinite(e.clientX)?photoPoint(e):{x:modalImageContainer.clientWidth/2,y:modalImageContainer.clientHeight/2};zoomAt(nativeGesture*e.scale,p.x,p.y)},{passive:false});
     modalImageContainer.addEventListener('gestureend',e=>{e.preventDefault();nativeGesture=null;if(!touchBase)modalImageContainer.classList.remove('moving')},{passive:false});
     modalImageContainer.addEventListener('keydown',e=>{
