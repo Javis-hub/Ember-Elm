@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -42,14 +42,12 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .announce-viewport { height: 36px; overflow: hidden; position: relative; }
-    .announce-track { display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .announce-track { display: flex; flex-direction: column; transition: transform 160ms ease-out; }
     .announce-item { height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     details[open] summary svg { transform: rotate(180deg); }
     details summary::-webkit-details-marker { display: none; }
 
-    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .typing-cursor { display: inline-block; width: 3px; height: 0.9em; background-color: #000; margin-left: 4px; vertical-align: middle; animation: blinkCursor 0.8s infinite; }
 
 
     /* Ellaheart signature reveal */
@@ -93,16 +91,14 @@
     @keyframes eeLine {from{transform:scaleX(0)}to{transform:scaleX(1)}}
     @media(prefers-reduced-motion:reduce){#pageLoader{display:none}}
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    /* Show catalogue content immediately; no staggered entry animations. */
 
     /* Smooth slider track for autoplay & color-search slide-in (mobile zoom fix) */
     .card-slider-track {
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transition: transform 170ms ease-out;
     }
     .card-slide {
       width: 100%;
@@ -130,8 +126,8 @@
     #eeStars button {font-size:30px;width:44px;height:44px;color:#aaa}
     #eeStars button.lit {color:#FFE58A;-webkit-text-stroke:.7px #8A6624}
     /* Product detail transitions */
-    #detailsModal {opacity:0;transition:opacity 155ms ease}
-    #detailsModal > div {transform:translateY(20px) scale(.97);transition:transform 205ms cubic-bezier(.2,.8,.25,1)}
+    #detailsModal {opacity:0;transition:opacity 70ms ease-out}
+    #detailsModal > div {transform:translateY(5px);transition:transform 85ms ease-out}
     #detailsModal.ee-visible {opacity:1}
     #detailsModal.ee-visible > div {transform:none}
     @media (prefers-reduced-motion:reduce) {
@@ -155,7 +151,7 @@
     /* Wide product popup: preserve the entire photo and use its blurred backdrop. */
     #modalZoomContent { position: absolute; inset: 0; z-index: 10; }
     #modalZoomContent img { width: 100%; height: 100%; object-fit: contain; }
-    #modalZoomLens { position: absolute; top: 0; left: 0; z-index: 24; width: clamp(94px, 10vw, 132px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; border: 2px solid rgba(255,255,255,.93); background: #161616; box-shadow: 0 5px 20px #0006, 0 0 0 1px #0003, inset 0 0 0 1px #fff8; opacity: 0; visibility: hidden; pointer-events: none; will-change: transform; transition: opacity .12s ease; }
+    #modalZoomLens { position: absolute; top: 0; left: 0; z-index: 24; width: clamp(94px, 10vw, 132px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; border: 2px solid rgba(255,255,255,.93); background: #161616; box-shadow: 0 5px 20px #0006, 0 0 0 1px #0003, inset 0 0 0 1px #fff8; opacity: 0; visibility: hidden; pointer-events: none; will-change: transform; transition: opacity 60ms ease-out; }
     #modalZoomLens.active { opacity: 1; visibility: visible; }
     #modalZoomLens img { position: absolute; top: 0; left: 0; max-width: none; display: block; pointer-events: none; will-change: transform; }
     #modalZoomLens::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #fff3, inset 0 3px 8px #fff5; pointer-events: none; }
@@ -189,6 +185,11 @@
         flex: 1 0 auto;
       }
       #modalThumbnails button { width: 60px; height: 60px; }
+    }
+    /* Keep feedback responsive without affecting the signature loading screen. */
+    .transition, .transition-colors, .transition-opacity, .transition-transform { transition-duration: 90ms !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .announce-track, .card-slider-track, .transition, .transition-colors, .transition-opacity, .transition-transform { transition-duration: 0ms !important; }
     }
 </style>
   <link rel="stylesheet" href="/premium-select.css">
@@ -325,7 +326,7 @@
         </span>
 
         <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase text-black leading-[1.08] min-h-[1.2em]">
-          <span id="typingText"></span><span class="typing-cursor" aria-hidden="true"></span>
+          <span id="typingText"></span>
         </h1>
 
         <p class="text-neutral-700 text-sm sm:text-base max-w-lg mx-auto lg:mx-0 mt-5 leading-relaxed">
@@ -357,18 +358,18 @@
       </div>
 
       <!-- Right: 4-Image Grid from hero/ folder -->
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal" style="transition-delay: 120ms;">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal">
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero1.jpg" alt="Ellaheart Empire featured sneaker 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero1.jpg" alt="Ellaheart Empire featured sneaker 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero2.jpg" alt="Ellaheart Empire featured sneaker 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero2.jpg" alt="Ellaheart Empire featured sneaker 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero3.jpg" alt="Ellaheart Empire featured sneaker 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero3.jpg" alt="Ellaheart Empire featured sneaker 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
         <div class="aspect-square rounded-2xl bg-neutral-100 border border-neutral-200 overflow-hidden">
-          <img src="images/hero4.jpg" alt="Ellaheart Empire featured sneaker 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="images/hero4.jpg" alt="Ellaheart Empire featured sneaker 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
       </div>
     </div>
@@ -444,28 +445,28 @@
             <details class="group py-4" open>
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-black">
                 <span>How do I place an order?</span>
-                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">Tap <strong>View Details</strong> on any sneaker to pick your size and add it to cart, or hit <strong>Order on WhatsApp</strong> directly. Your message automatically includes the shoe photo link and color.</p>
             </details>
             <details class="group py-4">
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-black">
                 <span>How long does delivery take?</span>
-                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">Same-day or next-day dispatch is available depending on your location. Delivery fees are confirmed on WhatsApp before payment.</p>
             </details>
             <details class="group py-4">
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-black">
                 <span>Do I pay before confirming availability?</span>
-                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">No. Always confirm your size and stock on WhatsApp first before making a bank transfer.</p>
             </details>
             <details class="group py-4">
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-black">
                 <span>What sizes are available?</span>
-                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-neutral-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">Our catalogue covers sizes 37–50. Use the size filter pills at the top of the collection to see what fits you.</p>
             </details>
@@ -692,7 +693,7 @@
           <div id="modalPhotoFrame">
           <div id="modalImageContainer" tabindex="0" role="button" aria-label="Zoom product photo" aria-pressed="false" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
             <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
-            <div id="modalZoomContent" class="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
+            <div id="modalZoomContent" class="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-100 ease-out origin-center"></div>
             <div id="modalZoomLens" aria-hidden="true"><img id="modalLensPhoto" alt="" draggable="false" /></div>
             <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 z-20 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
             <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to zoom</span>
@@ -748,7 +749,7 @@
   </div>
 
 <!-- Toast -->
-  <div id="toast" role="status" aria-live="polite" class="w-max max-w-[90vw] text-center fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" role="status" aria-live="polite" class="w-max max-w-[90vw] text-center fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-100"></div>
 
   <script>
     const FULL_NAME = 'Ellaheart Empire';
@@ -779,7 +780,6 @@
       clearTimeout(introTimer);
       clearTimeout(hideTimer);
       pageLoader.classList.add('leaving');
-      observeReveals();
       hideTimer = setTimeout(() => { pageLoader.hidden = true; }, 460);
     }
     const duration = pageLoader.classList.contains('short') ? 260 : 1350;
@@ -832,32 +832,17 @@
       }, { passive: true });
     }
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-    function observeReveals(scope = document) {
-      scope.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
-    }
-
-    // Typing Effect
+    // Rotate complete headlines rather than animating each character.
     const typingPhrases = ['ELLAHEART EMPIRE', 'STEP IN STYLE', 'WALK IN CONFIDENCE'];
     const typingTextEl = document.getElementById('typingText');
-    let phraseIdx = 0, charIdx = 0, isDeleting = false;
-    function runTyping() {
-      const current = typingPhrases[phraseIdx];
-      if (!isDeleting) {
-        typingTextEl.textContent = current.slice(0, charIdx + 1); charIdx++;
-        if (charIdx === current.length) { isDeleting = true; setTimeout(runTyping, 1600); return; }
-      } else {
-        typingTextEl.textContent = current.slice(0, charIdx - 1); charIdx--;
-        if (charIdx === 0) { isDeleting = false; phraseIdx = (phraseIdx + 1) % typingPhrases.length; }
-      }
-      setTimeout(runTyping, isDeleting ? 55 : 95);
+    let phraseIdx = 0;
+    typingTextEl.textContent = typingPhrases[phraseIdx];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        phraseIdx = (phraseIdx + 1) % typingPhrases.length;
+        typingTextEl.textContent = typingPhrases[phraseIdx];
+      }, 3500);
     }
-    runTyping();
 
     // Mobile Menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -1451,14 +1436,14 @@
       if (missing) {
         showToast('Please fill in your delivery details so we can start processing your order.', 4500);
         missing.focus();
-        missing.scrollIntoView({block:'nearest', behavior:'smooth'});
+        missing.scrollIntoView({block:'nearest', behavior:'instant'});
         return null;
       }
       const digits = phone.replace(/\D/g, '');
       if (!/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
         showToast('Please enter a valid phone number so we can reach you about your delivery.', 4500);
         fields[1].focus();
-        fields[1].scrollIntoView({block:'nearest', behavior:'smooth'});
+        fields[1].scrollIntoView({block:'nearest', behavior:'instant'});
         return null;
       }
       const location = deliverySelection(prefix);
@@ -1509,12 +1494,12 @@
       const price = priceForGrade(p, selectedModalGrade);
       if (price === null) {
         showToast('Please choose your preferred grade first.', 4000);
-        document.getElementById('modalGradePicker').scrollIntoView({block:'nearest', behavior:'smooth'});
+        document.getElementById('modalGradePicker').scrollIntoView({block:'nearest', behavior:'instant'});
         return;
       }
       if (!selectedModalSize) {
         showToast('Please select your shoe size before checkout.', 4000);
-        document.getElementById('sizeSelector').scrollIntoView({block:'nearest', behavior:'smooth'});
+        document.getElementById('sizeSelector').scrollIntoView({block:'nearest', behavior:'instant'});
         return;
       }
       const fp = photosOf(p)[p.currentPhoto] || photosOf(p)[0];
@@ -1731,7 +1716,7 @@
         const slidesHtml = s.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${s.name}" loading="lazy" /></div>`).join('');
 
         return `
-          <article class="reveal bg-white border border-neutral-200 rounded-2xl p-2.5 sm:p-4 flex flex-col" style="transition-delay: ${(i % 6) * 50}ms;">
+          <article class="reveal bg-white border border-neutral-200 rounded-2xl p-2.5 sm:p-4 flex flex-col">
             <div data-card-index="${index}" onclick="nextCardImage(${index}, event)" class="relative aspect-square w-full rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200 mb-3 sm:mb-4 cursor-pointer select-none ${isSoldOut ? 'opacity-60' : ''}">
               <div id="track-${index}" class="card-slider-track" style="transform: translateX(-${s.currentPhoto * 100}%);">
                 ${slidesHtml}
@@ -1756,7 +1741,6 @@
           </article>`;
       }).join('');
 
-      observeReveals(productGridEl);
       productGridEl.querySelectorAll('[data-card-index]').forEach((box) => {
         const idx = parseInt(box.dataset.cardIndex, 10);
         attachSwipe(box, () => stepCardImage(idx, 1), () => stepCardImage(idx, -1));
@@ -2218,7 +2202,7 @@
         detailsModal.classList.add('hidden');
         detailsModal.classList.remove('flex');
         if (cartOverlay.classList.contains('hidden') && paymentModal.classList.contains('hidden')) document.body.classList.remove('overflow-hidden');
-      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250);
+      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 90);
     }
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty, selectedModalGrade); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
