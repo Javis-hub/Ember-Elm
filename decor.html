@@ -458,7 +458,7 @@
       <div id="cartItemsContainer"></div>
       <div id="deliveryFormWrapper" class="mt-8 pt-6 border-t border-stone-200 hidden">
         <h3 class="font-display font-bold text-lg text-stone-900 mb-1">Delivery Details</h3>
-        <p class="text-xs text-stone-500 mb-4">Please enter your delivery details so we can get your order ready. Fields marked * are required.</p>
+        <p class="text-xs text-stone-500 mb-4">Please enter your delivery details. Fields marked * are required. Share your exact delivery address with us on WhatsApp.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="custName" type="text" required autocomplete="name" aria-label="Full Name (required)" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
           <input id="custPhone" type="tel" required autocomplete="tel" aria-label="Phone Number (required)" placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
@@ -480,9 +480,6 @@
           </label>
           <p class="text-xs text-stone-600 sm:col-span-2 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
           <p id="custLocationHint" class="hidden text-xs text-stone-600 sm:col-span-2" aria-live="polite"></p>
-          <label class="text-xs font-semibold text-stone-600 sm:col-span-2">Address (optional)
-            <input id="custAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="Enter your address" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
-          </label>
           <textarea id="custNote" rows="2" placeholder="Gift message or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900 resize-none"></textarea>
         </div>
       </div>
@@ -521,7 +518,7 @@
       </div>
       <div id="directDeliveryForm" class="hidden mt-5">
         <h4 class="font-semibold text-sm mb-1">Delivery Details</h4>
-        <p class="text-xs text-stone-500 mb-4">Please enter your delivery details so we can get your order ready. Fields marked * are required.</p>
+        <p class="text-xs text-stone-500 mb-4">Please enter your delivery details. Fields marked * are required. Share your exact delivery address with us on WhatsApp.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="directName" type="text" required autocomplete="name" aria-label="Full Name (required)" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
           <input id="directPhone" type="tel" required autocomplete="tel" aria-label="Phone Number (required)" placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
@@ -543,9 +540,6 @@
           </label>
           <p class="text-xs text-stone-600 sm:col-span-2 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
           <p id="directLocationHint" class="hidden text-xs text-stone-600 sm:col-span-2" aria-live="polite"></p>
-          <label class="text-xs font-semibold text-stone-600 sm:col-span-2">Address (optional)
-            <input id="directAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="Enter your address" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
-          </label>
           <textarea id="directNote" rows="2" placeholder="Gift message or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900 resize-none"></textarea>
         </div>
         <button id="directPaymentBtn" type="button" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm">Make payment</button>
@@ -841,7 +835,7 @@
       const hint = document.getElementById(prefix + 'LocationHint');
       const manual = state === 'Others';
       hint.classList.toggle('hidden', !manual);
-      hint.textContent = manual ? 'Tell us your state and city on WhatsApp. You can also add them in the optional address field.' : '';
+      hint.textContent = manual ? 'Tell us your state, city and exact delivery address on WhatsApp.' : '';
     }
     function updateDeliveryAmounts(prefix, subtotal, delivery) {
       const {state, area, fee} = delivery || {state:'', area:'', fee:null};
@@ -866,8 +860,8 @@
     });
 
     function readDeliveryDetails(prefix) {
-      const fields = ['Name', 'Phone', 'Address', 'Note'].map(key => document.getElementById(prefix + key));
-      const [name, phone, address, note] = fields.map(field => field.value.trim());
+      const fields = ['Name', 'Phone', 'Note'].map(key => document.getElementById(prefix + key));
+      const [name, phone, note] = fields.map(field => field.value.trim());
       const missing = fields.slice(0, 2).find(field => !field.value.trim());
       if (missing) {
         showToast('Please fill in your delivery details so we can start processing your order.', 4500);
@@ -893,13 +887,13 @@
         document.getElementById(prefix + 'Area').focus();
         return null;
       }
-      return {name, phone, address, note, ...location};
+      return {name, phone, note, ...location};
     }
 
     function orderDeliveryText(order, delivery) {
       const feeText = delivery.fee === null ? 'To be confirmed on WhatsApp' : formatNaira(delivery.fee);
       const totalText = delivery.fee === null ? 'As agreed on WhatsApp' : formatNaira(order.total + delivery.fee);
-      return `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\nDelivery fee: ${feeText}\nTotal payable: ${totalText}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nState: ${delivery.state}${delivery.area ? '\nArea: ' + delivery.area : ''}\nAddress: ${delivery.address || 'To be shared on WhatsApp'}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
+      return `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\nDelivery fee: ${feeText}\nTotal payable: ${totalText}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nState: ${delivery.state}${delivery.area ? '\nArea: ' + delivery.area : ''}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
     }
     function deliveryQuoteUrl(order, delivery) {
       const message = 'Hello ' + FULL_NAME + ', please could you confirm the delivery fee and final total for my order before I make payment?' + orderDeliveryText(order, delivery);
@@ -911,7 +905,7 @@
         ? `Hello ${FULL_NAME}, I have made payment of ${payable} for my order, including delivery. Please confirm that you have received the full amount of ${payable} and that my order is ready to be processed.`
         : `Hello ${FULL_NAME}, I have made payment${order ? ' for the order below' : ''}. Please confirm that you have received the full amount we agreed on and that my order is ready to be processed.`;
       if (order && delivery) {
-        message += orderDeliveryText(order, delivery);
+        message += orderDeliveryText(order, delivery) + "\n\nI will share my exact delivery address in this chat.";
       }
       message += "\n\nI'll attach my payment receipt for verification. Thank you!";
       return 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
@@ -1014,7 +1008,7 @@
         directDeliveryForm.classList.remove('hidden');
         paymentContent.classList.add('hidden');
         paymentWhatsappBtn.removeAttribute('href');
-        ['Name','Phone','Address','Note'].forEach(key => {
+        ['Name','Phone','Note'].forEach(key => {
           document.getElementById('direct' + key).value = document.getElementById('cust' + key).value;
         });
         document.getElementById('directState').value = document.getElementById('custState').value;
