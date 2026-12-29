@@ -156,6 +156,7 @@
     #eeGallery button {pointer-events:auto;min-width:44px;height:44px;border-radius:24px;background:#151515aa;border:1px solid #ffffff45;color:white;font-size:23px}
     #eeGallery #eeScale {font-size:14px;padding:0 12px}
     @media(prefers-reduced-motion:reduce){#eeGallery,#eeStage img{transition:none!important}}
+    #clearCartDialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
   </style>
   <link rel="stylesheet" href="/premium-select.css">
 </head>
@@ -503,12 +504,15 @@
   </button>
 
   <!-- Cart Overlay -->
-  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-white text-black flex-col" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div id="cartOverlay" class="fixed inset-0 z-[55] hidden bg-white text-black flex-col" role="dialog" aria-modal="true" aria-label="Shopping cart">
     <div class="border-b border-neutral-200 px-4 sm:px-6 h-16 flex items-center justify-between max-w-4xl w-full mx-auto shrink-0">
       <h2 class="font-display font-bold text-xl sm:text-2xl text-black">Your Cart (<span id="cartHeaderCount">0</span>)</h2>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="clearCartBtn" type="button" disabled class="px-3 py-2 rounded-full border border-neutral-300 text-xs sm:text-sm font-semibold hover:border-black hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition">Clear All</button>
       <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center text-black hover:bg-neutral-100">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
+      </div>
     </div>
     <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-6 max-w-4xl w-full mx-auto">
       <div id="cartItemsContainer"></div>
@@ -633,12 +637,29 @@
     </div>
   </div>
 
+  <dialog id="clearCartDialog" aria-labelledby="clearCartTitle" style="width:calc(100% - 2rem)" class="m-auto max-w-sm rounded-2xl border border-neutral-200 bg-white text-black p-5 sm:p-6 shadow-2xl">
+    <h2 id="clearCartTitle" class="font-display font-bold text-xl">Do you want to empty cart?</h2>
+    <div class="grid grid-cols-2 gap-3 mt-6">
+      <button id="cancelClearCartBtn" type="button" autofocus class="rounded-full border border-neutral-300 py-3 text-sm font-semibold hover:bg-neutral-100 transition">Cancel</button>
+      <button id="confirmClearCartBtn" type="button" class="rounded-full bg-black text-white py-3 text-sm font-semibold hover:opacity-90 transition">Clear Cart</button>
+    </div>
+  </dialog>
+
   <!-- View Details Modal -->
   <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-white text-black rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-neutral-200 relative">
-      <button id="closeModalBtn" type="button" aria-label="Close details" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 border border-neutral-300 flex items-center justify-center text-black hover:bg-neutral-100">
+      <div class="sticky top-0 z-30 flex items-center justify-end gap-2 px-3 py-2 bg-white border-b border-neutral-200">
+  <button id="modalCartBtn" type="button" aria-label="Open shopping cart" class="inline-flex items-center gap-2.5 bg-black text-white px-3.5 py-2 rounded-full shadow-sm hover:bg-neutral-800 transition-transform active:scale-95">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+    <span class="font-semibold text-sm">Cart</span>
+    <span id="modalCartBadge" class="bg-whatsapp text-black text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+  </button>
+      <button id="closeModalBtn" type="button" aria-label="Close details" class="w-9 h-9 rounded-full bg-white/90 border border-neutral-300 flex items-center justify-center text-black hover:bg-neutral-100">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <div class="p-4 sm:p-5 bg-neutral-50 flex flex-col gap-3">
           <div id="modalImageContainer" tabindex="0" role="button" aria-label="Open full-screen photo gallery" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
@@ -1762,7 +1783,9 @@
     function updateCartUI() {
       const items = cart.reduce((a, b) => a + b.qty, 0);
       const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
-      cartBadge.textContent = items; cartHeaderCount.textContent = items; cartTotalEl.textContent = formatNaira(total);
+      cartBadge.textContent = items; cartHeaderCount.textContent = items;
+      document.getElementById('modalCartBadge').textContent = items;
+      document.getElementById('clearCartBtn').disabled = cart.length === 0; cartTotalEl.textContent = formatNaira(total);
       document.getElementById('cartDeliverySummary').classList.toggle('hidden', cart.length === 0);
       updateDeliveryAmounts('cart', total, deliverySelection('cust'));
       checkoutWhatsappBtn.disabled = cart.length === 0;
@@ -1773,18 +1796,63 @@
       }
       cartItemsContainer.innerHTML = cart.map((item, i) => `
         <div class="flex items-center justify-between gap-3 py-4 border-b border-neutral-200">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-16 h-16 rounded-xl bg-neutral-100 border border-neutral-200 shrink-0 overflow-hidden"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" /></div>
-            <div class="min-w-0"><p class="text-[10px] font-semibold uppercase text-neutral-500">${item.brand}</p><h4 class="font-display font-bold text-sm text-black truncate">${item.name}</h4><p class="text-xs text-neutral-600 mt-0.5">Size ${item.size} · ${formatNaira(item.price)}</p>${item.grade ? `<p class="text-xs font-semibold text-neutral-700 mt-0.5">${gradeLabel(item.grade)}</p>` : ''}</div>
-          </div>
+          <button type="button" onclick="openCartItem(${i})" title="View product details" class="flex flex-1 items-center gap-3 min-w-0 text-left rounded-xl group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+            <span class="w-16 h-16 rounded-xl bg-neutral-100 border border-neutral-200 shrink-0 overflow-hidden"><img src="${item.image}" alt="" class="w-full h-full object-cover" /></span>
+            <span class="min-w-0"><span class="block text-[10px] font-semibold uppercase text-neutral-500">${item.brand}</span><span class="block group-hover:underline font-display font-bold text-sm text-black truncate">${item.name}</span><span class="block text-xs text-neutral-600 mt-0.5">Size ${item.size} · ${formatNaira(item.price)}</span>${item.grade ? `<span class="block text-xs font-semibold text-neutral-700 mt-0.5">${gradeLabel(item.grade)}</span>` : ''}</span>
+          </button>
           <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
             <div class="flex items-center gap-1.5"><button type="button" onclick="changeQty(${i}, -1)" class="w-7 h-7 rounded-full border border-neutral-300 font-bold">−</button><span class="w-6 text-center text-sm font-bold">${item.qty}</span><button type="button" onclick="changeQty(${i}, 1)" class="w-7 h-7 rounded-full border border-neutral-300 font-bold">+</button></div>
             <button type="button" onclick="removeCartItem(${i})" class="text-xs font-semibold text-neutral-500 hover:text-black underline">Remove</button>
           </div>
         </div>`).join('');
     }
-    document.getElementById('floatingCartBtn').addEventListener('click', () => { cartOverlay.classList.remove('hidden'); cartOverlay.classList.add('flex'); document.body.classList.add('overflow-hidden'); });
-    document.getElementById('closeCartBtn').addEventListener('click', () => { cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); });
+    const clearCartDialog = document.getElementById('clearCartDialog');
+    let cartReturnFocus = null;
+    function openCart() {
+      cartReturnFocus = document.activeElement;
+      cartOverlay.classList.remove('hidden');
+      cartOverlay.classList.add('flex');
+      detailsModal.inert = true;
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('closeCartBtn').focus({preventScroll:true});
+    }
+    function closeCart(restoreFocus = true) {
+      cartOverlay.classList.add('hidden');
+      cartOverlay.classList.remove('flex');
+      detailsModal.inert = false;
+      if (detailsModal.classList.contains('hidden') && paymentModal.classList.contains('hidden')) document.body.classList.remove('overflow-hidden');
+      if (restoreFocus && cartReturnFocus && cartReturnFocus.isConnected) cartReturnFocus.focus({preventScroll:true});
+      cartReturnFocus = null;
+    }
+    function openCartItem(i) {
+      const entry = cart[i];
+      if (!entry) return;
+      const index = sneakers.findIndex(p => p.id === entry.id);
+      if (index < 0) { showToast('This item is no longer available in the catalogue.'); return; }
+      const product = sneakers[index];
+      let photo = photosOf(product).indexOf(entry.image);
+      if (photo < 0 && entry.color) photo = (product.imageColors || []).findIndex(c => String(c).toLowerCase() === String(entry.color).toLowerCase());
+      setCardImage(index, photo < 0 ? 0 : photo);
+      closeCart(false);
+      openModal(index);
+      if (entry.grade && product.gradeOptions && Object.hasOwn(product.gradeOptions, entry.grade)) selectModalGrade(entry.grade);
+      if (priceForGrade(product, selectedModalGrade) !== null && sneakerHasSize(product.sizes, Number(entry.size))) selectModalSize(Number(entry.size));
+      document.getElementById('closeModalBtn').focus({preventScroll:true});
+    }
+    document.getElementById('floatingCartBtn').addEventListener('click', openCart);
+    document.getElementById('modalCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', () => closeCart());
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      if (cart.length && !clearCartDialog.open) clearCartDialog.showModal();
+    });
+    document.getElementById('cancelClearCartBtn').addEventListener('click', () => clearCartDialog.close());
+    document.getElementById('confirmClearCartBtn').addEventListener('click', () => {
+      cart.length = 0;
+      saveJSON(CART_STORAGE_KEY, cart);
+      updateCartUI();
+      clearCartDialog.close();
+      document.getElementById('closeCartBtn').focus({preventScroll:true});
+    });
 
     checkoutWhatsappBtn.addEventListener('click', () => {
       if (!cart.length) return;
@@ -2062,13 +2130,13 @@
       eeCloseTimer = setTimeout(() => {
         detailsModal.classList.add('hidden');
         detailsModal.classList.remove('flex');
-        document.body.classList.remove('overflow-hidden');
+        if (cartOverlay.classList.contains('hidden') && paymentModal.classList.contains('hidden')) document.body.classList.remove('overflow-hidden');
       }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250);
     }
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty, selectedModalGrade); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open && !gallery.open) { if (!paymentModal.classList.contains('hidden')) { closePaymentModal(); return; } closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open && !gallery.open && !clearCartDialog.open) { if (!paymentModal.classList.contains('hidden')) { closePaymentModal(); return; } if (!cartOverlay.classList.contains('hidden')) { closeCart(); return; } if (!detailsModal.classList.contains('hidden')) closeModal(); } });
     searchInputEl.addEventListener('input', () => {
       if (!searchInputEl.value.trim()) {
         sneakers.forEach((s) => { s.currentPhoto = 0; });
