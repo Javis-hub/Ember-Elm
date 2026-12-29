@@ -505,9 +505,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="custName" type="text" required autocomplete="name" aria-label="Full Name (required)" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
           <input id="custPhone" type="tel" required autocomplete="tel" aria-label="Phone Number (required)" placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
-          <label class="text-xs font-semibold text-neutral-600">State / FCT *
+          <label class="text-xs font-semibold text-neutral-600">State *
             <select id="custState" required autocomplete="address-level1" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black mt-1">
-              <option value="">Select state / FCT</option>
+              <option value="">Select state</option>
               <option value="Lagos">Lagos</option>
               <option value="Edo">Edo</option>
               <option value="Delta">Delta</option>
@@ -568,9 +568,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input id="directName" type="text" required autocomplete="name" aria-label="Full Name (required)" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
           <input id="directPhone" type="tel" required autocomplete="tel" aria-label="Phone Number (required)" placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
-          <label class="text-xs font-semibold text-neutral-600">State / FCT *
+          <label class="text-xs font-semibold text-neutral-600">State *
             <select id="directState" required autocomplete="address-level1" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black mt-1">
-              <option value="">Select state / FCT</option>
+              <option value="">Select state</option>
               <option value="Lagos">Lagos</option>
               <option value="Edo">Edo</option>
               <option value="Delta">Delta</option>
@@ -1355,7 +1355,7 @@
       }
       const location = deliverySelection(prefix);
       if (!(location.state === 'Others' || Object.hasOwn(DELIVERY_RATES, location.state))) {
-        showToast('Please select your delivery state or FCT.', 4500);
+        showToast('Please select your delivery state.', 4500);
         document.getElementById(prefix + 'State').focus();
         return null;
       }
@@ -1370,7 +1370,7 @@
     function orderDeliveryText(order, delivery) {
       const feeText = delivery.fee === null ? 'To be confirmed on WhatsApp' : formatNaira(delivery.fee);
       const totalText = delivery.fee === null ? 'As agreed on WhatsApp' : formatNaira(order.total + delivery.fee);
-      return `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\nDelivery fee: ${feeText}\nTotal payable: ${totalText}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nState / FCT: ${delivery.state}${delivery.area ? '\nArea: ' + delivery.area : ''}\nAddress: ${delivery.address || 'To be shared on WhatsApp'}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
+      return `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\nDelivery fee: ${feeText}\nTotal payable: ${totalText}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nState: ${delivery.state}${delivery.area ? '\nArea: ' + delivery.area : ''}\nAddress: ${delivery.address || 'To be shared on WhatsApp'}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
     }
     function deliveryQuoteUrl(order, delivery) {
       const message = 'Hello ' + FULL_NAME + ', please could you confirm the delivery fee and final total for my order before I make payment?' + orderDeliveryText(order, delivery);
