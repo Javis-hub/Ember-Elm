@@ -137,12 +137,26 @@
 #collection article {color:#46203E;}
   #clearCartDialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
   
-    /* Stretch the photo column to match the product information on two-column layouts. */
-    @media (min-width: 640px) {
-      #modalImageContainer { flex: 1 0 auto; }
-      #modalZoomContent { position: absolute; inset: 0; }
-      #modalThumbnails { flex-shrink: 0; }
-      
+    /* Wide product popup: preserve the entire photo and use its blurred backdrop. */
+    #modalZoomContent { position: absolute; inset: 0; z-index: 10; }
+    #modalZoomContent img { width: 100%; height: 100%; object-fit: contain; }
+    #modalPhotosBadge, #modalZoomHint { z-index: 20; }
+    #modalThumbnails { flex-shrink: 0; }
+    #detailsModal > div > .grid > div { min-width: 0; }
+    @media (min-width: 640px) and (max-width: 767px) {
+      #detailsModal > div > .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (min-width: 768px) {
+      #detailsModal > div { max-width: 1160px; }
+      #detailsModal > div > .grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+      #modalImageContainer {
+        aspect-ratio: auto;
+        height: min(55vw, 640px, calc(92vh - 175px));
+        height: min(55vw, 640px, calc(92dvh - 175px));
+        min-height: 240px;
+        flex: 1 0 auto;
+      }
+      #modalThumbnails button { width: 60px; height: 60px; }
     }
 </style>
   <link rel="stylesheet" href="/premium-select.css">
@@ -628,6 +642,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <div class="p-4 sm:p-5 bg-cream flex flex-col gap-3">
           <div id="modalImageContainer" class="relative aspect-square w-full rounded-xl bg-stone-100 border border-stone-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
+            <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
             <div id="modalZoomContent" class="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
             <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 bg-stone-900/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
             <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 bg-white/90 text-stone-900 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-stone-300 pointer-events-none">Tap to zoom</span>
@@ -1302,7 +1317,8 @@
     function renderModalImageAndThumbs() {
       const p = items[activeModalIndex];
       modalPhotosBadge.textContent = `${p.currentPhoto + 1}/${p.totalPhotos}`;
-      modalZoomContent.innerHTML = `<img src="${p.images[p.currentPhoto]}" alt="${p.name}" class="w-full h-full object-cover" draggable="false" />`;
+      document.getElementById('modalBlurBg').src = p.images[p.currentPhoto];
+      modalZoomContent.innerHTML = `<img src="${p.images[p.currentPhoto]}" alt="${p.name}" class="w-full h-full object-contain" draggable="false" />`;
       modalThumbnails.innerHTML = p.images.map((u, i) => `<button type="button" onclick="selectModalPhoto(${i})" class="w-12 h-12 rounded-lg bg-stone-100 border shrink-0 overflow-hidden ${i === p.currentPhoto ? 'border-stone-900 ring-2 ring-stone-900/15' : 'border-stone-300 opacity-70'}"><img src="${u}" alt="${p.name} ${i + 1}" class="w-full h-full object-cover" /></button>`).join('');
 
       const viewingEl = document.getElementById('modalViewingColor');
