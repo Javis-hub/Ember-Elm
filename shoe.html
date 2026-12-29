@@ -142,22 +142,14 @@
       #contact .ee-contact > * {white-space:nowrap;min-height:44px;padding:10px clamp(8px,3vw,18px);font-size:clamp(11px,3.35vw,14px);gap:0}
     }
     #modalImageContainer {touch-action:pan-y}
+    #modalImageContainer.zoomed { touch-action: none; cursor: zoom-out; }
+    #modalImageContainer.moving #modalZoomContent { transition: none; }
+    #modalZoomContent { transform-origin: center center; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { #modalZoomContent { transition: none !important; } }
+
     #modalZoomContent img {width:100%;height:100%;object-fit:contain}
     #modalThumbnails button[aria-pressed=true]{border-color:#111;opacity:1;box-shadow:inset 0 0 0 1px #111}
-    #eeGallery {inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;overflow:hidden;background:rgba(9,9,11,.95);color:white;opacity:0;transition:opacity .18s}
-    #eeGallery::backdrop {background:#0006;backdrop-filter:blur(8px)}
-    #eeGallery.shown {opacity:1}
-    #eeStage {position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
-    #eeStage.zoomed {cursor:grab}
-    #eeStage.zoomed.moving {cursor:grabbing}
-    #eeStage img {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;will-change:transform}
-    #eeStage:not(.moving) img {transition:transform .2s ease-out}
-    #eeGallery .bar {position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding:14px 18px;pointer-events:none;text-shadow:0 1px 3px #000}
-    #eeGallery .headbar {top:0;padding-top:max(14px,env(safe-area-inset-top));background:linear-gradient(#000a,transparent)}
-    #eeGallery .footbar {bottom:0;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000b);text-align:center}
-    #eeGallery button {pointer-events:auto;min-width:44px;height:44px;border-radius:24px;background:#151515aa;border:1px solid #ffffff45;color:white;font-size:23px}
-    #eeGallery #eeScale {font-size:14px;padding:0 12px}
-    @media(prefers-reduced-motion:reduce){#eeGallery,#eeStage img{transition:none!important}}
+
     #clearCartDialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
   
     /* Wide product popup: preserve the entire photo and use its blurred backdrop. */
@@ -527,7 +519,7 @@
   </footer>
 
   <!-- Floating Cart Button -->
-  <button id="floatingCartBtn" type="button" aria-label="Open shopping cart" class="fixed bottom-20 right-5 z-40 inline-flex items-center gap-2.5 bg-black text-white px-5 py-3.5 rounded-full shadow-xl hover:bg-neutral-800 transition-transform active:scale-95">
+  <button id="floatingCartBtn" type="button" aria-label="Open shopping cart" class="fixed bottom-20 right-5 z-[53] inline-flex items-center gap-2.5 bg-black text-white px-5 py-3.5 rounded-full shadow-xl hover:bg-neutral-800 transition-transform active:scale-95">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
     </svg>
@@ -680,14 +672,8 @@
   <!-- View Details Modal -->
   <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-white text-black rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-neutral-200 relative">
-      <div class="sticky top-0 z-30 flex items-center justify-end gap-2 px-3 py-2 bg-white border-b border-neutral-200">
-  <button id="modalCartBtn" type="button" aria-label="Open shopping cart" class="inline-flex items-center gap-2.5 bg-black text-white px-3.5 py-2 rounded-full shadow-sm hover:bg-neutral-800 transition-transform active:scale-95">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-    </svg>
-    <span class="font-semibold text-sm">Cart</span>
-    <span id="modalCartBadge" class="bg-whatsapp text-black text-xs font-extrabold min-w-[22px] h-[22px] px-1.5 rounded-full inline-flex items-center justify-center">0</span>
-  </button>
+      <div class="sticky top-0 z-30 flex items-center justify-end gap-2 px-3 py-1.5 bg-white border-b border-neutral-200">
+
       <button id="closeModalBtn" type="button" aria-label="Close details" class="w-9 h-9 rounded-full bg-white/90 border border-neutral-300 flex items-center justify-center text-black hover:bg-neutral-100">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
@@ -695,11 +681,11 @@
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <div class="p-4 sm:p-5 bg-neutral-50 flex flex-col gap-3">
           <div id="modalPhotoFrame">
-          <div id="modalImageContainer" tabindex="0" role="button" aria-label="Open full-screen photo gallery" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
+          <div id="modalImageContainer" tabindex="0" role="button" aria-label="Zoom product photo" aria-pressed="false" class="relative aspect-square w-full rounded-xl bg-neutral-900 border border-neutral-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
             <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
             <div id="modalZoomContent" class="relative z-10 w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
             <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 z-20 bg-black/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
-            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to expand</span>
+            <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 z-20 bg-white/90 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full border border-neutral-300 pointer-events-none">Tap to zoom</span>
           </div>
             <button id="modalPrevPhoto" type="button" class="modalPhotoNav modalPhotoNav-left" aria-label="Previous photo" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button id="modalNextPhoto" type="button" class="modalPhotoNav modalPhotoNav-right" aria-label="Next photo" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
@@ -751,19 +737,7 @@
     </div>
   </div>
 
-  <dialog id="eeGallery" aria-label="Product photos">
-    <div id="eeStage"><img id="eeFull" draggable="false" alt=""></div>
-    <div class="bar headbar"><strong id="eeName"></strong>
-      <button id="eeScale" type="button" aria-label="Toggle zoom">1×</button>
-      <button id="eeExit" type="button" aria-label="Close gallery" autofocus>×</button>
-    </div>
-    <div class="bar footbar">
-      <button id="eePrev" type="button" aria-label="Previous photo">‹</button>
-      <div><strong id="eeCount" aria-live="polite"></strong><br>Pinch or double-tap to zoom · Drag to move</div>
-      <button id="eeNext" type="button" aria-label="Next photo">›</button>
-    </div>
-  </dialog>
-  <!-- Toast -->
+<!-- Toast -->
   <div id="toast" role="status" aria-live="polite" class="w-max max-w-[90vw] text-center fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
@@ -1820,7 +1794,7 @@
       const items = cart.reduce((a, b) => a + b.qty, 0);
       const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
       cartBadge.textContent = items; cartHeaderCount.textContent = items;
-      document.getElementById('modalCartBadge').textContent = items;
+
       document.getElementById('clearCartBtn').disabled = cart.length === 0; cartTotalEl.textContent = formatNaira(total);
       document.getElementById('cartDeliverySummary').classList.toggle('hidden', cart.length === 0);
       updateDeliveryAmounts('cart', total, deliverySelection('cust'));
@@ -1876,7 +1850,7 @@
       document.getElementById('closeModalBtn').focus({preventScroll:true});
     }
     document.getElementById('floatingCartBtn').addEventListener('click', openCart);
-    document.getElementById('modalCartBtn').addEventListener('click', openCart);
+
     document.getElementById('closeCartBtn').addEventListener('click', () => closeCart());
     document.getElementById('clearCartBtn').addEventListener('click', () => {
       if (cart.length && !clearCartDialog.open) clearCartDialog.showModal();
@@ -1916,9 +1890,7 @@
     const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
     const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
 
-    const gallery=document.getElementById('eeGallery');
-    const stage=document.getElementById('eeStage');
-    const full=document.getElementById('eeFull');
+    const modalZoomHint=document.getElementById('modalZoomHint');
     const byId=id=>document.getElementById(id);
     const mainShot=new Image();
     mainShot.draggable=false;
@@ -1928,17 +1900,13 @@
     function renderModalImageAndThumbs(){
       const s=sneakers[activeModalIndex], n=s.currentPhoto, src=s.images[n];
       document.getElementById('modalPrevPhoto').hidden=document.getElementById('modalNextPhoto').hidden=s.images.length<2;
-      byId('eePrev').hidden=byId('eeNext').hidden=s.images.length<2;
+
       const name=[s.name,getCurrentColor(s)].filter(Boolean).join(' · ');
-      mainShot.alt=full.alt=name;
+      mainShot.alt=name;
       if(mainShot.getAttribute('src')!==src) mainShot.src=src;
       if(modalBlurBg) modalBlurBg.src=src;
       modalPhotosBadge.textContent=(n+1)+'/'+s.images.length;
-      if(gallery.open){
-        full.src=src;
-        byId('eeName').textContent=name;
-        byId('eeCount').textContent=modalPhotosBadge.textContent;
-      }
+
       warmPhotos=[1,-1].map(offset=>{
         const img=new Image();
         img.src=s.images[(n+offset+s.images.length)%s.images.length];
@@ -1959,166 +1927,88 @@
       const el=byId('modalViewingColor');
       el.textContent='Currently viewing: '+getCurrentColor(s);
       el.classList.toggle('hidden',!getCurrentColor(s));
+      resetZoom();
     }
     function selectModalPhoto(i){
       setCardImage(activeModalIndex,i);
       renderModalImageAndThumbs();
       updateModalActions();
     }
-    const points=new Map();
-    let zoom=1,dx=0,dy=0,base=null,lastTap=null,closing=false,swiped=0;
-    const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-    function paint(){
-      const w=stage.clientWidth,h=stage.clientHeight;
-      const ratio=full.naturalWidth/ full.naturalHeight || 1;
-      const mx=Math.max(0,(Math.min(w,h*ratio)*zoom-w)/2);
-      const my=Math.max(0,(Math.min(h,w/ratio)*zoom-h)/2);
-      dx=clamp(dx,-mx,mx);dy=clamp(dy,-my,my);
-      full.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+zoom+')';
-      byId('eeScale').textContent=Number(zoom.toFixed(1))+'×';
-      stage.classList.toggle('zoomed',zoom>1.001);
+    let photoScale=1,photoX=0,photoY=0,photoBase=null,nativeGesture=null,wheelTimer;
+    const photoPointers=new Map();
+    const clampPhoto=(n,a,b)=>Math.max(a,Math.min(b,n));
+    function paintZoom(){
+      const w=modalImageContainer.clientWidth,h=modalImageContainer.clientHeight,img=modalZoomContent.querySelector('img');
+      const ratio=img?.naturalWidth/img?.naturalHeight||1;
+      const mx=Math.max(0,(Math.min(w,h*ratio)*photoScale-w)/2),my=Math.max(0,(Math.min(h,w/ratio)*photoScale-h)/2);
+      photoX=clampPhoto(photoX,-mx,mx);photoY=clampPhoto(photoY,-my,my);
+      modalZoomContent.style.transform='translate3d('+photoX+'px,'+photoY+'px,0) scale('+photoScale+')';
+      const zoomed=photoScale>1.001;
+      modalImageContainer.classList.toggle('zoomed',zoomed);
+      modalImageContainer.setAttribute('aria-pressed',String(zoomed));
+      modalZoomHint.textContent=zoomed?'Move to explore · Tap to reset':'Tap to zoom';
     }
-    function resetZoom(){zoom=1;dx=dy=0;paint()}
-    function zoomAt(next,x=stage.clientWidth/2,y=stage.clientHeight/2){
-      const scale=clamp(next,1,5),k=scale/zoom,cx=stage.clientWidth/2,cy=stage.clientHeight/2;
-      dx=x-cx-(x-cx-dx)*k;dy=y-cy-(y-cy-dy)*k;zoom=scale;paint();
+    function resetZoom(){photoScale=1;photoX=photoY=0;photoPointers.clear();photoBase=null;nativeGesture=null;clearTimeout(wheelTimer);modalImageContainer.classList.remove('moving');paintZoom();}
+    function photoPoint(e){const r=modalImageContainer.getBoundingClientRect();return {x:clampPhoto(e.clientX-r.left,0,r.width),y:clampPhoto(e.clientY-r.top,0,r.height)};}
+    function zoomAt(next,x,y){const newScale=clampPhoto(next,1,5),k=newScale/photoScale,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;photoX=x-cx-(x-cx-photoX)*k;photoY=y-cy-(y-cy-photoY)*k;photoScale=newScale;paintZoom();}
+    function followPointer(p){
+      // Keep the selected point under the cursor; moving across the photo explores the corresponding area.
+      photoX=(modalImageContainer.clientWidth/2-p.x)*(photoScale-1);
+      photoY=(modalImageContainer.clientHeight/2-p.y)*(photoScale-1);
+      paintZoom();
     }
-    function toggleScale(x=stage.clientWidth/2,y=stage.clientHeight/2){
-      if(zoom>1)return resetZoom();
-      zoomAt(2.5,x,y);
-    }
-    function localPoint(e,el=stage){
-      const r=el.getBoundingClientRect();
-      return {x:Math.max(0,Math.min(r.width,e.clientX-r.left)),y:Math.max(0,Math.min(r.height,e.clientY-r.top))};
-    }
-    function wheelScale(e){
-      const factor=e.deltaMode===1?16:e.deltaMode===2?stage.clientHeight:1;
-      return {x:e.deltaX*factor,y:e.deltaY*factor};
-    }
-    function wheelGesture(e){
-      if(closing||!gallery.open)return;
-      e.preventDefault();
-      const p=localPoint(e),d=wheelScale(e);
-      stage.classList.add('moving');
-      if(e.ctrlKey||e.metaKey||(!e.shiftKey&&Math.abs(d.x)<1&&(zoom===1||Math.abs(d.y)>=80||e.deltaMode!==0))){
-        zoomAt(zoom*Math.exp(-d.y*.008),p.x,p.y);
-      }else if(zoom>1){
-        dx-=e.shiftKey&&!d.x?d.y:d.x;dy-=e.shiftKey?0:d.y;paint();
-      }
-      clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{if(!points.size)stage.classList.remove('moving')},120);
-    }
-    let wheelTimer,gestureBase=null;
-    stage.addEventListener('wheel',wheelGesture,{passive:false});
-    // Safari supplies native trackpad pinch events rather than Ctrl+wheel.
-    stage.addEventListener('gesturestart',e=>{e.preventDefault();gestureBase=zoom;stage.classList.add('moving')},{passive:false});
-    stage.addEventListener('gesturechange',e=>{e.preventDefault();if(gestureBase===null)return;const p=Number.isFinite(e.clientX)?localPoint(e):{x:stage.clientWidth/2,y:stage.clientHeight/2};zoomAt(gestureBase*e.scale,p.x,p.y)},{passive:false});
-    stage.addEventListener('gestureend',e=>{e.preventDefault();gestureBase=null;if(!points.size)stage.classList.remove('moving')},{passive:false});
-    modalImageContainer.addEventListener('wheel',e=>{
-      if(!e.ctrlKey&&!e.metaKey)return;
-      e.preventDefault();const r=modalImageContainer.getBoundingClientRect(),p=localPoint(e,modalImageContainer),d=wheelScale(e);
-      showGallery();zoomAt(zoom*Math.exp(-d.y*.008),p.x/r.width*stage.clientWidth,p.y/r.height*stage.clientHeight);
-    },{passive:false});
-    function stepGallery(d){
-      lastTap=null;resetZoom();
-      selectModalPhoto(sneakers[activeModalIndex].currentPhoto+d);
-    }
-    function clearGesture(){
-      points.clear();base=null;stage.classList.remove('moving');
-    }
-    function showGallery(){
-      if(gallery.open||closing)return;
-      gallery.showModal();
-      full.src=mainShot.src;
-      byId('eeName').textContent=mainShot.alt;
-      byId('eeCount').textContent=modalPhotosBadge.textContent;
-      resetZoom();
-      void gallery.offsetWidth;
-      gallery.classList.add('shown');
-    }
-    function dismissGallery(){
-      if(!gallery.open||closing)return;
-      closing=true;clearGesture();lastTap=null;
-      gallery.classList.remove('shown');
-      setTimeout(()=>{
-        gallery.close();closing=false;resetZoom();
-        modalImageContainer.focus({preventScroll:true});
-      },matchMedia('(prefers-reduced-motion: reduce)').matches?0:180);
-    }
-    function swipeModal(d){swiped=Date.now();stepGallery(d)}
-    attachSwipe(modalImageContainer,()=>swipeModal(1),()=>swipeModal(-1));
-    modalImageContainer.onclick=()=>{if(Date.now()-swiped>350)showGallery()};
-    modalImageContainer.onkeydown=e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();showGallery()}
-    };
-    byId('eeExit').onclick=dismissGallery;
-    byId('eeScale').onclick=()=>toggleScale();
-    byId('eePrev').onclick=()=>stepGallery(-1);
-    byId('eeNext').onclick=()=>stepGallery(1);
-    gallery.querySelectorAll('button').forEach(btn=>{
-      let lastTouch=0;
-      const action=btn.onclick;
-      btn.onpointerup=e=>{
-        if(e.pointerType!=='touch'||!e.isPrimary||document.elementFromPoint(e.clientX,e.clientY)!==btn)return;
-        lastTouch=Date.now();action();
-      };
-      btn.onclick=e=>{if(!e.detail||Date.now()-lastTouch>500)action()};
+    function photoGeometry(){const [a,b=a]=photoPointers.values();return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
+    function beginPhotoGesture(multi){photoBase={...photoGeometry(),scale:photoScale,x0:photoX,y0:photoY,multi};}
+    modalImageContainer.addEventListener('pointerdown',e=>{
+      if(e.button!==0||photoPointers.size>=2)return;
+      modalImageContainer.setPointerCapture(e.pointerId);
+      photoPointers.set(e.pointerId,photoPoint(e));modalImageContainer.classList.add('moving');beginPhotoGesture(photoPointers.size===2);
     });
-    gallery.oncancel=e=>{e.preventDefault();dismissGallery()};
-    gallery.onkeydown=e=>{
-      if(e.key==='ArrowLeft')stepGallery(-1);
-      if(e.key==='ArrowRight')stepGallery(1);
-    };
-    full.onload=paint;
-    window.addEventListener('resize',()=>{if(gallery.open)paint()});
-    function geometry(){
-      const [a,b=a]=points.values();
-      return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};
-    }
-    function beginGesture(multi){
-      base={...geometry(),zoom,dx,dy,multi,time:Date.now()};
-    }
-    stage.onpointerdown=e=>{
-      if(closing||points.size>=2||e.button!==0)return;
-      stage.setPointerCapture(e.pointerId);
-      points.set(e.pointerId,localPoint(e));
-      stage.classList.add('moving');
-      if(points.size===2)lastTap=null;
-      beginGesture(points.size===2);
-    };
-    stage.onpointermove=e=>{
-      if(!points.has(e.pointerId))return;
-      points.set(e.pointerId,localPoint(e));
-      const p=geometry();
-      if(points.size===2){
-        zoom=clamp(base.zoom*p.d/Math.max(base.d,1),1,5);
-        const k=zoom/base.zoom,cx=stage.clientWidth/2,cy=stage.clientHeight/2;
-        dx=p.x-cx-(base.x-cx-base.dx)*k;
-        dy=p.y-cy-(base.y-cy-base.dy)*k;
-        paint();
-      }else if(zoom>1){
-        dx=base.dx+p.x-base.x;dy=base.dy+p.y-base.y;paint();
-      }else if(!base.multi){
-        const x=p.x-base.x,y=p.y-base.y;
-        full.style.transform=Math.abs(x)>Math.abs(y)?'translateX('+x*.45+'px)':'translateY('+Math.max(y,0)*.7+'px)';
+    modalImageContainer.addEventListener('pointermove',e=>{
+      const current=photoPoint(e);
+      if(!photoPointers.has(e.pointerId)){
+        if(photoScale>1.001&&(e.pointerType==='mouse'||e.pointerType==='pen')){modalImageContainer.classList.add('moving');followPointer(current);}
+        return;
       }
-    };
-    stage.onpointerup=e=>{
-      if(!points.delete(e.pointerId))return;
-      if(points.size){beginGesture(true);return}
-      const p=localPoint(e),x=p.x-base.x,y=p.y-base.y,t=Date.now(),start=base;
-      clearGesture();paint();
-      if(start.multi)return;
-      if(zoom===1 && y>80 && y>Math.abs(x)*1.2)return dismissGallery();
-      if(zoom===1 && Math.abs(x)>45 && Math.abs(x)>Math.abs(y))return stepGallery(x<0?1:-1);
-      if(Math.hypot(x,y)>12||t-start.time>350){lastTap=null;return}
-      if(lastTap&&t-lastTap.t<320&&Math.hypot(p.x-lastTap.x,p.y-lastTap.y)<40){
-        lastTap=null;toggleScale(p.x,p.y);
-      }else lastTap={x:p.x,y:p.y,t};
-    };
-    stage.onpointercancel=stage.onlostpointercapture=e=>{
-      if(points.has(e.pointerId)){clearGesture();paint()}
-    };
-
+      if(!photoBase)return;
+      photoPointers.set(e.pointerId,current);const p=photoGeometry();
+      if(photoPointers.size===2){
+        photoScale=clampPhoto(photoBase.scale*p.d/Math.max(photoBase.d,1),1,5);
+        const k=photoScale/photoBase.scale,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;
+        photoX=p.x-cx-(photoBase.x-cx-photoBase.x0)*k;photoY=p.y-cy-(photoBase.y-cy-photoBase.y0)*k;paintZoom();
+      }else if(photoScale>1.001){
+        if(e.pointerType==='mouse'||e.pointerType==='pen')followPointer(current);
+        else {photoX=photoBase.x0+p.x-photoBase.x;photoY=photoBase.y0+p.y-photoBase.y;paintZoom();}
+      }
+    });
+    modalImageContainer.addEventListener('pointerup',e=>{
+      if(!photoPointers.delete(e.pointerId)||!photoBase)return;
+      if(photoPointers.size){beginPhotoGesture(true);return;}
+      const p=photoPoint(e),b=photoBase,dx=p.x-b.x,dy=p.y-b.y;photoBase=null;modalImageContainer.classList.remove('moving');
+      if(b.multi)return;
+      if(photoScale<=1.001&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){selectModalPhoto(sneakers[activeModalIndex].currentPhoto+(dx<0?1:-1));return;}
+      if(Math.hypot(dx,dy)<12){if(photoScale>1.001)resetZoom();else zoomAt(2.5,p.x,p.y);}
+    });
+    function cancelPhotoPointer(e){if(photoPointers.has(e.pointerId)){photoPointers.clear();photoBase=null;modalImageContainer.classList.remove('moving');paintZoom();}}
+    modalImageContainer.addEventListener('pointercancel',cancelPhotoPointer);
+    modalImageContainer.addEventListener('lostpointercapture',cancelPhotoPointer);
+    modalImageContainer.addEventListener('pointerleave',()=>{if(!photoPointers.size)modalImageContainer.classList.remove('moving');});
+    modalImageContainer.addEventListener('wheel',e=>{
+      if(!e.ctrlKey&&!e.metaKey&&photoScale<=1.001)return;
+      e.preventDefault();const p=photoPoint(e),f=e.deltaMode===1?16:e.deltaMode===2?modalImageContainer.clientHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;
+      modalImageContainer.classList.add('moving');
+      if(e.ctrlKey||e.metaKey||(!e.shiftKey&&Math.abs(dx)<1&&(Math.abs(dy)>=80||e.deltaMode!==0)))zoomAt(photoScale*Math.exp(-dy*.008),p.x,p.y);
+      else {photoX-=e.shiftKey&&!dx?dy:dx;photoY-=e.shiftKey?0:dy;paintZoom();}
+      clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{if(!photoPointers.size)modalImageContainer.classList.remove('moving')},120);
+    },{passive:false});
+    modalImageContainer.addEventListener('gesturestart',e=>{e.preventDefault();nativeGesture=photoScale;modalImageContainer.classList.add('moving')},{passive:false});
+    modalImageContainer.addEventListener('gesturechange',e=>{e.preventDefault();if(nativeGesture===null)return;const p=Number.isFinite(e.clientX)?photoPoint(e):{x:modalImageContainer.clientWidth/2,y:modalImageContainer.clientHeight/2};zoomAt(nativeGesture*e.scale,p.x,p.y)},{passive:false});
+    modalImageContainer.addEventListener('gestureend',e=>{e.preventDefault();nativeGesture=null;modalImageContainer.classList.remove('moving')},{passive:false});
+    modalImageContainer.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();if(photoScale>1.001)resetZoom();else zoomAt(2.5,modalImageContainer.clientWidth/2,modalImageContainer.clientHeight/2);}
+      if(e.key==='Escape'&&photoScale>1.001){e.preventDefault();e.stopPropagation();resetZoom();}
+    });
+    window.addEventListener('resize',()=>{if(!detailsModal.classList.contains('hidden'))paintZoom()});
     document.getElementById('modalPrevPhoto').addEventListener('click',()=>selectModalPhoto(sneakers[activeModalIndex].currentPhoto-1));
     document.getElementById('modalNextPhoto').addEventListener('click',()=>selectModalPhoto(sneakers[activeModalIndex].currentPhoto+1));
     function updateModalActions() {
@@ -2202,6 +2092,7 @@
     }
     function closeModal() {
       if (!detailsModal.classList.contains('ee-visible')) return;
+      resetZoom();
       detailsModal.classList.remove('ee-visible');
       eeCloseTimer = setTimeout(() => {
         detailsModal.classList.add('hidden');
@@ -2212,7 +2103,7 @@
     modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty, selectedModalGrade); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open && !gallery.open && !clearCartDialog.open) { if (!paymentModal.classList.contains('hidden')) { closePaymentModal(); return; } if (!cartOverlay.classList.contains('hidden')) { closeCart(); return; } if (!detailsModal.classList.contains('hidden')) closeModal(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open && !clearCartDialog.open) { if (!paymentModal.classList.contains('hidden')) { closePaymentModal(); return; } if (!cartOverlay.classList.contains('hidden')) { closeCart(); return; } if (!detailsModal.classList.contains('hidden')) closeModal(); } });
     searchInputEl.addEventListener('input', () => {
       if (!searchInputEl.value.trim()) {
         sneakers.forEach((s) => { s.currentPhoto = 0; });
