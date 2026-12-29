@@ -501,11 +501,11 @@
       <div id="cartItemsContainer"></div>
       <div id="deliveryFormWrapper" class="mt-8 pt-6 border-t border-neutral-200 hidden">
         <h3 class="font-display font-bold text-lg text-black mb-1">Delivery Details</h3>
-        <p class="text-xs text-neutral-500 mb-4">Fill these in so your WhatsApp order is ready to process immediately.</p>
+        <p class="text-xs text-neutral-500 mb-4">Please enter your delivery details so we can get your order ready. Fields marked * are required.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="custName" type="text" placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
-          <input id="custPhone" type="tel" placeholder="Phone Number" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
-          <input id="custAddress" type="text" placeholder="City &amp; Delivery Address" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+          <input id="custName" type="text" required autocomplete="name" aria-label="Full Name (required)" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+          <input id="custPhone" type="tel" required autocomplete="tel" aria-label="Phone Number (required)" placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+          <input id="custAddress" type="text" required autocomplete="street-address" aria-label="City &amp; Delivery Address (required)" placeholder="City &amp; Delivery Address *" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
           <textarea id="custNote" rows="2" placeholder="Color preference or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black resize-none"></textarea>
         </div>
       </div>
@@ -517,9 +517,9 @@
           <span id="cartTotal" class="font-display font-extrabold text-2xl text-black">₦0</span>
         </div>
         <button id="checkoutWhatsappBtn" type="button" class="w-full py-3.5 px-6 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
-          Continue to payment
+          Make payment
         </button>
-        <p class="text-xs text-neutral-500 text-center mt-1">Confirm your order, then send proof of payment on WhatsApp.</p>
+        <p class="text-xs text-neutral-500 text-center mt-1">Complete your delivery details before payment, then send your receipt on WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -534,6 +534,18 @@
       <div id="checkoutAmountRow" class="hidden mt-4 rounded-xl border border-neutral-200 px-4 py-3 flex items-center justify-between gap-3">
         <span class="text-sm font-medium">Order subtotal</span><strong id="checkoutAmount" class="text-lg font-display"></strong>
       </div>
+      <div id="directDeliveryForm" class="hidden mt-5">
+        <h4 class="font-semibold text-sm mb-1">Delivery Details</h4>
+        <p class="text-xs text-neutral-500 mb-4">Please enter your delivery details so we can get your order ready. Fields marked * are required.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="directName" type="text" required autocomplete="name" aria-label="Full Name (required)" placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+          <input id="directPhone" type="tel" required autocomplete="tel" aria-label="Phone Number (required)" placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+          <input id="directAddress" type="text" required autocomplete="street-address" aria-label="City &amp; Delivery Address (required)" placeholder="City &amp; Delivery Address *" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+          <textarea id="directNote" rows="2" placeholder="Color preference or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black resize-none"></textarea>
+        </div>
+        <button id="directPaymentBtn" type="button" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm">Make payment</button>
+      </div>
+      <div id="paymentContent">
       <p class="text-xs text-neutral-500 mt-1">Confirm availability and delivery fee on WhatsApp before transferring.</p>
       <div class="mt-5 p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2 text-sm">
         <div class="flex justify-between"><span class="text-neutral-500">Bank</span><span id="bankNameText" class="font-semibold text-black"></span></div>
@@ -550,12 +562,13 @@
       <div class="mt-4 border-t border-neutral-200 pt-4">
         <h4 class="font-semibold text-sm">How to complete your payment</h4>
         <ol class="mt-2 space-y-2 text-sm list-decimal pl-5">
-          <li>Send your order on WhatsApp to confirm availability and the final amount.</li>
+          <li>If you haven't already, confirm availability and the final amount, including delivery, with us on WhatsApp before paying.</li>
           <li>Transfer the confirmed amount to the account above.</li>
-          <li>Attach your payment receipt or screenshot in the same WhatsApp chat, along with your name.</li>
+          <li>Once you've paid, tap the button below and attach your payment receipt or screenshot to the WhatsApp message.</li>
         </ol>
         <p class="mt-3 text-xs text-neutral-600">Your order is confirmed after the store verifies your payment.</p>
-        <a id="paymentWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black text-center font-semibold text-sm block">Send proof on WhatsApp</a>
+        <a id="paymentWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black text-center font-semibold text-sm block">I've paid — send proof on WhatsApp</a>
+      </div>
       </div>
     </div>
   </div>
@@ -608,7 +621,7 @@
           </div>
           <div class="mt-auto pt-5 flex flex-col gap-2.5">
             <button id="modalAddToCartBtn" type="button" disabled class="w-full py-2.5 px-4 rounded-full bg-black text-white font-semibold text-sm hover:bg-neutral-800 transition-colors disabled:opacity-35 disabled:cursor-not-allowed">Add to Cart</button>
-            <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors">Order on WhatsApp</a>
+            <button id="modalWhatsappBtn" type="button" onclick="openProductCheckout()" class="w-full py-2.5 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors">Order on WhatsApp</button>
           </div>
         </div>
       </div>
@@ -628,7 +641,7 @@
     </div>
   </dialog>
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" role="status" aria-live="polite" class="w-max max-w-[90vw] text-center fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-black text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
     const FULL_NAME = 'Ellaheart Empire';
@@ -1030,9 +1043,9 @@
 
     const whatsappIcon = `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>`;
     const formatNaira = (a) => `₦${a.toLocaleString('en-NG')}`;
-    const showToast = (msg) => {
+    const showToast = (msg, duration = 2200) => {
       toastEl.textContent = msg; toastEl.classList.replace('opacity-0', 'opacity-100');
-      clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.replace('opacity-100', 'opacity-0'), 2200);
+      clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.replace('opacity-100', 'opacity-0'), duration);
     };
     const sneakerHasSize = (str, target) => {
       if (target === 'All') return true;
@@ -1048,14 +1061,49 @@
       return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
     }
 
-    const paymentInstructions = '\n\nPlease confirm availability and delivery fee before I transfer. I will attach my payment receipt or screenshot in this chat after payment.';
-    const orderCardText = (p, sizeText = '', qty = 1) => {
+    function readDeliveryDetails(prefix) {
+      const fields = ['Name', 'Phone', 'Address', 'Note'].map(key => document.getElementById(prefix + key));
+      const [name, phone, address, note] = fields.map(field => field.value.trim());
+      const missing = fields.slice(0, 3).find(field => !field.value.trim());
+      if (missing) {
+        showToast('Please fill in your delivery details so we can start processing your order.', 4500);
+        missing.focus();
+        missing.scrollIntoView({block:'nearest', behavior:'smooth'});
+        return null;
+      }
+      const digits = phone.replace(/\D/g, '');
+      if (!/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+        showToast('Please enter a valid phone number so we can reach you about your delivery.', 4500);
+        fields[1].focus();
+        fields[1].scrollIntoView({block:'nearest', behavior:'smooth'});
+        return null;
+      }
+      return {name, phone, address, note};
+    }
+
+    function paidOrderUrl(order, delivery) {
+      let message = `Hello ${FULL_NAME}, I have made payment${order ? ' for the order below' : ''}. Please could you confirm that you have received my transfer?`;
+      if (order && delivery) {
+        message += `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nAddress: ${delivery.address}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
+      }
+      message += "\n\nI'll attach my payment receipt for verification. Thank you!";
+      return 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
+    }
+
+    function openProductCheckout() {
+      const p = sneakers[activeModalIndex];
+      if (!p || p.inStock === false) return;
+      if (!selectedModalSize) {
+        showToast('Please select your shoe size before checkout.', 4000);
+        document.getElementById('sizeSelector').scrollIntoView({block:'nearest', behavior:'smooth'});
+        return;
+      }
       const fp = photosOf(p)[p.currentPhoto] || photosOf(p)[0];
       const color = getCurrentColor(p);
-      const nameWithColor = color ? `${p.name} (${color})` : p.name;
-      return `Hello ${FULL_NAME}, I am interested in buying ${nameWithColor}${qty > 1 ? ` (x${qty})` : ''}, price ${formatNaira(p.price * qty)}${sizeText ? `, size ${sizeText}` : ''}. Please, is this available?${fp ? `\n${photoUrl(fp)}` : ''}`;
-    };
-    const waOrderUrl = (p, s = '', q = 1) => `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(orderCardText(p, s, q) + paymentInstructions)}`;
+      const total = p.price * modalQty;
+      const line = `- ${p.name}${color ? ' (' + color + ')' : ''} (Size ${selectedModalSize}) x${modalQty}: ${formatNaira(total)}${fp ? '\n' + photoUrl(fp) : ''}`;
+      openPaymentModal({lines:[line], total});
+    }
 
     function findMatchingPhotoIndex(s, query) {
       if (!query) return -1;
@@ -1078,8 +1126,6 @@
       s.currentPhoto = ((photoIdx % s.totalPhotos) + s.totalPhotos) % s.totalPhotos;
       const track = document.getElementById(`track-${index}`);
       const counter = document.getElementById(`counter-${index}`);
-      const orderLink = track?.closest('article')?.querySelector('a[href*="wa.me"]');
-      if (orderLink) orderLink.href = waOrderUrl(s);
       if (track) track.style.transform = `translateX(-${s.currentPhoto * 100}%)`;
       if (counter) counter.textContent = `${s.currentPhoto + 1}/${s.totalPhotos}`;
     }
@@ -1110,19 +1156,44 @@
     const paymentModal = document.getElementById('paymentModal');
     const paymentWhatsappBtn = document.getElementById('paymentWhatsappBtn');
     let paymentReturnFocus = null;
-    function openPaymentModal(orderUrl = '', amount = null) {
-      const isCheckout = typeof orderUrl === 'string' && !!orderUrl;
+    let pendingCheckout = null;
+    const directDeliveryForm = document.getElementById('directDeliveryForm');
+    const paymentContent = document.getElementById('paymentContent');
+    function revealPayment(order, delivery) {
+      directDeliveryForm.classList.add('hidden');
+      paymentContent.classList.remove('hidden');
+      paymentWhatsappBtn.href = paidOrderUrl(order, delivery);
+    }
+    function openPaymentModal(order = null, delivery = null) {
       paymentReturnFocus = document.activeElement;
-      document.getElementById('paymentHeading').textContent = isCheckout ? 'Checkout & Payment' : 'Payment & Delivery';
-      document.getElementById('checkoutAmountRow').classList.toggle('hidden', !isCheckout || amount === null);
-      document.getElementById('checkoutAmount').textContent = amount === null ? '' : formatNaira(amount);
-      paymentWhatsappBtn.href = isCheckout ? orderUrl : 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent('Hello ' + FULL_NAME + ', I would like to send my proof of payment.');
-      paymentWhatsappBtn.textContent = isCheckout ? 'Continue to WhatsApp' : 'Send proof on WhatsApp';
+      pendingCheckout = order;
+      document.getElementById('paymentHeading').textContent = order ? 'Checkout & Payment' : 'Payment & Delivery';
+      document.getElementById('checkoutAmountRow').classList.toggle('hidden', !order);
+      document.getElementById('checkoutAmount').textContent = order ? formatNaira(order.total) : '';
+      if (order && !delivery) {
+        directDeliveryForm.classList.remove('hidden');
+        paymentContent.classList.add('hidden');
+        paymentWhatsappBtn.removeAttribute('href');
+        ['Name','Phone','Address','Note'].forEach(key => {
+          document.getElementById('direct' + key).value = document.getElementById('cust' + key).value;
+        });
+      } else {
+        revealPayment(order, delivery);
+      }
       paymentModal.classList.remove('hidden');
       paymentModal.classList.add('flex');
+      paymentModal.firstElementChild.scrollTop = 0;
       document.body.classList.add('overflow-hidden');
       document.getElementById('closePaymentBtn').focus({preventScroll:true});
     }
+    document.getElementById('directPaymentBtn').addEventListener('click', () => {
+      if (!pendingCheckout) return;
+      const delivery = readDeliveryDetails('direct');
+      if (!delivery) return;
+      revealPayment(pendingCheckout, delivery);
+      paymentModal.firstElementChild.scrollTop = 0;
+      document.getElementById('closePaymentBtn').focus({preventScroll:true});
+    });
     function closePaymentModal() {
       if (paymentModal.classList.contains('hidden')) return;
       paymentModal.classList.add('hidden');
@@ -1131,14 +1202,10 @@
       if (!otherOpen) document.body.classList.remove('overflow-hidden');
       if (paymentReturnFocus && paymentReturnFocus.isConnected) paymentReturnFocus.focus({preventScroll:true});
       paymentReturnFocus = null;
+      pendingCheckout = null;
+      paymentWhatsappBtn.removeAttribute('href');
     }
     paymentModal.addEventListener('click', e => { if (e.target === paymentModal) closePaymentModal(); });
-    document.addEventListener('click', e => {
-      const link = e.target.closest('a[data-order-total]');
-      if (!link || e.defaultPrevented || e.button !== 0 || !link.hasAttribute('href')) return;
-      e.preventDefault();
-      openPaymentModal(link.href, Number(link.dataset.orderTotal));
-    });
     async function copyBankDetails() {
       try {
         await navigator.clipboard.writeText(CONFIG.accountNumber);
@@ -1191,7 +1258,7 @@
         const index = sneakers.indexOf(s);
         const isSoldOut = s.inStock === false;
         const badgeHtml = isSoldOut ? `<span class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Sold Out</span>` : s.badge ? `<span class="absolute top-2 left-2 z-10 bg-black text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${s.badge}</span>` : '';
-        const waBtn = isSoldOut ? `<span class="w-full py-2 px-3 rounded-full bg-neutral-200 text-neutral-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center cursor-not-allowed">Sold Out</span>` : `<a data-order-total="${s.price}" href="${waOrderUrl(s)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors">${whatsappIcon}<span class="truncate">Order on WhatsApp</span></a>`;
+        const waBtn = isSoldOut ? `<span class="w-full py-2 px-3 rounded-full bg-neutral-200 text-neutral-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center cursor-not-allowed">Sold Out</span>` : `<button type="button" onclick="openModal(${index})" class="w-full py-2 px-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-black font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors">${whatsappIcon}<span class="truncate">Order on WhatsApp</span></button>`;
         const slidesHtml = s.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${s.name}" loading="lazy" /></div>`).join('');
 
         return `
@@ -1287,19 +1354,15 @@
 
     checkoutWhatsappBtn.addEventListener('click', () => {
       if (!cart.length) return;
+      const delivery = readDeliveryDetails('cust');
+      if (!delivery) return;
       const lines = cart.map((item) => {
         const sn = sneakers.find((s) => s.id === item.id);
         const fp = item.image || (sn ? photosOf(sn)[0] : '');
         return `- ${item.name} (Size ${item.size}) x${item.qty}: ${formatNaira(item.price * item.qty)}${fp ? `\n${photoUrl(fp)}` : ''}`;
       });
       const total = cart.reduce((sum, it) => sum + it.price * it.qty, 0);
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const address = document.getElementById('custAddress').value.trim();
-      const note = document.getElementById('custNote').value.trim();
-      let db = '';
-      if (name || phone || address || note) db = `\n\nDelivery Details:${name ? `\nName: ${name}` : ''}${phone ? `\nPhone: ${phone}` : ''}${address ? `\nAddress: ${address}` : ''}${note ? `\nNote: ${note}` : ''}`;
-      openPaymentModal(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello ${FULL_NAME}, I am interested in buying:\n\n${lines.join('\n\n')}\n\nTotal: ${formatNaira(total)}${db}` + paymentInstructions)}`, total);
+      openPaymentModal({lines, total}, delivery);
     });
 
     // Modal
@@ -1484,14 +1547,12 @@
       const s = sneakers[activeModalIndex];
       const isSoldOut = s.inStock === false;
       modalStockBadge.classList.toggle('hidden', !isSoldOut);
-      if (isSoldOut) { modalAddToCartBtn.disabled = true; modalAddToCartBtn.textContent = 'Sold Out'; modalWhatsappBtn.classList.add('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Sold Out'; modalWhatsappBtn.removeAttribute('href'); delete modalWhatsappBtn.dataset.orderTotal; modalWhatsappBtn.setAttribute('aria-disabled','true'); return; }
+      if (isSoldOut) { modalAddToCartBtn.disabled = true; modalAddToCartBtn.textContent = 'Sold Out'; modalWhatsappBtn.classList.add('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Sold Out'; modalWhatsappBtn.disabled = true; return; }
       modalWhatsappBtn.classList.remove('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Order on WhatsApp';
       modalAddToCartBtn.disabled = selectedModalSize === null;
       selectedSizeLabel.textContent = selectedModalSize ? `Size ${selectedModalSize}` : s.sizes;
       modalAddToCartBtn.textContent = selectedModalSize ? `Add ${modalQty}× to Cart — ${formatNaira(s.price * modalQty)}` : 'Add to Cart';
-      modalWhatsappBtn.dataset.orderTotal = s.price * modalQty;
-      modalWhatsappBtn.removeAttribute('aria-disabled');
-      modalWhatsappBtn.href = waOrderUrl(s, selectedModalSize || '', modalQty);
+      modalWhatsappBtn.disabled = false;
     }
     function renderSizeButtons() {
       document.getElementById('sizeSelector').innerHTML = ALL_SIZES.filter(sz => sneakerHasSize(sneakers[activeModalIndex].sizes, sz)).map((sz) => `<button type="button" onclick="selectModalSize(${sz})" class="py-1.5 rounded-lg border text-xs font-semibold ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
