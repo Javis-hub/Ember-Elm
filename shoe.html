@@ -524,7 +524,7 @@
           <p class="text-xs text-neutral-600 sm:col-span-2 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
           <p id="custLocationHint" class="hidden text-xs text-neutral-600 sm:col-span-2" aria-live="polite"></p>
           <label class="text-xs font-semibold text-neutral-600 sm:col-span-2">Address (optional)
-            <input id="custAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="e.g. 12 Market Road" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+            <input id="custAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="Enter your address" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
           </label>
           <textarea id="custNote" rows="2" placeholder="Color preference or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black resize-none"></textarea>
         </div>
@@ -587,7 +587,7 @@
           <p class="text-xs text-neutral-600 sm:col-span-2 leading-relaxed">Delivery fees may vary depending on your exact location, the number of items and the size of your order. We'll confirm any changes with you before payment.</p>
           <p id="directLocationHint" class="hidden text-xs text-neutral-600 sm:col-span-2" aria-live="polite"></p>
           <label class="text-xs font-semibold text-neutral-600 sm:col-span-2">Address (optional)
-            <input id="directAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="e.g. 12 Market Road" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
+            <input id="directAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="Enter your address" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black" />
           </label>
           <textarea id="directNote" rows="2" placeholder="Color preference or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-neutral-300 bg-white text-black text-sm focus:outline-none focus:border-black resize-none"></textarea>
         </div>
@@ -1114,7 +1114,7 @@
       return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
     }
 
-    // Standard delivery rates in naira, with popular locations grouped into delivery zones.
+    // Standard delivery rates in naira, by delivery zone.
     const DELIVERY_RATES = {
       "Lagos": {
         "Mainland": 4500,
@@ -1142,136 +1142,6 @@
         "Satellite Towns": 4500
       }
     };
-    const ADDRESS_EXAMPLES = {
-      "Lagos": {
-        "Mainland": [
-          "Ikeja",
-          "Yaba",
-          "Surulere",
-          "Oshodi",
-          "Agege",
-          "Gbagada",
-          "Ikorodu",
-          "Festac"
-        ],
-        "Island": [
-          "Victoria Island",
-          "Ikoyi",
-          "Lekki",
-          "Ajah",
-          "Lagos Island",
-          "VGC",
-          "Sangotedo"
-        ]
-      },
-      "Edo": {
-        "Benin Main": [
-          "Sapele Road",
-          "Airport Road",
-          "Ugbowo",
-          "GRA",
-          "Uselu",
-          "Ring Road",
-          "Akpakpava Road"
-        ],
-        "Ekpoma": [
-          "AAU area",
-          "Benin–Auchi Road",
-          "Emuado",
-          "Ihumudumu"
-        ],
-        "Auchi": [
-          "Auchi Polytechnic area",
-          "Jattu",
-          "Akpekpe",
-          "Iyekhei",
-          "South Ibie"
-        ]
-      },
-      "Delta": {
-        "Asaba": [
-          "Okpanam",
-          "Ibusa",
-          "Nnebisi Road",
-          "Okpanam Road"
-        ],
-        "Warri": [
-          "Effurun",
-          "Enerhen",
-          "Ekpan",
-          "Edjeba",
-          "Bendel Estate"
-        ],
-        "Sapele": [
-          "Amukpe",
-          "Gana",
-          "Ogorode",
-          "Shell Road"
-        ],
-        "Ughelli": [
-          "Afiesere",
-          "Oteri",
-          "Isoko Road",
-          "Otovwodo"
-        ]
-      },
-      "Enugu": {
-        "Enugu Main": [
-          "Independence Layout",
-          "New Haven",
-          "GRA",
-          "Ogui",
-          "Abakpa",
-          "Trans-Ekulu",
-          "Emene"
-        ],
-        "Nsukka": [
-          "UNN area",
-          "Ogige Market",
-          "University Road"
-        ],
-        "Agbani": [
-          "ESUT area",
-          "Agbani town centre",
-          "Uwani Amakpu"
-        ]
-      },
-      "Abuja": {
-        "City Centre": [
-          "Wuse",
-          "Garki",
-          "Maitama",
-          "Asokoro",
-          "Central Business District"
-        ],
-        "Outer Districts": [
-          "Gwarinpa",
-          "Jabi",
-          "Utako",
-          "Life Camp",
-          "Lokogoma"
-        ],
-        "Satellite Towns": [
-          "Kubwa",
-          "Lugbe",
-          "Gwagwalada",
-          "Kuje",
-          "Nyanya"
-        ]
-      }
-    };
-    const addressExamplesState = {cust: {key:'', index:0}, direct: {key:'', index:0}};
-    function updateAddressPlaceholder(prefix, advance = false) {
-      const {state, area} = deliverySelection(prefix);
-      const pool = ADDRESS_EXAMPLES[state]?.[area] || (state === 'Others' ?
-        ['Your state, town and street', 'Street and nearest landmark', 'Your city and neighbourhood'] :
-        ['12 Market Road', 'Near the main junction', 'Street and nearest landmark']);
-      const key = state + '|' + area;
-      const current = addressExamplesState[prefix];
-      if (current.key !== key) { current.key = key; current.index = 0; }
-      else if (advance) current.index = (current.index + 1) % pool.length;
-      document.getElementById(prefix + 'Address').placeholder = 'e.g. ' + pool[current.index];
-    }
     function getDeliveryFee(state, area) {
       const rate = Object.hasOwn(DELIVERY_RATES, state) && Object.hasOwn(DELIVERY_RATES[state], area) ? DELIVERY_RATES[state][area] : null;
       return Number.isFinite(rate) && rate >= 0 ? rate : null;
@@ -1287,7 +1157,10 @@
       const other = state === 'Others';
       const areas = Object.hasOwn(DELIVERY_RATES, state) ? Object.keys(DELIVERY_RATES[state]) : [];
       area.replaceChildren(new Option(state ? 'Select delivery area' : 'Select your state first', ''));
-      areas.forEach(name => area.add(new Option(name + ' (' + ADDRESS_EXAMPLES[state][name].slice(0, 3).join(', ') + (ADDRESS_EXAMPLES[state][name].length > 3 ? ', …' : '') + ')', name)));
+      areas.forEach(name => {
+        const fee = getDeliveryFee(state, name);
+        area.add(new Option(name + (fee === null ? ' — Confirm on WhatsApp' : ' — ' + formatNaira(fee)), name));
+      });
       area.disabled = !areas.length;
       area.required = !other;
       document.getElementById(prefix + 'AreaWrapper').classList.toggle('hidden', other);
@@ -1298,10 +1171,8 @@
       const {state, area, fee} = deliverySelection(prefix);
       const hint = document.getElementById(prefix + 'LocationHint');
       const manual = state === 'Others';
-      hint.classList.toggle('hidden', !(manual || area));
-      hint.textContent = manual ? 'Tell us your state and city on WhatsApp. You can also add them in the optional address field.' :
-        !area ? '' : 'Popular locations: ' + (ADDRESS_EXAMPLES[state]?.[area] || []).join(', ') + (fee === null ? '. Confirm delivery fee on WhatsApp.' : '. Standard delivery fee: ' + formatNaira(fee) + '.');
-      updateAddressPlaceholder(prefix);
+      hint.classList.toggle('hidden', !manual);
+      hint.textContent = manual ? 'Tell us your state and city on WhatsApp. You can also add them in the optional address field.' : '';
     }
     function updateDeliveryAmounts(prefix, subtotal, delivery) {
       const {state, area, fee} = delivery || {state:'', area:'', fee:null};
@@ -1324,17 +1195,6 @@
       });
       document.getElementById(prefix + 'Area').addEventListener('change', () => refreshDeliverySelection(prefix));
     });
-
-    // Rotate examples only; never alter a customer's typed address.
-    setInterval(() => {
-      if (document.hidden) return;
-      ['cust','direct'].forEach(prefix => {
-        const field = document.getElementById(prefix + 'Address');
-        if (!field.value && document.activeElement !== field && field.getClientRects().length) {
-          updateAddressPlaceholder(prefix, true);
-        }
-      });
-    }, 3500);
 
     function readDeliveryDetails(prefix) {
       const fields = ['Name', 'Phone', 'Address', 'Note'].map(key => document.getElementById(prefix + key));
