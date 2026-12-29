@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,14 +44,12 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .announce-viewport { height: 36px; overflow: hidden; position: relative; }
-    .announce-track { display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .announce-track { display: flex; flex-direction: column; transition: transform 160ms ease-out; }
     .announce-item { height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     details[open] summary svg { transform: rotate(180deg); }
     details summary::-webkit-details-marker { display: none; }
 
-    @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .typing-cursor { display: inline-block; width: 3px; height: 0.9em; background-color: #512849; margin-left: 4px; vertical-align: middle; animation: blinkCursor 0.8s infinite; }
 
     #modalImageContainer { touch-action: pan-y; }
 
@@ -107,16 +105,14 @@
     #eeStars button {font-size:30px;width:44px;height:44px;color:#aaa}
     #eeStars button.lit {color:#FFE58A;-webkit-text-stroke:.7px #8A6624}
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    /* Show catalogue content immediately; no staggered entry animations. */
 
     /* Smooth slider track for autoplay & color-search slide-in (mobile zoom fix) */
     .card-slider-track {
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transition: transform 170ms ease-out;
     }
     .card-slide {
       width: 100%;
@@ -175,6 +171,11 @@
         flex: 1 0 auto;
       }
       #modalThumbnails button { width: 60px; height: 60px; }
+    }
+    /* Keep feedback responsive without affecting the signature loading screen. */
+    .transition, .transition-colors, .transition-opacity, .transition-transform { transition-duration: 90ms !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .announce-track, .card-slider-track, .transition, .transition-colors, .transition-opacity, .transition-transform { transition-duration: 0ms !important; }
     }
 </style>
   <link rel="stylesheet" href="/premium-select.css">
@@ -298,7 +299,7 @@
         </span>
 
         <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase text-stone-900 leading-[1.08] min-h-[1.2em]">
-          <span id="typingText"></span><span class="typing-cursor" aria-hidden="true"></span>
+          <span id="typingText"></span>
         </h1>
 
         <p class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto lg:mx-0 mt-5 leading-relaxed">
@@ -327,18 +328,18 @@
       </div>
 
       <!-- Right: 4-Image Grid from decor-hero/ folder -->
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal" style="transition-delay: 120ms;">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 reveal">
         <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
-          <img src="decor-hero/1.jpg" alt="Ember &amp; Elm scented candle 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="decor-hero/1.jpg" alt="Ember &amp; Elm scented candle 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
         <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
-          <img src="decor-hero/2.jpg" alt="Ember &amp; Elm reed diffuser 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="decor-hero/2.jpg" alt="Ember &amp; Elm reed diffuser 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
         <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
-          <img src="decor-hero/3.jpg" alt="Ember &amp; Elm home decor 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="decor-hero/3.jpg" alt="Ember &amp; Elm home decor 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
         <div class="aspect-square rounded-2xl bg-stone-200/70 border border-stone-200 overflow-hidden">
-          <img src="decor-hero/4.jpg" alt="Ember &amp; Elm ceramic vase 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+          <img src="decor-hero/4.jpg" alt="Ember &amp; Elm ceramic vase 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-100" />
         </div>
       </div>
     </div>
@@ -408,28 +409,28 @@
             <details class="group py-4" open>
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
                 <span>How long do the scented candles burn?</span>
-                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Our standard soy-wax jar candles burn cleanly for 35–45 hours. Trim the wick to 0.5cm before each lighting for the best scent throw.</p>
             </details>
             <details class="group py-4">
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
                 <span>Can I order a custom gift box?</span>
-                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Yes! Add the items you want to your cart and add a gift note at checkout, or message us directly on WhatsApp.</p>
             </details>
             <details class="group py-4">
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
                 <span>How long do reed diffusers last?</span>
-                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Typically 8–12 weeks depending on room airflow. Flip the reeds once a week for a fresh burst of fragrance.</p>
             </details>
             <details class="group py-4">
               <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-sm sm:text-base text-stone-900">
                 <span>Do you offer nationwide delivery?</span>
-                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
+                <svg class="w-4 h-4 shrink-0 text-stone-500 transition-transform duration-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg>
               </summary>
               <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">Yes, we pack fragile glass and ceramic items securely and dispatch nationwide.</p>
             </details>
@@ -702,7 +703,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" role="status" aria-live="polite" class="w-max max-w-[90vw] text-center fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-stone-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" role="status" aria-live="polite" class="w-max max-w-[90vw] text-center fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-stone-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-100"></div>
 
   <script>
     const FULL_NAME = 'Ember & Elm';
@@ -732,7 +733,6 @@
       clearTimeout(introTimer);
       clearTimeout(hideTimer);
       pageLoader.classList.add('leaving');
-      observeReveals();
       hideTimer = setTimeout(() => { pageLoader.hidden = true; }, 460);
     }
     const duration = pageLoader.classList.contains('short') ? 260 : 1350;
@@ -777,20 +777,17 @@
       el.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? onLeft() : onRight(); }, { passive: true });
     }
 
-    const revealObserver = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); revealObserver.unobserve(en.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-    const observeReveals = (scope = document) => scope.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
-
-    // Typing Effect
+    // Rotate complete headlines rather than animating each character.
     const typingPhrases = ['EMBER & ELM', 'SCENT YOUR SPACE', 'CALM. WARM. LUXE.'];
     const typingTextEl = document.getElementById('typingText');
-    let pIdx = 0, cIdx = 0, isDel = false;
-    function runTyping() {
-      const cur = typingPhrases[pIdx];
-      if (!isDel) { typingTextEl.textContent = cur.slice(0, ++cIdx); if (cIdx === cur.length) { isDel = true; setTimeout(runTyping, 1600); return; } }
-      else { typingTextEl.textContent = cur.slice(0, --cIdx); if (cIdx === 0) { isDel = false; pIdx = (pIdx + 1) % typingPhrases.length; } }
-      setTimeout(runTyping, isDel ? 55 : 95);
+    let phraseIdx = 0;
+    typingTextEl.textContent = typingPhrases[phraseIdx];
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        phraseIdx = (phraseIdx + 1) % typingPhrases.length;
+        typingTextEl.textContent = typingPhrases[phraseIdx];
+      }, 3500);
     }
-    runTyping();
 
     // Mobile Menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -943,14 +940,14 @@
       if (missing) {
         showToast('Please fill in your delivery details so we can start processing your order.', 4500);
         missing.focus();
-        missing.scrollIntoView({block:'nearest', behavior:'smooth'});
+        missing.scrollIntoView({block:'nearest', behavior:'instant'});
         return null;
       }
       const digits = phone.replace(/\D/g, '');
       if (!/^[+\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
         showToast('Please enter a valid phone number so we can reach you about your delivery.', 4500);
         fields[1].focus();
-        fields[1].scrollIntoView({block:'nearest', behavior:'smooth'});
+        fields[1].scrollIntoView({block:'nearest', behavior:'instant'});
         return null;
       }
       const location = deliverySelection(prefix);
@@ -993,7 +990,7 @@
       if (!p || p.inStock === false) return;
       if (!selectedVariant) {
         showToast('Please select a product option before checkout.', 4000);
-        document.getElementById('variantSelector').scrollIntoView({block:'nearest', behavior:'smooth'});
+        document.getElementById('variantSelector').scrollIntoView({block:'nearest', behavior:'instant'});
         return;
       }
       const fp = photosOf(p)[p.currentPhoto] || photosOf(p)[0];
@@ -1170,7 +1167,7 @@
         const slidesHtml = p.images.map((src) => `<div class="card-slide"><img src="${src}" alt="${p.name}" loading="lazy" /></div>`).join('');
 
         return `
-          <article class="reveal bg-white border border-stone-200 rounded-2xl p-2.5 sm:p-4 flex flex-col" style="transition-delay: ${(i % 6) * 50}ms;">
+          <article class="reveal bg-white border border-stone-200 rounded-2xl p-2.5 sm:p-4 flex flex-col">
             <div data-card-index="${index}" onclick="nextCardImage(${index}, event)" class="relative aspect-square w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-200 mb-3 sm:mb-4 cursor-pointer select-none ${isSoldOut ? 'opacity-60' : ''}">
               <div id="track-${index}" class="card-slider-track" style="transform: translateX(-${p.currentPhoto * 100}%);">
                 ${slidesHtml}
@@ -1193,7 +1190,6 @@
           </article>`;
       }).join('');
 
-      observeReveals(productGridEl);
       productGridEl.querySelectorAll('[data-card-index]').forEach((box) => {
         const idx = parseInt(box.dataset.cardIndex, 10);
         attachSwipe(box, () => stepCardImage(idx, 1), () => stepCardImage(idx, -1));
