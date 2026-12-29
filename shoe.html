@@ -317,7 +317,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
-          12 styles in sizes 37–47, priced from ₦22,000 to ₦45,000.
+          <span id="catalogueStyleCount">13</span> styles in sizes 37–47, priced from ₦22,000 to ₦45,000.
         </p>
       </div>
 
@@ -1083,6 +1083,7 @@
       }
     ];
 
+    document.getElementById('catalogueStyleCount').textContent = sneakers.length;
     const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Corporate Shoes'];
     let activeBrand = 'All', activeSizeFilter = 'All';
 
