@@ -157,6 +157,7 @@
     #eeGallery #eeScale {font-size:14px;padding:0 12px}
     @media(prefers-reduced-motion:reduce){#eeGallery,#eeStage img{transition:none!important}}
   </style>
+  <link rel="stylesheet" href="/premium-select.css">
 </head>
 <body class="bg-white text-black font-sans antialiased">
 
@@ -358,6 +359,11 @@
         </div>
       </div>
 
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <span class="text-xs font-semibold text-neutral-500 uppercase tracking-wide shrink-0 mr-1">Category:</span>
+        <div id="footwearCategories" class="flex items-center gap-1.5"></div>
+      </div>
+
       <div id="brandFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -365,12 +371,19 @@
         <div id="sizeFilters" class="flex items-center gap-1.5"></div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <label for="colorFilter" class="text-xs font-semibold text-neutral-500 uppercase tracking-wide shrink-0 mr-1">Color:</label>
-        <select id="colorFilter" class="max-w-full py-1.5 pl-3 pr-8 rounded-full border border-neutral-300 bg-white text-xs font-semibold text-black focus:outline-none focus:border-black"><option value="all">All colors</option></select>
+<div class="flex flex-wrap items-center justify-between gap-3">
+        <p id="resultsCount" class="text-xs font-medium text-neutral-500" aria-live="polite"></p>
+        <div class="flex items-center gap-2">
+          <label for="sortFilter" class="text-xs font-semibold text-neutral-600 whitespace-nowrap">Sort by</label>
+          <select id="sortFilter" aria-label="Sort products" class="rounded-xl border px-3 py-2 text-xs font-semibold bg-white">
+            <option value="featured">Featured</option>
+            <option value="newest">Recently added</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
       </div>
-
-      <p id="resultsCount" class="text-xs font-medium text-neutral-500">Showing all 12 styles</p>
     </div>
 
     <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
@@ -1139,7 +1152,14 @@
 
     document.getElementById('catalogueStyleCount').textContent = sneakers.length;
     const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Timberland', 'Corporate Shoes'];
-    let activeBrand = 'All', activeSizeFilter = 'All', activeColorFilter = 'all';
+    let activeBrand = 'All', activeSizeFilter = 'All', activeFootwearCategory = 'All', activeSort = 'featured';
+    const footwearCategories = ['All', 'Sneakers', 'Boots', 'Corporate Shoes', 'Half Shoes', 'Slides', 'Clarks'];
+    function footwearCategory(s) {
+      if (s.category && footwearCategories.includes(s.category)) return s.category;
+      if (s.brand === 'Timberland') return 'Boots';
+      if (s.brand === 'Corporate Shoes' || s.brand === 'Naked Wolfe') return 'Corporate Shoes';
+      return 'Sneakers';
+    }
 
     const loadJSON = (k, f) => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : f; } catch { return f; } };
     const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -1160,7 +1180,8 @@
 
     const brandFiltersEl = document.getElementById('brandFilters');
     const sizeFiltersEl = document.getElementById('sizeFilters');
-    const colorFilterEl = document.getElementById('colorFilter');
+    const sortFilterEl = document.getElementById('sortFilter');
+    const footwearCategoriesEl = document.getElementById('footwearCategories');
     const productGridEl = document.getElementById('productGrid');
     const searchInputEl = document.getElementById('searchInput');
     const resultsCountEl = document.getElementById('resultsCount');
@@ -1354,12 +1375,8 @@
     function normalizeSearch(value) {
       return String(value || '').toLowerCase().replace(/\bair\s*force\b/g, 'air force').replace(/\baf1\b/g, 'air force 1').replace(/\bone\b/g, '1').replace(/[^a-z0-9]+/g, ' ').trim();
     }
-    function productColors(s) {
-      return [...new Set((s.imageColors || []).map(normalizeSearch).filter(c => c && c !== 'standard'))];
-    }
-    function findMatchingPhotoIndex(s, query, exactColor = 'all') {
+    function findMatchingPhotoIndex(s, query) {
       const labels = (s.imageColors || []).map(normalizeSearch);
-      if (exactColor !== 'all') return labels.indexOf(exactColor);
       const tokens = normalizeSearch(query).split(' ').filter(Boolean);
       let best = -1, bestScore = 0;
       labels.forEach((label, index) => {
@@ -1370,16 +1387,28 @@
       });
       return best;
     }
-    function renderColorFilter() {
-      const colors = [...new Set(sneakers.flatMap(productColors))].sort();
-      colorFilterEl.innerHTML = '<option value="all">All colors</option>' + colors.map(color =>
-        '<option value="' + color + '">' + color.replace(/\b\w/g, c => c.toUpperCase()) + '</option>'
-      ).join('');
-      colorFilterEl.value = activeColorFilter;
+    function renderFootwearCategories() {
+      footwearCategoriesEl.innerHTML = footwearCategories.map(category => {
+        const selected = category === activeFootwearCategory;
+        const cls = selected ? 'bg-black text-white border-black' : 'bg-white text-neutral-700 border-neutral-300 hover:border-black';
+        return '<button type="button" data-category="' + category + '" aria-pressed="' + selected + '" class="px-3.5 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors ' + cls + '">' + category + '</button>';
+      }).join('');
+      footwearCategoriesEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        activeFootwearCategory = btn.dataset.category;
+        renderFootwearCategories(); renderProducts();
+      }));
     }
-    colorFilterEl.addEventListener('change', () => {
-      activeColorFilter = colorFilterEl.value;
-      if (activeColorFilter === 'all') sneakers.forEach(s => { s.currentPhoto = 0; });
+    function sortCatalogue(products) {
+      return products.slice().sort((a,b) => {
+        if (activeSort === 'newest') return b.id - a.id;
+        if (activeSort === 'price-asc') return a.price - b.price;
+        if (activeSort === 'price-desc') return b.price - a.price;
+        if (activeSort === 'name') return a.name.localeCompare(b.name);
+        return 0;
+      });
+    }
+    sortFilterEl.addEventListener('change', () => {
+      activeSort = sortFilterEl.value;
       renderProducts();
     });
 
@@ -1402,7 +1431,7 @@
     function startAutoplay() {
       stopAutoplay();
       autoplayTimer = setInterval(() => {
-        if (!detailsModal.classList.contains('hidden') || searchInputEl.value.trim().length > 0 || activeColorFilter !== 'all') return;
+        if (!detailsModal.classList.contains('hidden') || searchInputEl.value.trim().length > 0) return;
         productGridEl.querySelectorAll('[data-card-index]').forEach((box) => {
           const idx = parseInt(box.dataset.cardIndex, 10);
           if (hoveredCards.has(idx)) return;
@@ -1514,21 +1543,22 @@
     function renderProducts() {
       const q = normalizeSearch(searchInputEl.value);
       const tokens = q.split(' ').filter(Boolean);
-      const filtered = sneakers.filter((s) => {
+      const filtered = sortCatalogue(sneakers.filter((s) => {
         const mb = activeBrand === 'All' || s.brand === activeBrand;
         const haystack = normalizeSearch([s.name, s.brand, s.colors, ...(s.imageColors || [])].join(' '));
         const matchesSearch = tokens.every(token => haystack.includes(token));
-        const matchesColor = activeColorFilter === 'all' || productColors(s).includes(activeColorFilter);
-        return mb && sneakerHasSize(s.sizes, activeSizeFilter) && matchesSearch && matchesColor;
-      });
+        const matchesCategory = activeFootwearCategory === 'All' || footwearCategory(s) === activeFootwearCategory;
+        return mb && sneakerHasSize(s.sizes, activeSizeFilter) && matchesSearch && matchesCategory;
+      }));
 
       filtered.forEach(s => {
-        const matchIdx = findMatchingPhotoIndex(s, q, activeColorFilter);
+        const matchIdx = findMatchingPhotoIndex(s, q);
         if (matchIdx !== -1) s.currentPhoto = matchIdx;
       });
 
       resultsCountEl.textContent = filtered.length === sneakers.length ? `Showing all ${sneakers.length} styles` : `Showing ${filtered.length} of ${sneakers.length} styles`;
       noResultsEl.classList.toggle('hidden', filtered.length > 0);
+      noResultsEl.textContent = activeFootwearCategory !== 'All' && !sneakers.some(s => footwearCategory(s) === activeFootwearCategory) ? 'No products in this category yet. Check back soon.' : 'No shoes match your current filters.';
 
       productGridEl.innerHTML = filtered.map((s, i) => {
         const index = sneakers.indexOf(s);
@@ -1925,7 +1955,7 @@
       renderProducts();
     });
 
-    renderFilters(); renderSizeFilters(); renderColorFilter(); renderProducts(); updateCartUI(); startAutoplay();
+    renderFilters(); renderSizeFilters(); renderFootwearCategories(); renderProducts(); updateCartUI(); startAutoplay();
 
     const eeDialog = document.getElementById('eeDialog');
     const eePanel = document.getElementById('eePanel');
@@ -2029,5 +2059,6 @@
     }
     eeRestore();
   </script>
+  <script src="/premium-select.js"></script>
 </body>
 </html>

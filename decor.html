@@ -136,8 +136,9 @@
 #faq .tiktok-embed {min-width:0!important;}
 #collection article {color:#46203E;}
 </style>
+  <link rel="stylesheet" href="/premium-select.css">
 </head>
-<body class="bg-cream text-stone-900 font-sans antialiased">
+<body data-select-theme="plum" class="bg-cream text-stone-900 font-sans antialiased">
 
   <!-- Signature loader -->
   <div id="pageLoader" role="status" aria-label="Loading Ember &amp; Elm">
@@ -322,7 +323,19 @@
       </div>
 
       <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-      <p id="resultsCount" class="text-xs font-medium text-stone-500">Showing all 12 items</p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p id="resultsCount" class="text-xs font-medium text-stone-500" aria-live="polite"></p>
+        <div class="flex items-center gap-2">
+          <label for="sortFilter" class="text-xs font-semibold text-stone-600 whitespace-nowrap">Sort by</label>
+          <select id="sortFilter" aria-label="Sort products" class="rounded-xl border px-3 py-2 text-xs font-semibold bg-white">
+            <option value="featured">Featured</option>
+            <option value="newest">Recently added</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
     </div>
 
     <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
@@ -762,6 +775,9 @@
     const categoryFiltersEl = document.getElementById('categoryFilters');
     const productGridEl = document.getElementById('productGrid');
     const searchInputEl = document.getElementById('searchInput');
+    const sortFilterEl = document.getElementById('sortFilter');
+    let activeSort = 'featured';
+    sortFilterEl.addEventListener('change', () => { activeSort = sortFilterEl.value; renderProducts(); });
     const resultsCountEl = document.getElementById('resultsCount');
     const noResultsEl = document.getElementById('noResults');
     const toastEl = document.getElementById('toast');
@@ -1074,6 +1090,7 @@
         return mc && matchesSearch;
       });
 
+      filtered.sort((a,b) => activeSort === 'newest' ? b.id-a.id : activeSort === 'price-asc' ? a.price-b.price : activeSort === 'price-desc' ? b.price-a.price : activeSort === 'name' ? a.name.localeCompare(b.name) : 0);
       filtered.forEach((p) => {
         if (q) {
           const matchIdx = findMatchingPhotoIndex(p, q);
@@ -1330,5 +1347,6 @@
 
     renderFilters(); renderProducts(); updateCartUI(); startAutoplay();
   </script>
+  <script src="/premium-select.js"></script>
 </body>
 </html>
