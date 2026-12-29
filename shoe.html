@@ -318,7 +318,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
-          <span id="catalogueStyleCount">15</span> styles in sizes 37–47, priced from <span id="catalogueMinPrice">₦22,000</span> to <span id="catalogueMaxPrice">₦60,000</span>.
+          <span id="catalogueStyleCount">15</span> styles in sizes 37–47, priced from <span id="catalogueMinPrice">₦21,000</span> to <span id="catalogueMaxPrice">₦60,000</span>.
         </p>
       </div>
 
@@ -357,11 +357,6 @@
           </svg>
           <input id="searchInput" type="text" placeholder="Search sneakers, brand, color..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-neutral-300 bg-white text-black placeholder-neutral-500 text-sm focus:outline-none focus:border-black transition-colors" />
         </div>
-      </div>
-
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <span class="text-xs font-semibold text-neutral-500 uppercase tracking-wide shrink-0 mr-1">Category:</span>
-        <div id="footwearCategories" class="flex items-center gap-1.5"></div>
       </div>
 
       <div id="brandFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -1151,14 +1146,11 @@
     ];
 
     document.getElementById('catalogueStyleCount').textContent = sneakers.length;
-    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Timberland', 'Corporate Shoes'];
-    let activeBrand = 'All', activeSizeFilter = 'All', activeFootwearCategory = 'All', activeSort = 'featured';
-    const footwearCategories = ['All', 'Sneakers', 'Boots', 'Corporate Shoes', 'Half Shoes', 'Slides', 'Clarks'];
-    function footwearCategory(s) {
-      if (s.category && footwearCategories.includes(s.category)) return s.category;
-      if (s.brand === 'Timberland') return 'Boots';
-      if (s.brand === 'Corporate Shoes' || s.brand === 'Naked Wolfe') return 'Corporate Shoes';
-      return 'Sneakers';
+    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Timberland', 'Corporate Shoes', 'Half Shoes', 'Slides', 'Clarks'];
+    let activeBrand = 'All', activeSizeFilter = 'All', activeSort = 'featured';
+    const extraCategories = ['Half Shoes', 'Slides', 'Clarks'];
+    function matchesCatalogueGroup(s, group) {
+      return group === 'All' || s.brand === group || s.category === group;
     }
 
     const loadJSON = (k, f) => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : f; } catch { return f; } };
@@ -1181,7 +1173,6 @@
     const brandFiltersEl = document.getElementById('brandFilters');
     const sizeFiltersEl = document.getElementById('sizeFilters');
     const sortFilterEl = document.getElementById('sortFilter');
-    const footwearCategoriesEl = document.getElementById('footwearCategories');
     const productGridEl = document.getElementById('productGrid');
     const searchInputEl = document.getElementById('searchInput');
     const resultsCountEl = document.getElementById('resultsCount');
@@ -1190,8 +1181,8 @@
 
     const whatsappIcon = `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>`;
     const formatNaira = (a) => `₦${a.toLocaleString('en-NG')}`;
-    document.getElementById('catalogueMinPrice').textContent = formatNaira(Math.min(...sneakers.map(p => p.price)));
-    document.getElementById('catalogueMaxPrice').textContent = formatNaira(Math.max(...sneakers.map(p => p.price)));
+    document.getElementById('catalogueMinPrice').textContent = formatNaira(Math.min(...sneakers.map(minProductPrice)));
+    document.getElementById('catalogueMaxPrice').textContent = formatNaira(Math.max(...sneakers.map(maxProductPrice)));
     const showToast = (msg, duration = 2200) => {
       toastEl.textContent = msg; toastEl.classList.replace('opacity-0', 'opacity-100');
       clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.replace('opacity-100', 'opacity-0'), duration);
@@ -1387,28 +1378,31 @@
       });
       return best;
     }
-    function renderFootwearCategories() {
-      footwearCategoriesEl.innerHTML = footwearCategories.map(category => {
-        const selected = category === activeFootwearCategory;
-        const cls = selected ? 'bg-black text-white border-black' : 'bg-white text-neutral-700 border-neutral-300 hover:border-black';
-        return '<button type="button" data-category="' + category + '" aria-pressed="' + selected + '" class="px-3.5 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors ' + cls + '">' + category + '</button>';
-      }).join('');
-      footwearCategoriesEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
-        activeFootwearCategory = btn.dataset.category;
-        renderFootwearCategories(); renderProducts();
-      }));
+    function advertisedPrices(product) {
+      return [product.price, ...Object.values(product.gradeOptions || {}), product.lowerGradePrice].filter(p => Number.isFinite(p) && p > 0);
     }
+    function minProductPrice(product) { return Math.min(...advertisedPrices(product)); }
+    function maxProductPrice(product) { return Math.max(...advertisedPrices(product)); }
     function sortCatalogue(products) {
       return products.slice().sort((a,b) => {
         if (activeSort === 'newest') return b.id - a.id;
-        if (activeSort === 'price-asc') return a.price - b.price;
-        if (activeSort === 'price-desc') return b.price - a.price;
+        if (activeSort === 'price-asc') return minProductPrice(a) - minProductPrice(b);
+        if (activeSort === 'price-desc') return maxProductPrice(b) - maxProductPrice(a);
         if (activeSort === 'name') return a.name.localeCompare(b.name);
         return 0;
       });
     }
     sortFilterEl.addEventListener('change', () => {
       activeSort = sortFilterEl.value;
+      // Price sorting starts from the entire catalogue; customers can narrow it afterward.
+      if (activeSort === 'price-asc' || activeSort === 'price-desc') {
+        activeBrand = 'All';
+        activeSizeFilter = 'All';
+        searchInputEl.value = '';
+        sneakers.forEach(p => { p.currentPhoto = 0; });
+        renderFilters();
+        renderSizeFilters();
+      }
       renderProducts();
     });
 
@@ -1525,7 +1519,7 @@
 
     function renderFilters() {
       brandFiltersEl.innerHTML = brands.map((brand) => {
-        const count = brand === 'All' ? sneakers.length : sneakers.filter((s) => s.brand === brand).length;
+        const count = sneakers.filter(s => matchesCatalogueGroup(s, brand)).length;
         const cls = brand === activeBrand ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black';
         return `<button type="button" data-brand="${brand}" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border ${cls}">${brand} <span class="opacity-70 ml-1">${count}</span></button>`;
       }).join('');
@@ -1540,15 +1534,23 @@
     }
     function selectSizeFilter(sz) { activeSizeFilter = sz; renderSizeFilters(); renderProducts(); }
 
+    function renderCardPrice(s) {
+      const prices = s.gradeOptions
+        ? [{label:'Premium',price:s.gradeOptions.premium},{label:'Lower grade',price:s.gradeOptions.lower}]
+        : [{label:s.lowerGradePrice ? 'Standard' : '',price:s.price},...(s.lowerGradePrice ? [{label:'Lower grade (enquiry)',price:s.lowerGradePrice}] : [])];
+      if (activeSort === 'price-asc') prices.sort((a,b) => a.price-b.price);
+      if (activeSort === 'price-desc') prices.sort((a,b) => b.price-a.price);
+      return prices.map((p,i) => '<p class="' + (i===0?'font-bold text-sm sm:text-lg text-black mt-1':'text-xs sm:text-sm font-semibold text-neutral-600 mt-0.5') + '">' + (p.label?p.label+' ':'') + formatNaira(p.price) + '</p>').join('');
+    }
+
     function renderProducts() {
       const q = normalizeSearch(searchInputEl.value);
       const tokens = q.split(' ').filter(Boolean);
       const filtered = sortCatalogue(sneakers.filter((s) => {
-        const mb = activeBrand === 'All' || s.brand === activeBrand;
+        const mb = matchesCatalogueGroup(s, activeBrand);
         const haystack = normalizeSearch([s.name, s.brand, s.colors, ...(s.imageColors || [])].join(' '));
         const matchesSearch = tokens.every(token => haystack.includes(token));
-        const matchesCategory = activeFootwearCategory === 'All' || footwearCategory(s) === activeFootwearCategory;
-        return mb && sneakerHasSize(s.sizes, activeSizeFilter) && matchesSearch && matchesCategory;
+        return mb && sneakerHasSize(s.sizes, activeSizeFilter) && matchesSearch;
       }));
 
       filtered.forEach(s => {
@@ -1558,7 +1560,7 @@
 
       resultsCountEl.textContent = filtered.length === sneakers.length ? `Showing all ${sneakers.length} styles` : `Showing ${filtered.length} of ${sneakers.length} styles`;
       noResultsEl.classList.toggle('hidden', filtered.length > 0);
-      noResultsEl.textContent = activeFootwearCategory !== 'All' && !sneakers.some(s => footwearCategory(s) === activeFootwearCategory) ? 'No products in this category yet. Check back soon.' : 'No shoes match your current filters.';
+      noResultsEl.textContent = extraCategories.includes(activeBrand) && !sneakers.some(s => matchesCatalogueGroup(s, activeBrand)) ? 'No products in this category yet. Check back soon.' : 'No shoes match your current filters.';
 
       productGridEl.innerHTML = filtered.map((s, i) => {
         const index = sneakers.indexOf(s);
@@ -1578,8 +1580,7 @@
             </div>
             <div class="flex flex-col flex-1">
               <h3 class="font-display font-bold text-sm sm:text-lg text-black leading-snug line-clamp-2">${s.name}</h3>
-              <p class="font-bold text-sm sm:text-lg text-black mt-1">${s.gradeOptions ? `Premium ${formatNaira(s.gradeOptions.premium)}` : formatNaira(s.price)}</p>
-              ${s.gradeOptions ? `<p class="text-xs sm:text-sm font-semibold text-neutral-600 mt-0.5">Lower grade ${formatNaira(s.gradeOptions.lower)}</p>` : ''}
+              ${renderCardPrice(s)}
               <div class="mt-2.5 mb-3.5">
                 <p class="text-[10px] sm:text-xs text-neutral-500 font-medium">Sizes</p>
                 <p class="text-xs sm:text-sm font-semibold text-black mt-0.5">${s.sizes}</p>
@@ -1955,7 +1956,7 @@
       renderProducts();
     });
 
-    renderFilters(); renderSizeFilters(); renderFootwearCategories(); renderProducts(); updateCartUI(); startAutoplay();
+    renderFilters(); renderSizeFilters(); renderProducts(); updateCartUI(); startAutoplay();
 
     const eeDialog = document.getElementById('eeDialog');
     const eePanel = document.getElementById('eePanel');
