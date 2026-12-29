@@ -53,7 +53,10 @@
     @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .typing-cursor { display: inline-block; width: 3px; height: 0.9em; background-color: #512849; margin-left: 4px; vertical-align: middle; animation: blinkCursor 0.8s infinite; }
 
-    .zoom-active { transform: scale(2); cursor: zoom-out; }
+    #modalImageContainer { touch-action: pan-y; }
+    #modalImageContainer.zoomed { touch-action: none; cursor: grab; }
+    #modalImageContainer.zoomed.moving { cursor: grabbing; }
+    #modalImageContainer.moving #modalZoomContent { transition: none; }
 
     /* Ember & Elm signature reveal */
     #pageLoader {
@@ -141,6 +144,14 @@
     #modalZoomContent { position: absolute; inset: 0; z-index: 10; }
     #modalZoomContent img { width: 100%; height: 100%; object-fit: contain; }
     #modalPhotosBadge, #modalZoomHint { z-index: 20; }
+    #modalPhotoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+    #modalPhotoFrame #modalImageContainer { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .modalPhotoNav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 30; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: white; background: rgba(0,0,0,.62); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); cursor: pointer; touch-action: manipulation; }
+    .modalPhotoNav:hover { background: rgba(0,0,0,.88); }
+    .modalPhotoNav[hidden] { display: none; }
+    .modalPhotoNav-left { left: 10px; }
+    .modalPhotoNav-right { right: 10px; }
+    .modalPhotoNav:focus-visible { outline: 2px solid white; outline-offset: 2px; }
     #modalThumbnails { flex-shrink: 0; }
     #detailsModal > div > .grid > div { min-width: 0; }
     @media (min-width: 640px) and (max-width: 767px) {
@@ -148,11 +159,11 @@
     }
     @media (min-width: 768px) {
       #detailsModal > div { max-width: 1160px; }
-      #detailsModal > div > .grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-      #modalImageContainer {
+      #detailsModal > div > .grid { grid-template-columns: minmax(0, 14fr) minmax(0, 11fr); }
+      #modalPhotoFrame {
         aspect-ratio: auto;
-        height: min(55vw, 640px, calc(92vh - 175px));
-        height: min(55vw, 640px, calc(92dvh - 175px));
+        height: min(51vw, 640px, calc(92vh - 175px));
+        height: min(51vw, 640px, calc(92dvh - 175px));
         min-height: 240px;
         flex: 1 0 auto;
       }
@@ -641,11 +652,15 @@
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <div class="p-4 sm:p-5 bg-cream flex flex-col gap-3">
-          <div id="modalImageContainer" class="relative aspect-square w-full rounded-xl bg-stone-100 border border-stone-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
+          <div id="modalPhotoFrame">
+          <div id="modalImageContainer" tabindex="0" role="button" aria-label="Zoom product photo" class="relative aspect-square w-full rounded-xl bg-stone-100 border border-stone-200 overflow-hidden flex items-center justify-center cursor-zoom-in select-none">
             <img id="modalBlurBg" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-70 pointer-events-none select-none" />
             <div id="modalZoomContent" class="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out origin-center"></div>
             <span id="modalPhotosBadge" class="absolute top-2.5 left-2.5 bg-stone-900/75 text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full pointer-events-none"></span>
             <span id="modalZoomHint" class="absolute bottom-2.5 right-2.5 bg-white/90 text-stone-900 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-stone-300 pointer-events-none">Tap to zoom</span>
+          </div>
+            <button id="modalPrevPhoto" type="button" class="modalPhotoNav modalPhotoNav-left" aria-label="Previous photo" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button id="modalNextPhoto" type="button" class="modalPhotoNav modalPhotoNav-right" aria-label="Next photo" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
           </div>
           <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
@@ -1313,9 +1328,50 @@
     const modalAddToCartBtn = document.getElementById('modalAddToCartBtn');
     const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
 
-    function resetZoom() { isZoomed = false; modalZoomContent.classList.remove('zoom-active'); modalZoomContent.style.transformOrigin = 'center center'; modalImageContainer.classList.replace('cursor-zoom-out', 'cursor-zoom-in'); modalZoomHint.textContent = 'Tap to zoom'; }
+    let decorZoom=1,decorX=0,decorY=0,decorBase=null,decorGesture=null;
+    const decorPointers=new Map();
+    const decorClamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+    function paintDecorZoom(){
+      const w=modalImageContainer.clientWidth,h=modalImageContainer.clientHeight,img=modalZoomContent.querySelector('img');
+      const ratio=img?.naturalWidth/img?.naturalHeight||1;
+      const mx=Math.max(0,(Math.min(w,h*ratio)*decorZoom-w)/2),my=Math.max(0,(Math.min(h,w/ratio)*decorZoom-h)/2);
+      decorX=decorClamp(decorX,-mx,mx);decorY=decorClamp(decorY,-my,my);
+      isZoomed=decorZoom>1.001;
+      modalZoomContent.style.transform='translate3d('+decorX+'px,'+decorY+'px,0) scale('+decorZoom+')';
+      modalImageContainer.classList.toggle('zoomed',isZoomed);
+      modalZoomHint.textContent=isZoomed?'Drag to move · Tap to reset':'Tap or pinch to zoom';
+    }
+    function resetZoom(){decorZoom=1;decorX=decorY=0;decorPointers.clear();decorBase=null;decorGesture=null;modalImageContainer.classList.remove('moving');paintDecorZoom();}
+    function decorPoint(e){let r=modalImageContainer.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+    function decorZoomAt(next,x,y){const k=decorClamp(next,1,5)/decorZoom,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;decorX=x-cx-(x-cx-decorX)*k;decorY=y-cy-(y-cy-decorY)*k;decorZoom*=k;paintDecorZoom();}
+    function decorGeometry(){const [a,b=a]=decorPointers.values();return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
+    function decorBegin(multi){decorBase={...decorGeometry(),zoom:decorZoom,x0:decorX,y0:decorY,multi};}
+    function decorPointerDown(e){if(e.button!==0||decorPointers.size>=2)return;modalImageContainer.setPointerCapture(e.pointerId);decorPointers.set(e.pointerId,decorPoint(e));modalImageContainer.classList.add('moving');decorBegin(decorPointers.size===2);}
+    function decorPointerMove(e){if(!decorPointers.has(e.pointerId)||!decorBase)return;decorPointers.set(e.pointerId,decorPoint(e));const p=decorGeometry();if(decorPointers.size===2){decorZoom=decorClamp(decorBase.zoom*p.d/Math.max(decorBase.d,1),1,5);const k=decorZoom/decorBase.zoom,cx=modalImageContainer.clientWidth/2,cy=modalImageContainer.clientHeight/2;decorX=p.x-cx-(decorBase.x-cx-decorBase.x0)*k;decorY=p.y-cy-(decorBase.y-cy-decorBase.y0)*k;paintDecorZoom();}else if(isZoomed){decorX=decorBase.x0+p.x-decorBase.x;decorY=decorBase.y0+p.y-decorBase.y;paintDecorZoom();}}
+    function decorPointerUp(e){if(!decorPointers.delete(e.pointerId)||!decorBase)return;if(decorPointers.size){decorBegin(true);return;}const p=decorPoint(e),b=decorBase,dx=p.x-b.x,dy=p.y-b.y;decorBase=null;modalImageContainer.classList.remove('moving');if(b.multi)return;if(!isZoomed&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){selectModalPhoto(items[activeModalIndex].currentPhoto+(dx<0?1:-1));return;}if(Math.hypot(dx,dy)<12){if(isZoomed)resetZoom();else decorZoomAt(2.5,p.x,p.y);}}
+    modalImageContainer.addEventListener('pointerdown',decorPointerDown);
+    modalImageContainer.addEventListener('pointermove',decorPointerMove);
+    modalImageContainer.addEventListener('pointerup',decorPointerUp);
+    function cancelDecorPointer(e){if(decorPointers.has(e.pointerId)){decorPointers.clear();decorBase=null;modalImageContainer.classList.remove('moving');paintDecorZoom();}}
+    modalImageContainer.addEventListener('pointercancel',cancelDecorPointer);
+    modalImageContainer.addEventListener('lostpointercapture',cancelDecorPointer);
+    let decorWheelTimer;
+    modalImageContainer.addEventListener('wheel',e=>{
+      if(!e.ctrlKey&&!e.metaKey&&!isZoomed)return;
+      e.preventDefault();const p=decorPoint(e),f=e.deltaMode===1?16:e.deltaMode===2?modalImageContainer.clientHeight:1,dx=e.deltaX*f,dy=e.deltaY*f;
+      modalImageContainer.classList.add('moving');
+      if(e.ctrlKey||e.metaKey||(!e.shiftKey&&Math.abs(dx)<1&&(Math.abs(dy)>=80||e.deltaMode!==0)))decorZoomAt(decorZoom*Math.exp(-dy*.008),p.x,p.y);
+      else if(isZoomed){decorX-=e.shiftKey&&!dx?dy:dx;decorY-=e.shiftKey?0:dy;paintDecorZoom();}
+      clearTimeout(decorWheelTimer);decorWheelTimer=setTimeout(()=>{if(!decorPointers.size)modalImageContainer.classList.remove('moving')},120);
+    },{passive:false});
+    modalImageContainer.addEventListener('gesturestart',e=>{e.preventDefault();decorGesture=decorZoom;modalImageContainer.classList.add('moving')},{passive:false});
+    modalImageContainer.addEventListener('gesturechange',e=>{e.preventDefault();if(decorGesture===null)return;const p=Number.isFinite(e.clientX)?decorPoint(e):{x:modalImageContainer.clientWidth/2,y:modalImageContainer.clientHeight/2};decorZoomAt(decorGesture*e.scale,p.x,p.y)},{passive:false});
+    modalImageContainer.addEventListener('gestureend',e=>{e.preventDefault();decorGesture=null;modalImageContainer.classList.remove('moving')},{passive:false});
+    modalImageContainer.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(isZoomed)resetZoom();else decorZoomAt(2.5,modalImageContainer.clientWidth/2,modalImageContainer.clientHeight/2)}});
+    window.addEventListener('resize',()=>{if(!detailsModal.classList.contains('hidden'))paintDecorZoom()});
     function renderModalImageAndThumbs() {
       const p = items[activeModalIndex];
+      document.getElementById('modalPrevPhoto').hidden=document.getElementById('modalNextPhoto').hidden=p.images.length<2;
       modalPhotosBadge.textContent = `${p.currentPhoto + 1}/${p.totalPhotos}`;
       document.getElementById('modalBlurBg').src = p.images[p.currentPhoto];
       modalZoomContent.innerHTML = `<img src="${p.images[p.currentPhoto]}" alt="${p.name}" class="w-full h-full object-contain" draggable="false" />`;
@@ -1335,13 +1391,8 @@
       resetZoom();
     }
     function selectModalPhoto(idx) { setCardImage(activeModalIndex, idx); renderModalImageAndThumbs(); updateModalActions(); }
-    attachSwipe(modalImageContainer, () => { if (!isZoomed) { const p = items[activeModalIndex]; selectModalPhoto((p.currentPhoto + 1) % p.totalPhotos); } }, () => { if (!isZoomed) { const p = items[activeModalIndex]; selectModalPhoto((p.currentPhoto - 1 + p.totalPhotos) % p.totalPhotos); } });
-    modalImageContainer.addEventListener('click', (e) => {
-      if (!isZoomed) { const r = modalImageContainer.getBoundingClientRect(); modalZoomContent.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; modalZoomContent.classList.add('zoom-active'); modalImageContainer.classList.replace('cursor-zoom-in', 'cursor-zoom-out'); modalZoomHint.textContent = 'Tap to reset'; isZoomed = true; }
-      else resetZoom();
-    });
-    modalImageContainer.addEventListener('mousemove', (e) => { if (!isZoomed) return; const r = modalImageContainer.getBoundingClientRect(); modalZoomContent.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; });
-
+    document.getElementById('modalPrevPhoto').addEventListener('click',()=>selectModalPhoto(items[activeModalIndex].currentPhoto-1));
+    document.getElementById('modalNextPhoto').addEventListener('click',()=>selectModalPhoto(items[activeModalIndex].currentPhoto+1));
     function updateModalActions() {
       const p = items[activeModalIndex];
       const isSoldOut = p.inStock === false;
