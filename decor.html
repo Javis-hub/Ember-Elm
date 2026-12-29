@@ -479,7 +479,9 @@
             </select>
           </label>
           <p id="custLocationHint" class="hidden text-xs text-stone-600 sm:col-span-2" aria-live="polite"></p>
-          <input id="custAddress" type="text" required autocomplete="street-address" aria-label="City &amp; Delivery Address (required)" placeholder="City &amp; Delivery Address *" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          <label class="text-xs font-semibold text-stone-600 sm:col-span-2">Address (optional)
+            <input id="custAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="e.g. 12 Market Road" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          </label>
           <textarea id="custNote" rows="2" placeholder="Gift message or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900 resize-none"></textarea>
         </div>
       </div>
@@ -539,7 +541,9 @@
             </select>
           </label>
           <p id="directLocationHint" class="hidden text-xs text-stone-600 sm:col-span-2" aria-live="polite"></p>
-          <input id="directAddress" type="text" required autocomplete="street-address" aria-label="City &amp; Delivery Address (required)" placeholder="City &amp; Delivery Address *" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          <label class="text-xs font-semibold text-stone-600 sm:col-span-2">Address (optional)
+            <input id="directAddress" type="text" autocomplete="street-address" aria-label="Address (optional)" placeholder="e.g. 12 Market Road" class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900" />
+          </label>
           <textarea id="directNote" rows="2" placeholder="Gift message or delivery note (optional)" class="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:border-stone-900 resize-none"></textarea>
         </div>
         <button id="directPaymentBtn" type="button" class="mt-4 w-full py-3 px-4 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-sm">Make payment</button>
@@ -779,34 +783,172 @@
     // Delivery rates in naira. null means a quote is required, never free delivery.
     const DELIVERY_RATES = {
       "Lagos": {
-        "Mainland": null,
-        "Island": null,
-        "Other area": null
+        "Ikeja": null,
+        "Yaba": null,
+        "Surulere": null,
+        "Victoria Island": null,
+        "Lekki": null,
+        "Ajah": null,
+        "Ikorodu": null
       },
       "Edo": {
         "Benin Main": null,
         "Ekpoma": null,
-        "Auchi": null,
-        "Other area": null
+        "Auchi": null
       },
       "Delta": {
         "Asaba": null,
         "Warri": null,
         "Sapele": null,
-        "Other area": null
+        "Ughelli": null
       },
       "Enugu": {
         "Enugu Main": null,
         "Nsukka": null,
-        "Other area": null
+        "Agbani": null
       },
       "Abuja": {
         "City Centre": null,
+        "Gwarinpa": null,
         "Kubwa": null,
-        "Gwagwalada": null,
-        "Other area": null
+        "Lugbe": null,
+        "Gwagwalada": null
       }
     };
+    const ADDRESS_EXAMPLES = {
+      "Lagos": {
+        "Ikeja": [
+          "Allen Avenue",
+          "Opebi Road",
+          "near Computer Village"
+        ],
+        "Yaba": [
+          "Herbert Macaulay Way",
+          "near UNILAG",
+          "near Tejuosho Market"
+        ],
+        "Surulere": [
+          "Bode Thomas Street",
+          "Adeniran Ogunsanya Street",
+          "near National Stadium"
+        ],
+        "Victoria Island": [
+          "Ahmadu Bello Way",
+          "Adeola Odeku Street",
+          "near Eko Hotel"
+        ],
+        "Lekki": [
+          "Admiralty Way",
+          "Lekki Phase 1",
+          "near Lekki Toll Gate"
+        ],
+        "Ajah": [
+          "Abraham Adesanya",
+          "near Ajah market",
+          "near Ajah bus stop"
+        ],
+        "Ikorodu": [
+          "near Ikorodu garage",
+          "near Igbogbo junction",
+          "along Lagos–Ikorodu Road"
+        ]
+      },
+      "Edo": {
+        "Benin Main": [
+          "Sapele Road",
+          "Airport Road",
+          "Akpakpava Road"
+        ],
+        "Ekpoma": [
+          "near AAU main gate",
+          "near Ekpoma market",
+          "along Benin–Auchi Road"
+        ],
+        "Auchi": [
+          "near Auchi Polytechnic",
+          "Jattu Road",
+          "near Auchi market"
+        ]
+      },
+      "Delta": {
+        "Asaba": [
+          "Nnebisi Road",
+          "Okpanam Road",
+          "near Asaba airport"
+        ],
+        "Warri": [
+          "Airport Road",
+          "Effurun Roundabout",
+          "near Warri market"
+        ],
+        "Sapele": [
+          "near Sapele market",
+          "along Warri–Sapele Road",
+          "near Sapele town centre"
+        ],
+        "Ughelli": [
+          "near Ughelli market",
+          "near Ughelli town centre",
+          "along East–West Road"
+        ]
+      },
+      "Enugu": {
+        "Enugu Main": [
+          "Independence Layout",
+          "New Haven",
+          "Ogui Road"
+        ],
+        "Nsukka": [
+          "near UNN main gate",
+          "near Ogige Market",
+          "University Road"
+        ],
+        "Agbani": [
+          "near ESUT campus",
+          "near Agbani market",
+          "near Agbani town centre"
+        ]
+      },
+      "Abuja": {
+        "City Centre": [
+          "Central Business District",
+          "Wuse 2",
+          "Garki"
+        ],
+        "Gwarinpa": [
+          "1st Avenue",
+          "3rd Avenue",
+          "near Gwarinpa market"
+        ],
+        "Kubwa": [
+          "Phase 4",
+          "near Kubwa market",
+          "Arab Road"
+        ],
+        "Lugbe": [
+          "Federal Housing",
+          "Airport Road",
+          "near Lugbe junction"
+        ],
+        "Gwagwalada": [
+          "near University of Abuja",
+          "near Gwagwalada market",
+          "along Abuja–Lokoja Road"
+        ]
+      }
+    };
+    const addressExamplesState = {cust: {key:'', index:0}, direct: {key:'', index:0}};
+    function updateAddressPlaceholder(prefix, advance = false) {
+      const {state, area} = deliverySelection(prefix);
+      const pool = ADDRESS_EXAMPLES[state]?.[area] || (state === 'Others' ?
+        ['Your state, town and street', 'Street and nearest landmark', 'Your city and neighbourhood'] :
+        ['12 Market Road', 'Near the main junction', 'Street and nearest landmark']);
+      const key = state + '|' + area;
+      const current = addressExamplesState[prefix];
+      if (current.key !== key) { current.key = key; current.index = 0; }
+      else if (advance) current.index = (current.index + 1) % pool.length;
+      document.getElementById(prefix + 'Address').placeholder = 'e.g. ' + pool[current.index];
+    }
     function getDeliveryFee(state, area) {
       const rate = Object.hasOwn(DELIVERY_RATES, state) && Object.hasOwn(DELIVERY_RATES[state], area) ? DELIVERY_RATES[state][area] : null;
       return Number.isFinite(rate) && rate >= 0 ? rate : null;
@@ -832,11 +974,11 @@
     function updateLocationHint(prefix) {
       const {state, area, fee} = deliverySelection(prefix);
       const hint = document.getElementById(prefix + 'LocationHint');
-      const manual = state === 'Others' || area === 'Other area';
+      const manual = state === 'Others';
       hint.classList.toggle('hidden', !(manual || area));
-      hint.textContent = manual ? 'Please include your state and area in your address. We will confirm the delivery fee on WhatsApp.' :
+      hint.textContent = manual ? 'Tell us your state and city on WhatsApp. You can also add them in the optional address field.' :
         fee === null ? 'Delivery fee will be confirmed on WhatsApp before payment.' : 'Delivery fee: ' + formatNaira(fee);
-      document.getElementById(prefix + 'Address').placeholder = manual ? 'State, city & full delivery address *' : 'City & Delivery Address *';
+      updateAddressPlaceholder(prefix);
     }
     function updateDeliveryAmounts(prefix, subtotal, delivery) {
       const {state, area, fee} = delivery || {state:'', area:'', fee:null};
@@ -860,10 +1002,21 @@
       document.getElementById(prefix + 'Area').addEventListener('change', () => refreshDeliverySelection(prefix));
     });
 
+    // Rotate examples only; never alter a customer's typed address.
+    setInterval(() => {
+      if (document.hidden) return;
+      ['cust','direct'].forEach(prefix => {
+        const field = document.getElementById(prefix + 'Address');
+        if (!field.value && document.activeElement !== field && field.getClientRects().length) {
+          updateAddressPlaceholder(prefix, true);
+        }
+      });
+    }, 3500);
+
     function readDeliveryDetails(prefix) {
       const fields = ['Name', 'Phone', 'Address', 'Note'].map(key => document.getElementById(prefix + key));
       const [name, phone, address, note] = fields.map(field => field.value.trim());
-      const missing = fields.slice(0, 3).find(field => !field.value.trim());
+      const missing = fields.slice(0, 2).find(field => !field.value.trim());
       if (missing) {
         showToast('Please fill in your delivery details so we can start processing your order.', 4500);
         missing.focus();
@@ -894,7 +1047,7 @@
     function orderDeliveryText(order, delivery) {
       const feeText = delivery.fee === null ? 'To be confirmed on WhatsApp' : formatNaira(delivery.fee);
       const totalText = delivery.fee === null ? 'As agreed on WhatsApp' : formatNaira(order.total + delivery.fee);
-      return `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\nDelivery fee: ${feeText}\nTotal payable: ${totalText}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nState / FCT: ${delivery.state}${delivery.area ? '\nArea: ' + delivery.area : ''}\nAddress: ${delivery.address}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
+      return `\n\nOrder details:\n${order.lines.join('\n\n')}\n\nOrder subtotal: ${formatNaira(order.total)}\nDelivery fee: ${feeText}\nTotal payable: ${totalText}\n\nDelivery details:\nName: ${delivery.name}\nPhone: ${delivery.phone}\nState / FCT: ${delivery.state}${delivery.area ? '\nArea: ' + delivery.area : ''}\nAddress: ${delivery.address || 'To be shared on WhatsApp'}${delivery.note ? '\nNote: ' + delivery.note : ''}`;
     }
     function deliveryQuoteUrl(order, delivery) {
       const message = 'Hello ' + FULL_NAME + ', please could you confirm the delivery fee and final total for my order before I make payment?' + orderDeliveryText(order, delivery);
