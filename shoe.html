@@ -317,7 +317,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-neutral-500 font-medium mt-6">
-          <span id="catalogueStyleCount">13</span> styles in sizes 37–47, priced from ₦22,000 to ₦45,000.
+          <span id="catalogueStyleCount">14</span> styles in sizes 37–47, priced from <span id="catalogueMinPrice">₦22,000</span> to <span id="catalogueMaxPrice">₦60,000</span>.
         </p>
       </div>
 
@@ -650,6 +650,11 @@
           <div class="ee-tools"><button type="button" onclick="eeShare()" class="inline-flex items-center gap-1.5 text-black"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share</button><button type="button" onclick="eeReview(sneakers[activeModalIndex])">Write a review</button></div>
           <p id="modalColors" class="text-xs text-neutral-600 mt-1.5 hidden"></p>
           <p id="modalViewingColor" class="text-xs text-neutral-600 mt-1 hidden"></p>
+          <div id="modalGradePicker" class="hidden mt-4 pt-4 border-t border-neutral-200">
+            <h4 class="text-xs font-semibold text-black uppercase tracking-wide mb-2">Choose grade</h4>
+            <div id="gradeButtons" class="grid grid-cols-2 gap-2" role="group" aria-label="Choose quality grade"></div>
+            <p class="mt-2 text-xs leading-relaxed text-neutral-600">Photos show the style and colours for reference. Materials, finish and construction may differ by grade. Please confirm availability and grade details with us before paying.</p>
+          </div>
           <div class="mt-4 pt-4 border-t border-neutral-200">
             <div class="flex items-center justify-between mb-2">
               <p class="text-xs font-semibold text-black uppercase tracking-wide">Size</p>
@@ -817,6 +822,28 @@
 
     // Sneaker & Corporate Shoe Catalogue Data
     const sneakers = [
+      {
+        id: 14,
+        name: 'Timberland 6-Inch Classic Boots',
+        brand: 'Timberland',
+        price: 60000,
+        gradeOptions: {premium: 60000, lower: 30000},
+        sizes: '38–46',
+        colors: 'Black, Wheat Brown, Grey',
+        badge: 'New Drop',
+        inStock: true,
+        totalPhotos: 6,
+        currentPhoto: 0,
+        images: [
+          'products/timberland/6-inch-classic/black/1.jpg',
+          'products/timberland/6-inch-classic/black/2.jpg',
+          'products/timberland/6-inch-classic/black/3.jpg',
+          'products/timberland/6-inch-classic/wheat-brown/1.jpg',
+          'products/timberland/6-inch-classic/grey/1.jpg',
+          'products/timberland/6-inch-classic/grey/2.jpg'
+        ],
+        imageColors: ['black', 'black', 'black', 'wheat brown', 'grey', 'grey']
+      },
       {
         id: 13,
         name: 'Naked Wolfe Chunky Platform Derby',
@@ -1084,7 +1111,7 @@
     ];
 
     document.getElementById('catalogueStyleCount').textContent = sneakers.length;
-    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Corporate Shoes'];
+    const brands = ['All', 'Adidas', 'Puma', 'New Balance', 'Nike', 'Naked Wolfe', 'Timberland', 'Corporate Shoes'];
     let activeBrand = 'All', activeSizeFilter = 'All';
 
     const loadJSON = (k, f) => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : f; } catch { return f; } };
@@ -1095,9 +1122,12 @@
     if (!Array.isArray(cart)) cart = [];
     cart.forEach(item => {
       const product = sneakers.find(p => p.id === item?.id);
-      if (product) item.price = product.price;
+      if (product) {
+        const price = priceForGrade(product, item.grade);
+        if (price !== null) item.price = price;
+      }
     });
-    let activeModalIndex = 0, selectedModalSize = null, modalQty = 1;
+    let activeModalIndex = 0, selectedModalSize = null, selectedModalGrade = null, modalQty = 1;
     let autoplayTimer = null;
     const hoveredCards = new Set();
 
@@ -1111,6 +1141,8 @@
 
     const whatsappIcon = `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.28z"/></svg>`;
     const formatNaira = (a) => `₦${a.toLocaleString('en-NG')}`;
+    document.getElementById('catalogueMinPrice').textContent = formatNaira(Math.min(...sneakers.map(p => p.price)));
+    document.getElementById('catalogueMaxPrice').textContent = formatNaira(Math.max(...sneakers.map(p => p.price)));
     const showToast = (msg, duration = 2200) => {
       toastEl.textContent = msg; toastEl.classList.replace('opacity-0', 'opacity-100');
       clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.replace('opacity-100', 'opacity-0'), duration);
@@ -1263,9 +1295,22 @@
       return 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
     }
 
+    function priceForGrade(product, grade) {
+      if (!product.gradeOptions) return product.price;
+      return Object.hasOwn(product.gradeOptions, grade) ? product.gradeOptions[grade] : null;
+    }
+    function gradeLabel(grade) {
+      return grade === 'premium' ? 'Premium grade' : 'Lower grade';
+    }
     function openProductCheckout() {
       const p = sneakers[activeModalIndex];
       if (!p || p.inStock === false) return;
+      const price = priceForGrade(p, selectedModalGrade);
+      if (price === null) {
+        showToast('Please choose your preferred grade first.', 4000);
+        document.getElementById('modalGradePicker').scrollIntoView({block:'nearest', behavior:'smooth'});
+        return;
+      }
       if (!selectedModalSize) {
         showToast('Please select your shoe size before checkout.', 4000);
         document.getElementById('sizeSelector').scrollIntoView({block:'nearest', behavior:'smooth'});
@@ -1273,8 +1318,8 @@
       }
       const fp = photosOf(p)[p.currentPhoto] || photosOf(p)[0];
       const color = getCurrentColor(p);
-      const total = p.price * modalQty;
-      const line = `- ${p.name}${color ? ' (' + color + ')' : ''} (Size ${selectedModalSize}) x${modalQty}: ${formatNaira(total)}${fp ? '\n' + photoUrl(fp) : ''}`;
+      const total = price * modalQty;
+      const line = `- ${p.name}${color ? ' (' + color + ')' : ''}${p.gradeOptions ? ' — ' + gradeLabel(selectedModalGrade) : ''} (Size ${selectedModalSize}) x${modalQty}: ${formatNaira(total)}${fp ? '\n' + photoUrl(fp) : ''}`;
       openPaymentModal({lines:[line], total});
     }
 
@@ -1461,7 +1506,8 @@
             </div>
             <div class="flex flex-col flex-1">
               <h3 class="font-display font-bold text-sm sm:text-lg text-black leading-snug line-clamp-2">${s.name}</h3>
-              <p class="font-bold text-sm sm:text-lg text-black mt-1">${formatNaira(s.price)}</p>
+              <p class="font-bold text-sm sm:text-lg text-black mt-1">${s.gradeOptions ? `Premium ${formatNaira(s.gradeOptions.premium)}` : formatNaira(s.price)}</p>
+              ${s.gradeOptions ? `<p class="text-xs sm:text-sm font-semibold text-neutral-600 mt-0.5">Lower grade ${formatNaira(s.gradeOptions.lower)}</p>` : ''}
               <div class="mt-2.5 mb-3.5">
                 <p class="text-[10px] sm:text-xs text-neutral-500 font-medium">Sizes</p>
                 <p class="text-xs sm:text-sm font-semibold text-black mt-0.5">${s.sizes}</p>
@@ -1493,18 +1539,21 @@
     const cartTotalEl = document.getElementById('cartTotal');
     const checkoutWhatsappBtn = document.getElementById('checkoutWhatsappBtn');
 
-    function addToCart(index, size, qty = 1) {
-      const s = sneakers[index]; if (s.inStock === false) return;
+    function addToCart(index, size, qty = 1, grade = null) {
+      const s = sneakers[index]; if (!s || s.inStock === false) return;
+      const price = priceForGrade(s, grade);
+      if (price === null || !sneakerHasSize(s.sizes, size)) return;
       const color = getCurrentColor(s);
-      const displayName = color ? `${s.name} (${color})` : s.name;
-      const ex = cart.find((it) => it.id === s.id && it.size === size && (it.color || '') === color);
+      const displayName = (color ? `${s.name} (${color})` : s.name) + (s.gradeOptions ? ' — ' + gradeLabel(grade) : '');
+      const ex = cart.find((it) => it.id === s.id && it.size === size && (it.color || '') === color && (it.grade || null) === grade);
       if (ex) ex.qty += qty;
       else cart.push({
         id: s.id,
         name: displayName,
         color,
         brand: s.brand,
-        price: s.price,
+        price,
+        grade,
         image: photosOf(s)[s.currentPhoto] || photosOf(s)[0] || '',
         size,
         qty
@@ -1532,7 +1581,7 @@
         <div class="flex items-center justify-between gap-3 py-4 border-b border-neutral-200">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-16 h-16 rounded-xl bg-neutral-100 border border-neutral-200 shrink-0 overflow-hidden"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" /></div>
-            <div class="min-w-0"><p class="text-[10px] font-semibold uppercase text-neutral-500">${item.brand}</p><h4 class="font-display font-bold text-sm text-black truncate">${item.name}</h4><p class="text-xs text-neutral-600 mt-0.5">Size ${item.size} · ${formatNaira(item.price)}</p></div>
+            <div class="min-w-0"><p class="text-[10px] font-semibold uppercase text-neutral-500">${item.brand}</p><h4 class="font-display font-bold text-sm text-black truncate">${item.name}</h4><p class="text-xs text-neutral-600 mt-0.5">Size ${item.size} · ${formatNaira(item.price)}</p>${item.grade ? `<p class="text-xs font-semibold text-neutral-700 mt-0.5">${gradeLabel(item.grade)}</p>` : ''}</div>
           </div>
           <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
             <div class="flex items-center gap-1.5"><button type="button" onclick="changeQty(${i}, -1)" class="w-7 h-7 rounded-full border border-neutral-300 font-bold">−</button><span class="w-6 text-center text-sm font-bold">${item.qty}</span><button type="button" onclick="changeQty(${i}, 1)" class="w-7 h-7 rounded-full border border-neutral-300 font-bold">+</button></div>
@@ -1740,23 +1789,49 @@
       modalStockBadge.classList.toggle('hidden', !isSoldOut);
       if (isSoldOut) { modalAddToCartBtn.disabled = true; modalAddToCartBtn.textContent = 'Sold Out'; modalWhatsappBtn.classList.add('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Sold Out'; modalWhatsappBtn.disabled = true; return; }
       modalWhatsappBtn.classList.remove('opacity-40', 'pointer-events-none'); modalWhatsappBtn.textContent = 'Order on WhatsApp';
-      modalAddToCartBtn.disabled = selectedModalSize === null;
-      selectedSizeLabel.textContent = selectedModalSize ? `Size ${selectedModalSize}` : s.sizes;
-      modalAddToCartBtn.textContent = selectedModalSize ? `Add ${modalQty}× to Cart — ${formatNaira(s.price * modalQty)}` : 'Add to Cart';
+      const price = priceForGrade(s, selectedModalGrade);
+      const needsGrade = price === null;
+      modalAddToCartBtn.disabled = needsGrade || selectedModalSize === null;
+      selectedSizeLabel.textContent = needsGrade ? 'Choose grade first' : selectedModalSize ? `Size ${selectedModalSize}` : s.sizes;
+      modalAddToCartBtn.textContent = needsGrade ? 'Choose grade' : selectedModalSize ? `Add ${modalQty}× to Cart — ${formatNaira(price * modalQty)}` : 'Add to Cart';
+      document.getElementById('modalPrice').textContent = needsGrade ? 'Choose your grade below' : formatNaira(price);
       modalWhatsappBtn.disabled = false;
     }
+    function renderGradeButtons() {
+      const s = sneakers[activeModalIndex];
+      const picker = document.getElementById('modalGradePicker');
+      picker.classList.toggle('hidden', !s.gradeOptions);
+      document.getElementById('gradeButtons').innerHTML = s.gradeOptions ? Object.entries(s.gradeOptions).map(([grade, price]) =>
+        `<button type="button" onclick="selectModalGrade('${grade}')" aria-pressed="${selectedModalGrade === grade}" class="px-2.5 py-2.5 rounded-xl border text-left text-xs font-semibold ${selectedModalGrade === grade ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}"><span class="block">${gradeLabel(grade)}</span><strong class="block mt-1 text-sm">${formatNaira(price)}</strong></button>`
+      ).join('') : '';
+    }
+    function selectModalGrade(grade) {
+      const s = sneakers[activeModalIndex];
+      if (!s.gradeOptions || !Object.hasOwn(s.gradeOptions, grade)) return;
+      if (selectedModalGrade !== grade) selectedModalSize = null;
+      selectedModalGrade = grade;
+      renderGradeButtons();
+      renderSizeButtons();
+    }
     function renderSizeButtons() {
-      document.getElementById('sizeSelector').innerHTML = ALL_SIZES.filter(sz => sneakerHasSize(sneakers[activeModalIndex].sizes, sz)).map((sz) => `<button type="button" onclick="selectModalSize(${sz})" class="py-1.5 rounded-lg border text-xs font-semibold ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
+      const s = sneakers[activeModalIndex];
+      const locked = priceForGrade(s, selectedModalGrade) === null;
+      document.getElementById('sizeSelector').innerHTML = ALL_SIZES.filter(sz => sneakerHasSize(s.sizes, sz)).map((sz) => `<button type="button" onclick="selectModalSize(${sz})" ${locked ? 'disabled' : ''} class="py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed ${sz === selectedModalSize ? 'bg-black text-white border-black' : 'bg-white text-black border-neutral-300 hover:border-black'}">${sz}</button>`).join('');
       updateModalActions();
     }
-    function selectModalSize(sz) { selectedModalSize = sz; renderSizeButtons(); }
+    function selectModalSize(sz) {
+      const s = sneakers[activeModalIndex];
+      if (priceForGrade(s, selectedModalGrade) === null) { showToast('Please choose your preferred grade first.', 4000); return; }
+      if (!sneakerHasSize(s.sizes, sz)) return;
+      selectedModalSize = sz; renderSizeButtons();
+    }
     document.getElementById('modalQtyMinus').addEventListener('click', () => { if (modalQty > 1) { modalQty--; modalQtyValue.textContent = modalQty; updateModalActions(); } });
     document.getElementById('modalQtyPlus').addEventListener('click', () => { modalQty++; modalQtyValue.textContent = modalQty; updateModalActions(); });
 
     let eeCloseTimer;
     function openModal(index) {
       clearTimeout(eeCloseTimer);
-      activeModalIndex = index; selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1;
+      activeModalIndex = index; selectedModalSize = null; selectedModalGrade = null; modalQty = 1; modalQtyValue.textContent = 1;
       const s = sneakers[index];
       document.getElementById('modalBrand').textContent = s.brand;
       document.getElementById('modalTitle').textContent = s.name;
@@ -1778,7 +1853,7 @@
       } else {
         modalColorsEl.classList.add('hidden');
       }
-      renderModalImageAndThumbs(); renderSizeButtons();
+      renderModalImageAndThumbs(); renderGradeButtons(); renderSizeButtons();
       detailsModal.classList.remove('hidden'); detailsModal.classList.add('flex');
       detailsModal.firstElementChild.scrollTop = 0;
       void detailsModal.offsetWidth;
@@ -1793,7 +1868,7 @@
         document.body.classList.remove('overflow-hidden');
       }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250);
     }
-    modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
+    modalAddToCartBtn.addEventListener('click', () => { if (selectedModalSize === null) return; addToCart(activeModalIndex, selectedModalSize, modalQty, selectedModalGrade); selectedModalSize = null; modalQty = 1; modalQtyValue.textContent = 1; renderSizeButtons(); });
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !eeDialog.open && !gallery.open) { if (!paymentModal.classList.contains('hidden')) { closePaymentModal(); return; } closeModal(); closePaymentModal(); cartOverlay.classList.add('hidden'); cartOverlay.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); } });
@@ -1816,6 +1891,7 @@
     }
     function eeGuide() {
       const shoe = sneakers[activeModalIndex];
+      if (priceForGrade(shoe, selectedModalGrade) === null) { showToast('Please choose your preferred grade first.', 4000); return; }
       const sizes = shoe.inStock === false ? [] : ALL_SIZES.filter(sz => sneakerHasSize(shoe.sizes, sz));
       // Approximate UK, US men's and US women's equivalents by EU size.
       const equivalents = {
