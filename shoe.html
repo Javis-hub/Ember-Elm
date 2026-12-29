@@ -157,7 +157,15 @@
     #eeGallery #eeScale {font-size:14px;padding:0 12px}
     @media(prefers-reduced-motion:reduce){#eeGallery,#eeStage img{transition:none!important}}
     #clearCartDialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(3px); }
-  </style>
+  
+    /* Stretch the photo column to match the product information on two-column layouts. */
+    @media (min-width: 640px) {
+      #modalImageContainer { flex: 1 0 auto; }
+      #modalZoomContent { position: absolute; inset: 0; }
+      #modalThumbnails { flex-shrink: 0; }
+      #modalZoomContent img { object-fit: cover; }
+    }
+</style>
   <link rel="stylesheet" href="/premium-select.css">
 </head>
 <body class="bg-white text-black font-sans antialiased">
